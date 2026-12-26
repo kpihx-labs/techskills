@@ -143,7 +143,7 @@ Any tutorial can embed a self-contained interactive widget with a `widget` fence
 ```
 
 ```widget
-{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell — type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 51 HTML pages, 480 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
+{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell — type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 53 HTML pages, 480 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
 ```
 
 ---
