@@ -99,11 +99,11 @@
 **Vision:** Personal Ubuntu knowledge base — real problems, real fixes, documented as they happen on KpihX-Ubuntu. Not a software project: a living field-notes collection published via GitHub Pages (Docsify) and a compiled Hugging Face Static Space.
 
 **Live sites:**
-- **GitHub Pages (Docsify, original):** https://kpihx.github.io/techskills/
+- **GitHub Pages (Docsify, original):** https://kpihx-labs.github.io/techskills/
 - **Hugging Face Static Space:** https://kpihx-techskills.static.hf.space — https://huggingface.co/spaces/KpihX/techskills
 
-**GitHub:** `git@github.com:kpihx/techskills.git` (public; Pages stays intact)
-**GitLab:** `git@gitlab.com:kpihx/techskills.git` (public)
+**GitHub:** `git@github.com:kpihx-labs/techskills.git` (public · https://github.com/kpihx-labs/techskills; Pages stays intact)
+**GitLab:** `git@gitlab.com:kpihx-labs/techskills.git` (public · https://gitlab.com/kpihx-labs/techskills)
 **HF remote:** `https://huggingface.co/spaces/KpihX/techskills.git` (`hf`; receives compiled `dist/` only)
 
 **Build & deploy:**
@@ -169,12 +169,12 @@ Reusable config and boilerplate files live **next to their tutorial** (e.g. `app
 2. Under the relevant tool in `tools.md`, add a `**Templates:**` line with a link:
    ```markdown
    **Templates:**
-   - [`apps/assets/templates/filename.ext`](https://github.com/kpihx/techskills/blob/master/apps/assets/templates/filename.ext) — one-line description. Copy to X, rename to Y, fill Z.
+   - [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) — one-line description. Copy to X, rename to Y, fill Z.
    ```
    ⚠️ **Always use absolute GitHub blob URLs** — relative paths like `(apps/assets/templates/filename.ext)` cause 404 on the Docsify site because Docsify intercepts relative links and tries to load them as Markdown routes. [CLAUDE]
 3. In the relevant tutorial `.md`, add a callout at the start of the section where the file is introduced:
    ```markdown
-   > **Template available:** [`apps/assets/templates/filename.ext`](https://github.com/kpihx/techskills/blob/master/apps/assets/templates/filename.ext) — copy, rename, fill placeholders.
+   > **Template available:** [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) — copy, rename, fill placeholders.
    ```
 4. `git add apps/assets/templates/ tools.md <tutorial>.md && git commit -m "docs(templates): add <name> template"`
 5. Push both remotes.
@@ -222,7 +222,7 @@ sudo tailscale up
 **Repo links in `tools.md` (mandatory when applicable):** [CLAUDE]
 - If a tool has a pushed GitHub or GitLab repo (own project, not just an upstream), add repo links directly under the install block:
   ```markdown
-  **Repos:** [GitHub](https://github.com/KpihX/<repo>) · [GitLab](https://gitlab.com/kpihx/<repo>)
+  **Repos:** [GitHub](https://github.com/kpihx-labs/<repo>) · [GitLab](https://gitlab.com/kpihx-labs/<repo>)
   ```
 - If a template exists for the tool, add a `**Templates:**` subsection after the repo links.
 - The rule: anything that has its own tracked source (pushed repo or per-domain templates/) MUST be linked from `tools.md` — treat it as the single discovery entry point.

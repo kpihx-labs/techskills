@@ -381,7 +381,7 @@ def main() -> int:
         depth = len(page_out.parent.parts)
         prefix = "../" * depth if depth else ""
         sidebar = render_sidebar(groups, page_out, page_out.as_posix(), "")
-        source_url = "https://github.com/kpihx/techskills/blob/main/" + src.as_posix()
+        source_url = "https://github.com/kpihx-labs/techskills/blob/main/" + src.as_posix()
         doc = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -404,7 +404,7 @@ def main() -> int:
           <div class="search-results" id="search-results" hidden></div>
         </div>
         <div class="topbar-actions">
-          <a class="topbar-link" href="https://github.com/kpihx/techskills" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="topbar-link" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer">GitHub</a>
           <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">☀️</button>
         </div>
       </header>

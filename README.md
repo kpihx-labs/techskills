@@ -6,9 +6,10 @@ No theory, no made-up examples. Everything here was lived on my machine and docu
 
 ## 🌐 Live Site
 
-- **GitHub Pages (Docsify):** [https://kpihx.github.io/techskills/](https://kpihx.github.io/techskills/)
+- **GitHub Pages (Docsify):** [https://kpihx-labs.github.io/techskills/](https://kpihx-labs.github.io/techskills/)
 - **Hugging Face Static Space:** [https://kpihx-techskills.static.hf.space](https://kpihx-techskills.static.hf.space) · [Space repo](https://huggingface.co/spaces/KpihX/techskills)
-- **GitLab mirror:** [https://gitlab.com/kpihx/techskills](https://gitlab.com/kpihx/techskills)
+- **GitHub repo:** [https://github.com/kpihx-labs/techskills](https://github.com/kpihx-labs/techskills)
+- **GitLab mirror:** [https://gitlab.com/kpihx-labs/techskills](https://gitlab.com/kpihx-labs/techskills)
 
 ## 🚀 Build & Deploy
 
@@ -141,7 +142,7 @@ Any tutorial can embed a self-contained interactive widget with a `widget` fence
 ```
 
 ```widget
-{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell — type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 49 HTML pages, 475 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
+{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell — type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 51 HTML pages, 480 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
 ```
 
 ---

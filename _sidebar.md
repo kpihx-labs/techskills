@@ -68,5 +68,6 @@
   - [🌐 globbing vs regex](sh/globbing_vs_regex.md)
 
 - **Links**
-  - [GitHub](https://github.com/kpihx/techskills)
-  - [GitLab](https://gitlab.com/kpihx/techskills)
+  - [GitHub](https://github.com/kpihx-labs/techskills)
+  - [GitLab](https://gitlab.com/kpihx-labs/techskills)
+  - [HF Static Space](https://kpihx-techskills.static.hf.space)

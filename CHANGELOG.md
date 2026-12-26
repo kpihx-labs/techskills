@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- [x] **Canonical URL alignment** — all key docs (`README.md`, `AGENTS.md`, `CHANGELOG.md`, `TODO.md`) and site sources (`_sidebar.md`, `index.html`, `tools.md`, `apps/waveterm.md`, `apps/assets/templates/AGENTS.md`, `scripts/build.py`) now use `https://github.com/kpihx-labs/techskills`, `https://gitlab.com/kpihx-labs/techskills`, `https://kpihx-labs.github.io/techskills/`, and the HF Static Space `https://kpihx-techskills.static.hf.space`; template blob links normalized to `blob/main`. Old `kpihx.github.io/techskills/` (404 after the org move) retired everywhere.
+
 ### Added
 - [x] **Hugging Face Static Space migration** — created `KpihX/techskills` static Space (https://kpihx-techskills.static.hf.space), added `hf` remote, `scripts/build.py` + `scripts/style.css` + `scripts/app.js` compile all tutorials, `_sidebar.md` and `assets/` into `dist/` with Pygments syntax highlighting, copy buttons, dark/light theme, instant search and interactive widgets (`tabs`, `quiz`, `checklist`, `terminal`); `scripts/upload_hf.py` deploys via Hub API + Xet (HF git rejects raw PNG pushes without `git-xet`); `Makefile` targets `build`, `preview`, `hf-remote`, `deploy-hf`; GitHub Pages (`github` remote) kept intact
 - [x] **Cross-repo coordination (techskills ↔ medias)** — documented in `AGENTS.md`, `~/Labs/Explore/medias/AGENTS.md`, `medias/CHANGELOG.MD` and `~/.agents/skills/k-medias/SKILL.md`

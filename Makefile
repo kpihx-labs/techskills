@@ -8,8 +8,8 @@ UPLOAD_CMD = uv run --no-project --with huggingface_hub --with hf-xet python scr
 # Source push — GitHub Pages (docsify) and GitLab stay intact.
 push:
 	@echo "--> Pushing to all remotes (github & gitlab)..."
-	git push github HEAD
 	git push gitlab HEAD
+	git push github HEAD
 
 # Compile Markdown tutorials + sidebar + assets into dist/ (self-contained static site).
 build:

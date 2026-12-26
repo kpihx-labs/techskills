@@ -19,7 +19,9 @@
 - [x] `tailscale.md` — MagicDNS permanent DNS fix, SSH config with Bitwarden SSH agent
 - [x] `github-pages.md` — Docsify local setup + GitHub Pages deployment guide
 - [x] `README.md`, `TODO.md`, `CHANGELOG.md`, `_sidebar.md`, `index.html`
-- [x] GitHub public repo created: https://github.com/KpihX/techskills
-- [x] GitLab public repo created: https://gitlab.com/kpihx/techskills
+- [x] GitHub public repo created: https://github.com/kpihx-labs/techskills
+- [x] GitLab public repo created: https://gitlab.com/kpihx-labs/techskills
 - [x] Pushed to both remotes
-- [x] GitHub Pages enabled: https://kpihx.github.io/techskills/
+- [x] GitHub Pages enabled: https://kpihx-labs.github.io/techskills/
+- [x] Hugging Face Static Space live: https://kpihx-techskills.static.hf.space (https://huggingface.co/spaces/KpihX/techskills)
+- [x] All key docs aligned on `kpihx-labs` GitHub/GitLab URLs + HF Static Space URL
