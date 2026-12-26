@@ -187,33 +187,42 @@ def rewrite_links(html_text: str, src: Path, page_out: Path, known: set[Path]) -
 
 
 def parse_sidebar(known: set[Path]) -> list[dict]:
-    """Turn _sidebar.md into ordered groups of sidebar entries."""
+    """Turn _sidebar.md into a nested tree of collapsible groups and links."""
     sidebar_path = ROOT / "_sidebar.md"
     if not sidebar_path.is_file():
         return []
-    groups: list[dict] = []
-    current: dict | None = None
+    root: list[dict] = []
+    stack: list[tuple[int, list[dict]]] = [(-1, root)]
+    used_ids: set[str] = set()
     for raw in sidebar_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("<!--"):
+        if not raw.strip() or raw.lstrip().startswith("<!--"):
             continue
-        heading = re.match(r"^[-*]\s+\*\*(.+?)\*\*\s*$", line)
-        if heading:
-            current = {"title": heading.group(1).strip(), "items": []}
-            groups.append(current)
-            continue
-        item = re.match(r"^(\s*)[-*]\s+(.*)$", raw)
+        item = re.match(r"^(\s*)[-*]\s+(.+)$", raw)
         if not item:
             continue
         indent = len(item.group(1))
         content = item.group(2).strip()
-        link = SIDEBAR_LINK_RE.search(content)
+        while len(stack) > 1 and stack[-1][0] >= indent:
+            stack.pop()
+        parent = stack[-1][1]
+        group = re.fullmatch(r"\*\*(.+?)\*\*", content)
+        link = SIDEBAR_LINK_RE.fullmatch(content)
+        if group:
+            title = group.group(1).strip()
+            base = slugify(title) or "group"
+            nav_id = base
+            n = 2
+            while nav_id in used_ids:
+                nav_id = f"{base}-{n}"
+                n += 1
+            used_ids.add(nav_id)
+            node = {"type": "group", "title": title, "nav_id": nav_id, "children": []}
+            parent.append(node)
+            stack.append((indent, node["children"]))
+            continue
         if not link:
             continue
         label, target = link.group(1).strip(), link.group(2).strip()
-        if current is None:
-            current = {"title": "", "items": []}
-            groups.append(current)
         if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
             href = target
             external = True
@@ -223,45 +232,108 @@ def parse_sidebar(known: set[Path]) -> list[dict]:
             out = out_path(src) if src.suffix.lower() == ".md" else src
             href = out.as_posix() + ("#" + anchor if anchor else "")
             external = False
-        current["items"].append(
-            {"label": label, "href": href, "external": external, "indent": indent}
-        )
-    return groups
+        parent.append({"type": "link", "label": label, "href": href, "external": external})
+    return prune_empty_groups(root)
 
 
-def render_sidebar(groups: list[dict], page_out: Path, active: str, logo: str) -> str:
-    parts = [
-        '<aside class="sidebar" id="sidebar">',
-        '  <div class="sidebar-brand">',
-        f'    <a class="app-name-link" href="{rel_from(page_out, Path("index.html"))}">',
-        f'      <img src="{rel_from(page_out, DIST / "assets/techskills-logo.png")}" alt="TechSkills">',
-        "    </a>",
-        "  </div>",
-        '  <nav class="sidebar-nav" aria-label="Documentation">',
-    ]
-    for group in groups:
-        if group["title"]:
-            title = re.sub(r"\*\*", "", group["title"])
-            parts.append(f'    <div class="nav-group">{html.escape(title)}</div>')
-        parts.append('    <ul class="nav-list">')
-        for item in group["items"]:
-            if item["external"]:
-                href = item["href"]
+def prune_empty_groups(nodes: list[dict]) -> list[dict]:
+    result: list[dict] = []
+    for node in nodes:
+        if node["type"] == "group":
+            node["children"] = prune_empty_groups(node["children"])
+            if not node["children"]:
+                continue
+        result.append(node)
+    return result
+
+
+def iter_sidebar_links(nodes: list[dict]):
+    for node in nodes:
+        if node["type"] == "link":
+            yield node
+        else:
+            yield from iter_sidebar_links(node["children"])
+
+
+def render_nav_nodes(nodes: list[dict], page_out: Path, active_targets: set[str]) -> str:
+    parts: list[str] = []
+    for node in nodes:
+        if node["type"] == "link":
+            if node["external"]:
+                href = node["href"]
                 attrs = ' target="_blank" rel="noopener noreferrer"'
             else:
-                href = rel_from(page_out, DIST / item["href"])
-                attrs = ' class="active"' if item["href"] == active else ""
+                href = rel_from(page_out, DIST / node["href"])
+                attrs = ""
+            is_active = not node["external"] and node["href"] in active_targets
+            link_class = "nav-link active" if is_active else "nav-link"
+            current = ' aria-current="page"' if is_active else ""
             parts.append(
-                f'      <li><a href="{html.escape(href)}"{attrs}>{html.escape(item["label"])}</a></li>'
+                f'        <a class="{link_class}" href="{html.escape(href)}"{current}{attrs}>'
+                f'{html.escape(node["label"])}</a>'
             )
-        parts.append("    </ul>")
-    parts.extend(
+        else:
+            body = render_nav_nodes(node["children"], page_out, active_targets)
+            parts.append(
+                f'        <details class="nav-group" open data-nav-id="{html.escape(node["nav_id"], quote=True)}">\n'
+                f'          <summary class="nav-group-title">{html.escape(node["title"])}</summary>\n'
+                f'          <div class="nav-group-body">\n{body}\n          </div>\n'
+                "        </details>"
+            )
+    return "\n".join(parts)
+
+
+def render_sidebar(nodes: list[dict], page_out: Path, active: str, logo: str) -> str:
+    active_targets = {active}
+    if active == "index.html":
+        active_targets.add("README.html")
+    return "\n".join(
         [
+            '<aside class="sidebar" id="sidebar" aria-label="Documentation">',
+            '  <div class="sidebar-brand">',
+            f'    <a class="app-name-link" href="{rel_from(page_out, Path("index.html"))}">',
+            f'      <img src="{rel_from(page_out, DIST / "assets/techskills-logo.png")}" alt="TechSkills">',
+            "    </a>",
+            "  </div>",
+            '  <nav class="sidebar-nav" aria-label="Documentation">',
+            render_nav_nodes(nodes, page_out, active_targets),
             "  </nav>",
             "</aside>",
         ]
     )
-    return "\n".join(parts)
+
+
+def flatten_toc(tokens: list[dict], out: list[dict] | None = None) -> list[dict]:
+    out = [] if out is None else out
+    for token in tokens:
+        level = int(token.get("level", 0))
+        label = html.unescape(re.sub(r"<[^>]+>", "", token.get("name", ""))).strip()
+        if 1 <= level <= 4 and token.get("id") and label:
+            out.append({"level": level, "id": token["id"], "label": label})
+        flatten_toc(token.get("children", []), out)
+    return out
+
+
+def render_toc(tokens: list[dict]) -> str:
+    entries = flatten_toc(tokens)
+    if not entries:
+        return ""
+    items = "\n".join(
+        f'          <li class="toc-depth-{e["level"]}">'
+        f'<a href="#{html.escape(e["id"], quote=True)}">{html.escape(e["label"])}</a></li>'
+        for e in entries
+    )
+    return "\n".join(
+        [
+            '        <nav class="page-toc" aria-label="On this page">',
+            '          <div class="toc-title">On this page</div>',
+            '          <div class="toc-progress" aria-hidden="true"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>',
+            "          <ul>",
+            items,
+            "          </ul>",
+            "        </nav>",
+        ]
+    )
 
 
 def extract_text(html_text: str) -> str:
@@ -381,6 +453,7 @@ def main() -> int:
         depth = len(page_out.parent.parts)
         prefix = "../" * depth if depth else ""
         sidebar = render_sidebar(groups, page_out, page_out.as_posix(), "")
+        toc = render_toc(getattr(md, "toc_tokens", []))
         source_url = "https://github.com/kpihx-labs/techskills/blob/main/" + src.as_posix()
         doc = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -392,12 +465,15 @@ def main() -> int:
   <link rel="icon" href="{prefix}assets/techskills-logo.png" type="image/png">
   <link rel="stylesheet" href="{prefix}assets/style.css">
   <link rel="stylesheet" href="{prefix}assets/pygments.css">
+  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
   <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
   <div class="layout">
 {sidebar}
-    <main class="main">
+    <div class="page-shell">
       <header class="topbar">
         <div class="search-wrap">
           <input type="search" id="site-search" placeholder="🔍 Search guides..." autocomplete="off" aria-label="Search guides">
@@ -408,14 +484,19 @@ def main() -> int:
           <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">☀️</button>
         </div>
       </header>
-      <article class="content">
+      <div class="content-grid">
+        <main class="main" id="content">
+          <article class="content">
 {body}
-      </article>
-      <footer class="footer">
-        <span>🛠️ TechSkills — built from Markdown</span>
-        <a href="{html.escape(source_url)}" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-      </footer>
-    </main>
+          </article>
+          <footer class="footer">
+            <span>🛠️ TechSkills — built from Markdown</span>
+            <a href="{html.escape(source_url)}" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
+          </footer>
+        </main>
+{toc}
+      </div>
+    </div>
   </div>
   <script src="{prefix}assets/app.js" defer></script>
 </body>
@@ -433,9 +514,8 @@ def main() -> int:
     # Stub pages for planned tutorials referenced from the sidebar or README,
     # so no internal link on the static site ever 404s.
     label_by_href: dict[str, str] = {}
-    for group in groups:
-        for item in group["items"]:
-            label_by_href[item["href"].split("#", 1)[0]] = item["label"]
+    for item in iter_sidebar_links(groups):
+        label_by_href[item["href"].split("#", 1)[0]] = item["label"]
     referenced: set[str] = set()
     for page in DIST.rglob("*.html"):
         for match in re.finditer(r'href="([^"]+\.html)(?:#[^"]*)?"', page.read_text(encoding="utf-8")):
@@ -461,18 +541,22 @@ def main() -> int:
   <link rel="icon" href="{prefix}assets/techskills-logo.png" type="image/png">
   <link rel="stylesheet" href="{prefix}assets/style.css">
   <link rel="stylesheet" href="{prefix}assets/pygments.css">
+  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress"></div>
   <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
   <div class="layout">
 {sidebar}
-    <main class="main">
+    <div class="page-shell">
       <header class="topbar">
         <div class="search-wrap"><input type="search" id="site-search" placeholder="🔍 Search guides..." autocomplete="off" aria-label="Search guides"><div class="search-results" id="search-results" hidden></div></div>
         <div class="topbar-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">☀️</button></div>
       </header>
-      <article class="content"><h1>{title}</h1><blockquote><strong>Planned tutorial.</strong> This page is linked from the navigation and will be written from real field notes.</blockquote></article>
-    </main>
+      <div class="content-grid">
+        <main class="main" id="content"><article class="content"><h1>{title}</h1><blockquote><strong>Planned tutorial.</strong> This page is linked from the navigation and will be written from real field notes.</blockquote></article></main>
+      </div>
+    </div>
   </div>
   <script src="{prefix}assets/app.js" defer></script>
 </body>

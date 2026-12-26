@@ -17,7 +17,8 @@
   - [🖥️ tmux — Terminal Multiplexer](system/tmux.md)
   - [🔑 bw-env — Secret Injection](system/bw-env.md)
 
-- **🧑‍💻 Dev**  - [🐙 GitHub CLI (gh)](dev/gh.md)
+- **🧑‍💻 Dev**
+  - [🐙 GitHub CLI (gh)](dev/gh.md)
   - [🦊 GitLab CLI (glab)](dev/glab.md)
   - [🌐 GitHub Pages + Docsify](dev/github-pages.md)
   - [📦 Node.js & npm prefix](dev/npm-prefix.md)

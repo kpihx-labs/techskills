@@ -37,6 +37,98 @@
     });
   }
 
+  /* Collapsible sidebar: collapse state is owned by the user and persisted.
+     Navigating to a page reveals an active item's ancestors only when the user
+     has not explicitly collapsed them; unrelated sections never change. */
+  var NAV_STATE_KEY = "techskills-nav-state";
+  var navState = {};
+  try { navState = JSON.parse(localStorage.getItem(NAV_STATE_KEY) || "{}"); } catch (e) { navState = {}; }
+  var navGroups = Array.prototype.slice.call(document.querySelectorAll(".sidebar-nav .nav-group"));
+  navGroups.forEach(function (g, i) {
+    if (!g.getAttribute("data-nav-id")) {
+      var title = g.querySelector(".nav-group-title");
+      g.setAttribute("data-nav-id", (title ? title.textContent.trim() : "group-" + i)
+        .toLowerCase().replace(/[^\w]+/g, "-").replace(/^-+|-+$/g, "") || "group-" + i);
+    }
+  });
+  function setGroupOpen(group, open) {
+    group.setAttribute("data-restoring", "true");
+    group.open = !!open;
+    group.removeAttribute("data-restoring");
+  }
+  navGroups.forEach(function (g) {
+    var key = g.getAttribute("data-nav-id");
+    if (navState[key] === false) setGroupOpen(g, false);
+    else if (navState[key] === true) setGroupOpen(g, true);
+  });
+  navGroups.forEach(function (g) {
+    g.addEventListener("toggle", function () {
+      if (g.hasAttribute("data-restoring")) return;
+      navState[g.getAttribute("data-nav-id")] = g.open;
+      try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(navState)); } catch (e) {}
+    });
+  });
+  var activeLink = document.querySelector(".sidebar-nav .nav-link.active");
+  if (activeLink && sidebar) {
+    var ancestor = activeLink.parentElement;
+    while (ancestor && ancestor !== sidebar) {
+      if (ancestor.tagName === "DETAILS" && navState[ancestor.getAttribute("data-nav-id")] !== false) {
+        setGroupOpen(ancestor, true);
+      }
+      ancestor = ancestor.parentElement;
+    }
+  }
+
+  /* Scroll progress bar + active TOC heading / current section progress */
+  var progressBar = document.getElementById("scroll-progress");
+  var tocBar = document.getElementById("toc-progress-bar");
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".page-toc a[href^='#']"));
+  var linkById = {};
+  var headings = [];
+  tocLinks.forEach(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    linkById[id] = a;
+    var target = document.getElementById(id);
+    if (target) headings.push(target);
+  });
+
+  function updateScrollProgress() {
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - window.innerHeight;
+    if (progressBar) {
+      var pagePct = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+      progressBar.style.width = pagePct + "%";
+    }
+    if (!headings.length) return;
+    var offset = 120;
+    var atBottom = scrollable > 0 && window.scrollY >= scrollable - 2;
+    var current = 0;
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= offset) current = i;
+      else break;
+    }
+    if (atBottom) current = headings.length - 1;
+    var active = linkById[headings[current].id];
+    tocLinks.forEach(function (a) {
+      var isCurrent = a === active;
+      a.classList.toggle("active", isCurrent);
+      if (isCurrent) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    if (tocBar) {
+      var start = headings[current].getBoundingClientRect().top + window.scrollY;
+      var next = headings[current + 1];
+      var end = next ? next.getBoundingClientRect().top + window.scrollY : doc.scrollHeight;
+      var span = Math.max(1, end - start);
+      var pct = Math.min(100, Math.max(0, (window.scrollY + offset - start) / span * 100));
+      if (atBottom) pct = 100;
+      tocBar.style.width = pct + "%";
+    }
+  }
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+
   function copyText(text, button) {
     function done() {
       var old = button.textContent;
