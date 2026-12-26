@@ -149,4 +149,4 @@ bw-admin wal recover     # replay interrupted transaction from WAL
 - Telegram admin bridge (same pattern as tick-mcp and whats-mcp)
 - Operator dashboard (`/admin/status`, `/admin/help`)
 
-**Repos:** [GitHub](https://github.com/kpihx-labs/kpihx-bw) · [GitLab](https://gitlab.com/kpihx/bw-mcp)
+**Repos:** `kpihx-labs/kpihx-bw` (GitHub, private) · [GitLab](https://gitlab.com/kpihx/bw-mcp)

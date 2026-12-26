@@ -330,8 +330,8 @@ npx docsify-cli serve .
 → **Full guide:** [github-pages.md](dev/github-pages.md) — setup, `.nojekyll` trap, local preview, GitHub Pages activation.
 
 **Templates:**
-- [`github-pages-index.html`](https://gitlab.com/kpihx-labs/agents/-/blob/main/skills/k-git-pages/assets/github-pages-index.html) — ready-to-use `index.html`: VS Code dark theme, search, sidebar, inline code color fix. Copy to repo root, rename to `index.html`, replace the 4 `SITE_*` placeholders. Real source: `.agents/skills/k-git-pages/assets/github-pages-index.html`.
-- [`_sidebar.md`](https://gitlab.com/kpihx-labs/agents/-/blob/main/skills/k-git-pages/assets/_sidebar.md) — generic Docsify sidebar with `.nojekyll` reminder. Copy to repo root as `_sidebar.md`. Real source: `.agents/skills/k-git-pages/assets/_sidebar.md`.
+- `github-pages-index.html` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/github-pages-index.html`) — ready-to-use `index.html`: VS Code dark theme, search, sidebar, inline code color fix. Copy to repo root, rename to `index.html`, replace the 4 `SITE_*` placeholders. Real source: `.agents/skills/k-git-pages/assets/github-pages-index.html`.
+- `_sidebar.md` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/_sidebar.md`) — generic Docsify sidebar with `.nojekyll` reminder. Copy to repo root as `_sidebar.md`. Real source: `.agents/skills/k-git-pages/assets/_sidebar.md`.
 
 ### grip — GitHub-flavored Markdown preview
 
@@ -509,7 +509,7 @@ uv tool install --editable .
 ```
 
 **Full documentation (architecture, Bot API, Telethon user API, config, security):**
-→ [github.com/KpihX/tg](https://github.com/KpihX/tg) · [gitlab.com/kpihx/tg](https://gitlab.com/kpihx/tg)
+→ [github.com/kpihx-labs/tg-proxy](https://github.com/kpihx-labs/tg-proxy) · [gitlab.com/kpihx-labs/proxies/tg-proxy](https://gitlab.com/kpihx-labs/proxies/tg-proxy)
 **Proxy (solo):** [tg-proxy](proxies/tg-proxy.md) — 24 actions, `tg-proxy do <action>`, BotFather flows included.
 
 ---
@@ -554,7 +554,7 @@ uv tool install --editable .   # installs bw-mcp + bw-admin
 ```
 
 → **Full guide:** [mcps/bw-mcp.md](mcps/bw-mcp.md) — architecture, Claude Code config, transactions, WAL recovery.
-**Repos:** [GitHub](https://github.com/kpihx-labs/kpihx-bw) · [GitLab](https://gitlab.com/kpihx/bw-mcp)
+**Repos:** `kpihx-labs/kpihx-bw` (GitHub, private) · [GitLab](https://gitlab.com/kpihx/bw-mcp)
 
 ---
 
@@ -569,7 +569,7 @@ uv tool install --editable .   # local fallback
 ```
 
 → **Full guide:** [mcps/tick-mcp.md](mcps/tick-mcp.md) — tool categories, Claude Code config, API gotchas.
-**Repos:** [GitHub](https://github.com/kpihx-labs/tick-mcp) · [GitLab](https://gitlab.com/kpihx-labs/tick-mcp)
+**Repos:** `kpihx-labs/tick-mcp` (GitHub, private) · `kpihx-labs/tick-mcp` (GitLab, private)
 **Proxy (solo):** [tick-proxy](proxies/tick-proxy.md) — 52 actions, `tick-proxy do <action>`, verified composites.
 
 ---
@@ -585,7 +585,7 @@ npm link                       # local fallback (npm global)
 ```
 
 → **Full guide:** [mcps/whats-mcp.md](mcps/whats-mcp.md) — tool categories, pairing, operator surfaces.
-**Repos:** [GitHub](https://github.com/kpihx-labs/whats-mcp) · [GitLab](https://gitlab.com/kpihx-labs/whats-mcp)
+**Repos:** `kpihx-labs/whats-mcp` (GitHub, private) · `kpihx-labs/whats-mcp` (GitLab, private)
 **Proxy (solo):** [whats-proxy](proxies/whats-proxy.md) — 68 actions, guarded daemon, `whats-proxy do <action>`.
 
 ### desk-mcp — Desktop Automation MCP
@@ -598,7 +598,7 @@ uv tool install --editable .   # installs desk-mcp binary
 sudo apt install xdotool python3-gi python3-dbus   # system deps
 ```
 
-**Repos:** [GitHub](https://github.com/kpihx-labs/desk-mcp) · [GitLab](https://gitlab.com/kpihx/desk-mcp)
+**Repos:** `kpihx-labs/desk-mcp` (GitHub, private) · [GitLab](https://gitlab.com/kpihx/desk-mcp)
 
 ---
 
@@ -619,7 +619,7 @@ mail-admin logs 20             # last 20 log lines
 mail-admin credentials set poly <login> <pass>   # live update without restart
 ```
 
-**Repos:** [GitHub](https://github.com/kpihx-labs/mail-mcp) · [GitLab](https://gitlab.com/kpihx-labs/mail-mcp)
+**Repos:** `kpihx-labs/mail-mcp` (GitHub, private) · `kpihx-labs/mail-mcp` (GitLab, private)
 **Proxy (solo):** [mail-proxy](proxies/mail-proxy.md) — 37 actions, `mail-proxy do <action>`, Zimbra tags, bounce probes.
 
 ### linkedin-mcp — LinkedIn MCP Server
@@ -647,7 +647,7 @@ Day 55+ → linkedin-admin status   (shows days_left)
 Day 60 → token invalid — re-run auth
 ```
 
-**Repos:** [GitHub](https://github.com/kpihx-labs/linkedin-mcp) · [GitLab](https://gitlab.com/kpihx-labs/linkedin-mcp)
+**Repos:** `kpihx-labs/linkedin-mcp` (GitHub, private) · `kpihx-labs/linkedin-mcp` (GitLab, private)
 **Proxy (solo):** [link-proxy](proxies/link-proxy.md) — 10 actions, `link-proxy do <action>`, official REST v2.
 
 ---

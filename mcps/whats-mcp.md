@@ -149,4 +149,4 @@ If the session drops: `whats-admin reconnect` or use the `/admin/reconnect` HTTP
 - Scheduled message sending
 - Enhanced analytics with per-contact sentiment tracking
 
-**Repos:** [GitHub](https://github.com/kpihx-labs/whats-mcp) · [GitLab](https://gitlab.com/kpihx-labs/whats-mcp)
+**Repos:** `kpihx-labs/whats-mcp` (GitHub, private) · `kpihx-labs/whats-mcp` (GitLab, private)
