@@ -25,3 +25,5 @@
 - [x] GitHub Pages enabled: https://kpihx-labs.github.io/techskills/
 - [x] Hugging Face Static Space live: https://kpihx-techskills.static.hf.space (https://huggingface.co/spaces/KpihX/techskills)
 - [x] All key docs aligned on `kpihx-labs` GitHub/GitLab URLs + HF Static Space URL
+- [x] Real TechSkills social links (from `medias/AGENTS.md`): Facebook Page https://www.facebook.com/profile.php?id=61568699846045 · YouTube channel https://www.youtube.com/@TechSkills-x8x
+- [x] GitHub Pages workflow builds from `main` (not retired `master`); full link audit on both sites

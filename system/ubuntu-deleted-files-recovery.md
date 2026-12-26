@@ -47,4 +47,4 @@ sudo bash ~/Recovery_PhotoRec_2026-05-26/run_photorec_only.sh
 ## See also
 
 - [🧹 Cleanup Suite](system/clean.md) — prevention (empty `Downloads/` after use)
-- [k-optim Ubuntu scope](file://$HOME/.agents/skills/k-optim/SKILL.md) — home media policy
+- k-optim Ubuntu scope — home media policy (`~/.agents/skills/k-optim/SKILL.md`, local skill reference)

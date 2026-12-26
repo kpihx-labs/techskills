@@ -10,6 +10,7 @@ No theory, no made-up examples. Everything here was lived on my machine and docu
 - **Hugging Face Static Space:** [https://kpihx-techskills.static.hf.space](https://kpihx-techskills.static.hf.space) · [Space repo](https://huggingface.co/spaces/KpihX/techskills)
 - **GitHub repo:** [https://github.com/kpihx-labs/techskills](https://github.com/kpihx-labs/techskills)
 - **GitLab mirror:** [https://gitlab.com/kpihx-labs/techskills](https://gitlab.com/kpihx-labs/techskills)
+- **TechSkills social (medias triptych):** [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045) · [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x)
 
 ## 🚀 Build & Deploy
 

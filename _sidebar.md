@@ -71,3 +71,5 @@
   - [GitHub](https://github.com/kpihx-labs/techskills)
   - [GitLab](https://gitlab.com/kpihx-labs/techskills)
   - [HF Static Space](https://kpihx-techskills.static.hf.space)
+  - [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045)
+  - [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x)

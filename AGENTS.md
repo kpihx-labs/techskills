@@ -116,7 +116,7 @@
 
 - **Medias reflex** — when preparing a `techskills` video or a technical topic for the triptych (Facebook Page TechSkills, YouTube channel TechSkills, TikTok @kpihx), check `~/Labs/Explore/techskills` for an existing tutorial to reference (script, caption, build notes), or propose documenting the underlying fix as a new tutorial there. `medias` remains the only source of truth for media production and assets.
 - **Techskills reflex** — when documenting a new tool, proxy or field fix in `~/Labs/Explore/techskills`, propose a short audiovisual version in `~/Labs/Explore/medias`, under `assets/builds/techskills/<YYYY-MM-DD-name>/`.
-- **Publication destinations** — see `~/Labs/Explore/medias/AGENTS.md` ("Publication references") and `~/.agents/skills/k-medias/SKILL.md`. Never commit media assets into `techskills`.
+- **Publication destinations** — the only real TechSkills social links are the [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045) and the [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x), as recorded in `~/Labs/Explore/medias/AGENTS.md` ("Publication references") and `~/.agents/skills/k-medias/SKILL.md`. Never invent Facebook/YouTube/composer URLs or commit media assets into `techskills`.
 
 ### Tutorial Style Guide (local mandate — enforced in this project)
 

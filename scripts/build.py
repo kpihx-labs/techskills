@@ -31,7 +31,7 @@ from pygments.util import ClassNotFound
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 TUTORIAL_DIRS = ("ai", "apps", "dev", "mcps", "net", "proxies", "sh", "system")
-ROOT_PAGES = ("README.md", "tools.md")
+ROOT_PAGES = ("README.md", "tools.md", "TODO.md", "CHANGELOG.md")
 ASSET_DIRS = ("assets", "apps/assets")
 EXTRA_PAGES = ("apps/assets/templates/AGENTS.md",)
 EXCLUDED = {"AGENTS.md", "CHANGELOG.md", "TODO.md", "_sidebar.md", "README.md"}

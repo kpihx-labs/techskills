@@ -131,4 +131,4 @@ move_tasks does NOT cascade to children
 - Intent-first dashboards (daily briefing, sprint planning)
 - Telegram admin bridge (in progress)
 
-**Repos:** [GitHub](https://github.com/KpihX/tick-mcp) · [GitLab](https://gitlab.com/kpihx-labs/tick-mcp)
+**Repos:** [GitHub](https://github.com/kpihx-labs/tick-mcp) · [GitLab](https://gitlab.com/kpihx-labs/tick-mcp)
