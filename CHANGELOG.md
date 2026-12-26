@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- [x] **Hugging Face Static Space migration** — created `KpihX/techskills` static Space (https://kpihx-techskills.static.hf.space), added `hf` remote, `scripts/build.py` + `scripts/style.css` + `scripts/app.js` compile all tutorials, `_sidebar.md` and `assets/` into `dist/` with Pygments syntax highlighting, copy buttons, dark/light theme, instant search and interactive widgets (`tabs`, `quiz`, `checklist`, `terminal`); `scripts/upload_hf.py` deploys via Hub API + Xet (HF git rejects raw PNG pushes without `git-xet`); `Makefile` targets `build`, `preview`, `hf-remote`, `deploy-hf`; GitHub Pages (`github` remote) kept intact
+- [x] **Cross-repo coordination (techskills ↔ medias)** — documented in `AGENTS.md`, `~/Labs/Explore/medias/AGENTS.md`, `medias/CHANGELOG.MD` and `~/.agents/skills/k-medias/SKILL.md`
 - [x] `dev/nvim.md` — Neovim daily-driver tutorial from `k-nvim` skill (centralized config, LSP map, uv provider, tmux workflow, trash)
 - [x] `ai/opencode.md` — OpenCode runtime tutorial from `k-opencode` skill (kernel wiring, 19-plugin tree, providers, permissions, web stack)
 - [x] `system/tmux.md` — tmux tutorial from `k-tmux` skill (mental model, sudo gate, run-and-notify, survival kit)

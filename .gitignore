@@ -1,0 +1,2 @@
+# Generated static site (deployed to the Hugging Face Static Space via `make deploy-hf`)
+dist/

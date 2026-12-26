@@ -96,11 +96,27 @@
 
 ## 📂 PROJECT: techskills
 
-**Vision:** Personal Ubuntu knowledge base — real problems, real fixes, documented as they happen on KpihX-Ubuntu. Not a software project: a living field-notes collection published via GitHub Pages (Docsify).
+**Vision:** Personal Ubuntu knowledge base — real problems, real fixes, documented as they happen on KpihX-Ubuntu. Not a software project: a living field-notes collection published via GitHub Pages (Docsify) and a compiled Hugging Face Static Space.
 
-**Live site:** https://kpihx.github.io/techskills/
-**GitHub:** `git@github.com:kpihx/techskills.git` (public)
+**Live sites:**
+- **GitHub Pages (Docsify, original):** https://kpihx.github.io/techskills/
+- **Hugging Face Static Space:** https://kpihx-techskills.static.hf.space — https://huggingface.co/spaces/KpihX/techskills
+
+**GitHub:** `git@github.com:kpihx/techskills.git` (public; Pages stays intact)
 **GitLab:** `git@gitlab.com:kpihx/techskills.git` (public)
+**HF remote:** `https://huggingface.co/spaces/KpihX/techskills.git` (`hf`; receives compiled `dist/` only)
+
+**Build & deploy:**
+- `make build` — compile all tutorials (`ai/`, `apps/`, `dev/`, `mcps/`, `net/`, `proxies/`, `sh/`, `system/`, `tools.md`), `_sidebar.md` and `assets/` into `dist/` via `scripts/build.py` (Python-Markdown + Pygments, no Node, no CDN). Includes syntax highlighting, copy buttons, dark/light theme, search, and interactive `widget` fences (`tabs`, `quiz`, `checklist`, `terminal`).
+- `make preview` — serve `dist/` locally on port 8000.
+- `make deploy-hf` — build then push `dist/` to the HF Static Space `main` via `scripts/upload_hf.py` (Hub API + Xet; HF git rejects raw PNG pushes without `git-xet`, while the `hf` git remote stays configured).
+- `make push` — push source `main` to `github` and `gitlab` only (never `hf`).
+
+### Cross-repo coordination (techskills ↔ medias)
+
+- **Medias reflex** — when preparing a `techskills` video or a technical topic for the triptych (Facebook Page TechSkills, YouTube channel TechSkills, TikTok @kpihx), check `~/Labs/Explore/techskills` for an existing tutorial to reference (script, caption, build notes), or propose documenting the underlying fix as a new tutorial there. `medias` remains the only source of truth for media production and assets.
+- **Techskills reflex** — when documenting a new tool, proxy or field fix in `~/Labs/Explore/techskills`, propose a short audiovisual version in `~/Labs/Explore/medias`, under `assets/builds/techskills/<YYYY-MM-DD-name>/`.
+- **Publication destinations** — see `~/Labs/Explore/medias/AGENTS.md` ("Publication references") and `~/.agents/skills/k-medias/SKILL.md`. Never commit media assets into `techskills`.
 
 ### Tutorial Style Guide (local mandate — enforced in this project)
 
@@ -132,7 +148,7 @@ Every agent adding or editing a `.md` tutorial MUST follow:
    6. `git commit -m "docs: add <tutorial-name> tutorial"`
    7. `git push github HEAD && git push gitlab HEAD`
 
-6. **No build step.** Pure Markdown + Docsify. No Node, no bundler.
+6. **Two publication paths, no frontend framework.** GitHub Pages serves pure Markdown + Docsify (unchanged); the HF Static Space serves `dist/` compiled by `make build` (Python-Markdown + Pygments, no Node, no bundler, no CDN). After changing a tutorial or `_sidebar.md`, run `make build && make deploy-hf` to refresh the Space.
 
 ### Templates (per-domain homes + `apps/assets/templates/AGENTS.md` index)
 

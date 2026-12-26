@@ -6,7 +6,23 @@ No theory, no made-up examples. Everything here was lived on my machine and docu
 
 ## 🌐 Live Site
 
-- **GitHub Pages:** [https://kpihx.github.io/techskills/](https://kpihx.github.io/techskills/)
+- **GitHub Pages (Docsify):** [https://kpihx.github.io/techskills/](https://kpihx.github.io/techskills/)
+- **Hugging Face Static Space:** [https://kpihx-techskills.static.hf.space](https://kpihx-techskills.static.hf.space) · [Space repo](https://huggingface.co/spaces/KpihX/techskills)
+- **GitLab mirror:** [https://gitlab.com/kpihx/techskills](https://gitlab.com/kpihx/techskills)
+
+## 🚀 Build & Deploy
+
+The static site is compiled from Markdown into `dist/` (no CDN, no runtime Markdown rendering):
+
+```bash
+make build       # compile all tutorials, sidebar, assets -> dist/
+make deploy-hf   # build + push dist/ to the Hugging Face Static Space
+make push        # push source to GitHub and GitLab (Pages stays intact)
+```
+
+Build requirements: `uv` with `markdown` and `pygments` (cached automatically by `uv run --with`).
+The generated site includes Pygments syntax highlighting, copy buttons on every code block,
+dark/light theme toggle, instant search, and interactive widgets.
 
 ---
 
@@ -107,6 +123,26 @@ MCPs work inside MCP hosts only. The **proxies** port the same catalogs to plain
 | [xargs](sh/xargs_tutorial.md) | Pipe parallelism — turning stdin into command arguments |
 | [tee](sh/tee_tutorial.md) | Stream splitting — simultaneously write to file and stdout |
 | [globbing vs regex](sh/globbing_vs_regex.md) | Shell glob patterns vs regular expressions — when each applies |
+
+## 🧩 Interactive Widgets
+
+Any tutorial can embed a self-contained interactive widget with a `widget` fenced block (JSON config) — no external JS required. Four types are built in: `tabs`, `quiz`, `checklist`, `terminal`.
+
+```widget
+{"type":"tabs","tabs":[{"title":"Markdown","content":"Write the field note once in <code>.md</code>."},{"title":"Static HTML","content":"<code>scripts/build.py</code> compiles it to <code>dist/*.html</code> with syntax highlighting and copy buttons."},{"title":"Deploy","content":"<code>make deploy-hf</code> pushes <code>dist/</code> to the Hugging Face Static Space."}]}
+```
+
+```widget
+{"type":"quiz","question":"What does the static builder emit for every fenced code block?","options":["A CDN Docsify script","A highlighted block with a Copy button","A raw <pre> with no styling"],"answer":1,"explanation":"Each fence is highlighted with Pygments and wrapped with a language label plus a Copy button."}
+```
+
+```widget
+{"type":"checklist","title":"Static site feature check","items":["Pygments syntax highlighting (dark + light palettes)","Copy button on every code block","Dark/light theme with localStorage persistence","Interactive widgets (tabs, quiz, checklist, terminal)"]}
+```
+
+```widget
+{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell — type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 49 HTML pages, 475 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
+```
 
 ---
 
