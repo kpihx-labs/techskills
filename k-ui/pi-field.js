@@ -1,7 +1,7 @@
-/* k-ui - M1 Flux Fluide: persistent π particle field engine (vanilla build)
+/* k-ui - M1 Flux Fluide / V2 Coins Degrades: persistent π particle field (vanilla build)
  * Source of truth: ~/Labs/KpihX-Labs/k-ui/pi/pi-field.ts
  * Fixed 13.5px π glyphs on a 15px grid, SVG/text masks via Path2D,
- * Bézier-arc morphing with soft mitosis / fusion, prefers-reduced-motion aware.
+ * Bézier-arc morphing, uniform background opacity, zero mouse magnetism.
  *
  * Declarative bindings:
  *   <canvas class="k-pi-canvas" data-pi-default="text:techskills"
@@ -19,10 +19,9 @@
   var COVERAGE_H = 0.76;
   var CYCLE_MS = 8000;
   var FRAME_SELECTOR = ".k-card, .card, .k-btn, .btn-primary, .btn-ghost, [data-pi-frame]";
-  var MOUSE_RADIUS = 120;
-  var MOUSE_PULL = 7.5;
   var FRAME_PAD = 9;
   var FRAME_MAX = 24;
+  var FRAME_EDGE_FADE = 0.35;
 
   function parseSpec(raw) {
     var t = String(raw || "").trim();
@@ -49,32 +48,41 @@
     });
   }
 
-  function perimeterPoints(rect, count, pad) {
+  function frameSlots(rect, count, pad) {
     var p = pad == null ? FRAME_PAD : pad;
     var x0 = rect.left - p;
     var y0 = rect.top - p;
     var w = rect.width + p * 2;
     var h = rect.height + p * 2;
+    var slots = [
+      { x: Math.round(x0), y: Math.round(y0), fade: 1 },
+      { x: Math.round(x0 + w), y: Math.round(y0), fade: 1 },
+      { x: Math.round(x0 + w), y: Math.round(y0 + h), fade: 1 },
+      { x: Math.round(x0), y: Math.round(y0 + h), fade: 1 }
+    ];
+    var rest = Math.max(0, count - 4);
     var perim = 2 * (w + h);
-    var pts = [];
-    for (var i = 0; i < count; i++) {
-      var d = (i / count) * perim;
-      if (d < w) pts.push({ x: x0 + d, y: y0 });
-      else if (d < w + h) pts.push({ x: x0 + w, y: y0 + (d - w) });
-      else if (d < 2 * w + h) pts.push({ x: x0 + w - (d - w - h), y: y0 + h });
-      else pts.push({ x: x0, y: y0 + h - (d - 2 * w - h) });
+    for (var i = 0; i < rest; i++) {
+      var d = ((i + 0.5) / rest) * perim;
+      var x, y, u;
+      if (d < w) { x = x0 + d; y = y0; u = d / w; }
+      else if (d < w + h) { x = x0 + w; y = y0 + (d - w); u = (d - w) / h; }
+      else if (d < 2 * w + h) { x = x0 + w - (d - w - h); y = y0 + h; u = (d - w - h) / w; }
+      else { x = x0; y = y0 + h - (d - 2 * w - h); u = (d - 2 * w - h) / h; }
+      var edgeDist = 1 - Math.abs(2 * u - 1);
+      slots.push({ x: Math.round(x), y: Math.round(y), fade: 1 - FRAME_EDGE_FADE * edgeDist });
     }
-    return pts;
+    return slots;
   }
 
-  function makeParticle(sx, sy, tx, ty, sa, ta, curl, delay, phase, weight, role) {
+  function makeParticle(sx, sy, tx, ty, sa, ta, curl, delay, role) {
     return {
       sx: sx, sy: sy, tx: tx, ty: ty,
       x: sx, y: sy,
       sa: sa, ta: ta, alpha: sa,
-      curl: curl, delay: delay, phase: phase, weight: weight, role: role,
+      curl: curl, delay: delay, role: role,
       detached: false, returning: false,
-      fx: tx, fy: ty,
+      fx: tx, fy: ty, ffade: 1,
       fsx: sx, fsy: sy,
       ft: 0
     };
@@ -104,7 +112,6 @@
     var particles = [];
     var morphStart = 0;
     var morphDur = 1350;
-    var mouseX = -9999, mouseY = -9999;
     var activeFrame = null;
     var destroyed = false;
 
@@ -194,7 +201,7 @@
         for (var c = 0; c < COLS; c++) {
           var idx = r * COLS + c;
           if (data[idx * 4 + 3] > 90 && hash2d(c + 13, r + 7) <= 0.93) {
-            pts.push({ x: c * cellPx + ox, y: r * cellPx + oy, w: 0.72 + hash2d(c, r) * 0.30 });
+            pts.push({ x: Math.round(c * cellPx + ox), y: Math.round(r * cellPx + oy) });
           }
         }
       }
@@ -212,26 +219,17 @@
         var alive = particles.filter(function (p) { return p.role !== "retire"; });
 
         if (alive.length === 0 || reducedMotion) {
-          particles = targets.map(function (t, i) {
-            return makeParticle(
-              t.x, t.y, t.x, t.y,
-              reducedMotion ? t.w : 0,
-              t.w,
-              0,
-              reducedMotion ? 0 : (i / Math.max(1, targets.length)) * 220,
-              (i * 0.37) % (Math.PI * 2),
-              t.w,
-              "keep"
-            );
+          particles = targets.map(function (t) {
+            return makeParticle(t.x, t.y, t.x, t.y, 1, 1, 0, 0, "keep");
           });
           morphStart = now;
-          morphDur = 900;
+          morphDur = 1350;
           if (reducedMotion) drawFrame(0);
           return;
         }
 
         var sources = spatialSort(alive.map(function (p) {
-          return { x: p.x, y: p.y, alpha: p.alpha, weight: p.weight };
+          return { x: p.x, y: p.y, alpha: p.alpha };
         }), cellPx);
         var N = sources.length;
         var M = targets.length;
@@ -245,14 +243,7 @@
           var dist = Math.hypot(t.x - s.x, t.y - s.y);
           var curl = (i % 2 === 0 ? 1 : -1) * Math.min(72, dist * 0.22);
           var delay = Math.min(260, (dist / Math.max(W, 1)) * 240 + (i % 7) * 14);
-          next.push(makeParticle(
-            s.x, s.y, t.x, t.y,
-            s.alpha, t.w,
-            curl, delay,
-            (i * 0.41) % (Math.PI * 2),
-            t.w,
-            "keep"
-          ));
+          next.push(makeParticle(s.x, s.y, t.x, t.y, s.alpha, 1, curl, delay, "keep"));
         }
 
         if (N > M) {
@@ -266,8 +257,6 @@
               s2.alpha, 0,
               (k % 2 === 0 ? 1 : -1) * 32,
               (k % 9) * 18,
-              k * 0.5,
-              s2.weight,
               "retire"
             ));
           }
@@ -310,7 +299,7 @@
         })
         .slice(0, count)
         .sort(function (a, b) { return angleOf(a.x, a.y) - angleOf(b.x, b.y); });
-      var slots = perimeterPoints(rect, chosen.length)
+      var slots = frameSlots(rect, chosen.length)
         .sort(function (a, b) { return angleOf(a.y, a.x) - angleOf(b.y, b.x); });
 
       chosen.forEach(function (p, idx) {
@@ -320,6 +309,7 @@
         p.fsy = p.y;
         p.fx = slots[idx].x;
         p.fy = slots[idx].y;
+        p.ffade = slots[idx].fade;
         p.ft = 0;
       });
     }
@@ -341,7 +331,7 @@
       ctx.clearRect(0, 0, W, H);
       var style = getComputedStyle(html);
       var rgb = style.getPropertyValue("--k-pi-rgb").trim() || "224, 224, 228";
-      var baseAlpha = parseFloat(style.getPropertyValue("--k-pi-alpha")) || 0.25;
+      var baseAlpha = Math.min(0.65, parseFloat(style.getPropertyValue("--k-pi-alpha")) || 0.25);
 
       ctx.font = '500 ' + fontPx + 'px "JetBrains Mono", monospace';
       ctx.textAlign = "center";
@@ -349,13 +339,13 @@
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
-        var bx, by, rawT = 1;
+        var bx, by;
         if (reducedMotion) {
           bx = p.tx;
           by = p.ty;
           p.alpha = p.ta;
         } else {
-          rawT = Math.max(0, Math.min(1, (now - morphStart - p.delay) / morphDur));
+          var rawT = Math.max(0, Math.min(1, (now - morphStart - p.delay) / morphDur));
           var t = easeInOutCubic(rawT);
           if (rawT < 1) {
             var mx = (p.sx + p.tx) / 2;
@@ -381,9 +371,9 @@
           var et = easeInOutCubic(p.ft);
           p.x = p.fsx + (p.fx - p.fsx) * et;
           p.y = p.fsy + (p.fy - p.fsy) * et;
-          var fa = Math.min(0.65, baseAlpha * p.weight * (0.88 + 0.12 * et));
+          var fa = baseAlpha * (1 + (p.ffade - 1) * et);
           ctx.fillStyle = "rgba(" + rgb + ", " + fa.toFixed(3) + ")";
-          ctx.fillText("π", p.x, p.y);
+          ctx.fillText("π", Math.round(p.x), Math.round(p.y));
           continue;
         } else if (p.returning) {
           p.ft = Math.min(1, (p.ft || 0) + 0.05);
@@ -397,21 +387,9 @@
         }
 
         if (p.alpha <= 0.01) continue;
-        var drawX = p.x, drawY = p.y;
-        if (!p.detached && !p.returning && rawT >= 1 && mouseX > -1000) {
-          var mdx = mouseX - p.x;
-          var mdy = mouseY - p.y;
-          var md = Math.hypot(mdx, mdy);
-          if (md > 1 && md < MOUSE_RADIUS) {
-            var pull = (1 - md / MOUSE_RADIUS) * MOUSE_PULL;
-            drawX += (mdx / md) * pull;
-            drawY += (mdy / md) * pull;
-          }
-        }
-        var breath = reducedMotion || rawT < 1 ? 1 : 0.86 + 0.14 * Math.sin(now * 0.0016 + p.phase);
-        var a = Math.min(0.65, p.alpha * baseAlpha * p.weight * breath);
+        var a = baseAlpha * p.alpha;
         ctx.fillStyle = "rgba(" + rgb + ", " + a.toFixed(3) + ")";
-        ctx.fillText("π", drawX, drawY);
+        ctx.fillText("π", Math.round(p.x), Math.round(p.y));
       }
     }
 
@@ -453,21 +431,12 @@
       if (next && activeFrame.contains(next)) return;
       releaseFrame();
     };
-    var onMouseMove = function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-    var onWindowLeave = function () {
-      mouseX = -9999;
-      mouseY = -9999;
-      releaseFrame();
-    };
+    var onWindowLeave = function () { releaseFrame(); };
 
     document.addEventListener("mouseover", onPointerOver, { passive: true });
     document.addEventListener("mouseout", onPointerOut, { passive: true });
     document.addEventListener("focusin", onFocusIn, { passive: true });
     document.addEventListener("focusout", onFocusOut, { passive: true });
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mouseleave", onWindowLeave);
 
     var listeners = [];
@@ -537,7 +506,6 @@
     return function destroy() {
       destroyed = true;
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onWindowLeave);
       document.removeEventListener("mouseover", onPointerOver);
       document.removeEventListener("mouseout", onPointerOut);
