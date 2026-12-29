@@ -1,16 +1,16 @@
-# 🦀 Node.js Version Management — fnm (Fast Node Manager)
+# 🦀 Node.js Version Management - fnm (Fast Node Manager)
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 26.04)
-> **Live since:** 2026-07-24 — replaced nvm for dynamic version switching
+> **Live since:** 2026-07-24 - replaced nvm for dynamic version switching
 > **Status:** Production-stable
 
 ---
 
 fnm is a Rust-based Node version manager. It solves the same problem as nvm
 (install and switch Node.js versions) but with two crucial differences:
-- **~15ms shell startup** vs ~700ms for nvm (no shell function — it's a binary)
-- **Dynamic multishell PATH** — no hardcoded version in `.kshrc`
-- **Native `--use-on-cd`** — auto-switches when you `cd` into a project
+- **~15ms shell startup** vs ~700ms for nvm (no shell function - it's a binary)
+- **Dynamic multishell PATH** - no hardcoded version in `.kshrc`
+- **Native `--use-on-cd`** - auto-switches when you `cd` into a project
 
 ```
           nvm (bash)                          fnm (Rust)
@@ -55,10 +55,10 @@ This installs the `fnm` binary to `~/.local/share/fnm/fnm`.
 
 ## Shell configuration (`.kshrc`)
 
-fnm is loaded in the universal hub (`.kshrc`) — the same place nvm was before:
+fnm is loaded in the universal hub (`.kshrc`) - the same place nvm was before:
 
 ```bash
-# ~/.kshrc — fnm (Fast Node Manager)
+# ~/.kshrc - fnm (Fast Node Manager)
 FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
     export PATH="$FNM_PATH:$PATH"
@@ -68,7 +68,7 @@ fi
 
 `--use-on-cd` adds a `chpwd` hook to zsh: when you `cd` into a directory with
 `.nvmrc` or `.node-version`, fnm auto-switches to the correct Node version.
-If no version file exists, nothing happens — zero overhead per `cd`.
+If no version file exists, nothing happens - zero overhead per `cd`.
 
 ### What `fnm env` actually sets
 
@@ -90,7 +90,7 @@ The `multishells/<id>/bin/` directory is a **symlink farm**:
 
 Each shell gets its **own** multishell directory. When you `fnm use 26`, fnm
 creates a **new** multishell pointing to v26 and updates the shell's PATH.
-Old multishells accumulate on disk — see "Known issues" below.
+Old multishells accumulate on disk - see "Known issues" below.
 
 ---
 
@@ -127,7 +127,7 @@ fnm current
 ## npm-global compatibility
 
 fnm works with npm-global **identically** to nvm. The same `.npmrc` prefix
-config applies — no changes needed:
+config applies - no changes needed:
 
 ```
 # ~/.npmrc
@@ -135,13 +135,13 @@ prefix=/home/kpihx/.npm-global
 ```
 
 ```
-# ~/.kshrc — belt-and-suspenders for interactive shells
+# ~/.kshrc - belt-and-suspenders for interactive shells
 export NPM_CONFIG_PREFIX="$HOME/.npm-global"
 export PATH="$HOME/.npm-global/bin:$PATH"
 ```
 
 Why this works:
-- `.npmrc` is read by **every** npm invocation — shell, subprocess, systemd, MCP
+- `.npmrc` is read by **every** npm invocation - shell, subprocess, systemd, MCP
 - NPM_CONFIG_PREFIX is a redundant safety net for interactive shells
 - fnm doesn't warn about the prefix (unlike nvm which prints a warning)
 - Global CLIs are accessible from any context, regardless of fnm state
@@ -219,9 +219,9 @@ Old versions can be removed with `fnm uninstall 22` to save space.
 | Issue | Description | Impact | Mitigation |
 |-------|-------------|--------|------------|
 | **Multishell accumulation** (#1478, #1515) | Each `fnm env` or `fnm use` creates a multishell symlink in `/run/user/.../fnm_multishells/`. These are never auto-cleaned. Over months, thousands of symlinks accumulate. | Minimal disk waste (tiny symlinks). Occasional `/run/user/` quota concerns. | Cleanup: `rm -rf /run/user/1000/fnm_multishells/` (fnm recreates as needed) |
-| **systemd PATH bleed** (#1551) | `fnm env` without interactive guard can leak into systemd user session PATH on KDE. | Low — KπX doesn't use KDE. | Interactive guard in `.kshrc` handles this. |
-| **Semver `x` → `0`** (#1532) | `engine.node: "<=24.x.x"` parsed as `<=24.0.0`. | Low — `.nvmrc` with `24` works correctly. | Use `fnm install 24` or `echo "24" > .nvmrc` |
-| **npm version tied to default node** (#434) | Unlike nvm, npm version is not isolated per node version. The global npm is shared. | Low — you use a single node version (v24). | Not a problem for KπX. |
+| **systemd PATH bleed** (#1551) | `fnm env` without interactive guard can leak into systemd user session PATH on KDE. | Low - KπX doesn't use KDE. | Interactive guard in `.kshrc` handles this. |
+| **Semver `x` → `0`** (#1532) | `engine.node: "<=24.x.x"` parsed as `<=24.0.0`. | Low - `.nvmrc` with `24` works correctly. | Use `fnm install 24` or `echo "24" > .nvmrc` |
+| **npm version tied to default node** (#434) | Unlike nvm, npm version is not isolated per node version. The global npm is shared. | Low - you use a single node version (v24). | Not a problem for KπX. |
 
 ---
 
@@ -241,11 +241,11 @@ fnm default 24
 # 3. Update any systemd service paths
 #    Replace ~/.nvm/versions/node/... with ~/.local/share/fnm/node-versions/...
 
-# 4. Remove nvm (optional — frees ~300MB)
+# 4. Remove nvm (optional - frees ~300MB)
 rm -rf ~/.nvm
 ```
 
-npm-global tools in `~/.npm-global/` are **unaffected** — no reinstall needed.
+npm-global tools in `~/.npm-global/` are **unaffected** - no reinstall needed.
 
 ```bash
 # Verify after migration
@@ -273,6 +273,6 @@ npm ls -g --depth=0 | wc -l   # → 15 (all tools present)
 
 ## References
 
-- [npm-prefix.md](dev/npm-prefix.md) — npm global prefix setup, the EACCES trap, and why `.npmrc` prefix is the correct approach
-- [tools.md](tools.md) — tool inventory
-- [fnm GitHub](https://github.com/Schniz/fnm) — upstream repository (25K stars)
+- [npm-prefix.md](dev/npm-prefix.md) - npm global prefix setup, the EACCES trap, and why `.npmrc` prefix is the correct approach
+- [tools.md](tools.md) - tool inventory
+- [fnm GitHub](https://github.com/Schniz/fnm) - upstream repository (25K stars)

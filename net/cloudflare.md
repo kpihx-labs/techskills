@@ -2,11 +2,11 @@
 
 > **Agent skill (SOT):** `$HOME/.agents/skills/k-cloudflare/SKILL.md` · **Setup:** `k-cloudflare/references/setup.md`  
 > **Workstation:** `flarectl` only · **`cloudflared` quarantined** → `k-cloudflare/references/cloudflared-quarantine.md` (quick tunnel / localhost)  
-> **Email Routing (live):** `k-cloudflare/references/email-routing-ops.md` — `kpihx@kpihx-labs.com` → Gmail via API (`curl`, not `flarectl`)
+> **Email Routing (live):** `k-cloudflare/references/email-routing-ops.md` - `kpihx@kpihx-labs.com` → Gmail via API (`curl`, not `flarectl`)
 
-Manage Cloudflare DNS, zones, and records from the terminal — no browser, no dashboard. Prod tunnel connector runs on **homelab server**, not the dev laptop.
+Manage Cloudflare DNS, zones, and records from the terminal - no browser, no dashboard. Prod tunnel connector runs on **homelab server**, not the dev laptop.
 
-Managing `kpihx-labs.com` DNS from the browser gets tedious fast — especially when you need to add or update records for Traefik, Let's Encrypt, or new homelab services. `flarectl` is Cloudflare's official Go CLI: it reads a single API token and gives you full zone and DNS management from your terminal.
+Managing `kpihx-labs.com` DNS from the browser gets tedious fast - especially when you need to add or update records for Traefik, Let's Encrypt, or new homelab services. `flarectl` is Cloudflare's official Go CLI: it reads a single API token and gives you full zone and DNS management from your terminal.
 
 ---
 
@@ -29,7 +29,7 @@ Cloudflare API v4 (api.cloudflare.com)
 
 ## 📦 Install
 
-`flarectl` is a Go binary — install via `go install`:
+`flarectl` is a Go binary - install via `go install`:
 
 ```bash
 go install github.com/cloudflare/cloudflare-go/cmd/flarectl@latest
@@ -63,7 +63,7 @@ env | grep -E "CF_" | cut -d= -f1
 ### Creating an API token (Cloudflare dashboard)
 
 1. `dash.cloudflare.com` → Profile → API Tokens → **Create Token**
-2. Use template: **Edit zone DNS** — gives full DNS management
+2. Use template: **Edit zone DNS** - gives full DNS management
 3. Scope: specific zone (`kpihx-labs.com`) or all zones
 4. Copy the token → store in Bitwarden
 
@@ -95,7 +95,7 @@ flarectl dns create --zone kpihx-labs.com \
 flarectl dns create --zone kpihx-labs.com \
   --name "n8n" --type CNAME --content "homelab.kpihx-labs.com" --ttl 120
 
-# Update a record (by ID — get ID from dns list)
+# Update a record (by ID - get ID from dns list)
 flarectl dns update --zone kpihx-labs.com \
   --id <record-id> --content "100.x.x.x"
 
@@ -163,7 +163,7 @@ print('vault' in str(existing))
 
 ## 🔐 Security
 
-The `CF_API_TOKEN` injected by bw-env has scope limited to DNS edit on `kpihx-labs.com` — not account-wide admin. This is the principle of least privilege: if the token leaks (e.g., in shell history), an attacker can only edit DNS on that one zone.
+The `CF_API_TOKEN` injected by bw-env has scope limited to DNS edit on `kpihx-labs.com` - not account-wide admin. This is the principle of least privilege: if the token leaks (e.g., in shell history), an attacker can only edit DNS on that one zone.
 
 ```
 Scope strategy:

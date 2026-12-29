@@ -1,4 +1,4 @@
-# 🍷 Wine — 32-bit Isolation and HiDPI Display
+# 🍷 Wine - 32-bit Isolation and HiDPI Display
 
 > **Machine:** KpihX-Ubuntu | **Date:** 2026-01-08
 
@@ -11,16 +11,16 @@ The solution: **isolated prefixes per architecture** + **registry-level DPI tuni
 ## Core Concept: WINEPREFIX as a Container
 
 Wine recreates a Windows environment (C: drive + registry) called a **WINEPREFIX**.
-Default: `~/.wine`. Dangerous for mixed installs — one app can corrupt another's setup.
+Default: `~/.wine`. Dangerous for mixed installs - one app can corrupt another's setup.
 
 Rule: **one prefix per context** (32-bit apps get their own prefix).
 
-## 32-bit Isolation — Aliases
+## 32-bit Isolation - Aliases
 
 Add to `~/.kshrc` (or `~/.zshrc`):
 
 ```bash
-# Wine 32-bit isolation — separate prefix, forced win32 arch
+# Wine 32-bit isolation - separate prefix, forced win32 arch
 alias wine32='WINEPREFIX=~/.wine32 WINEARCH=win32 wine'
 alias winecfg32='WINEPREFIX=~/.wine32 WINEARCH=win32 winecfg'
 alias winetricks32='WINEPREFIX=~/.wine32 WINEARCH=win32 winetricks'
@@ -28,11 +28,11 @@ alias winetricks32='WINEPREFIX=~/.wine32 WINEARCH=win32 winetricks'
 
 First run of `winecfg32` creates `~/.wine32` as a clean 32-bit Windows install.
 
-## HiDPI Fix — Virtual Desktop + DPI Scaling
+## HiDPI Fix - Virtual Desktop + DPI Scaling
 
 Two levers for 4K readability:
-1. **LogPixels** — tells Windows "more pixels per inch" → larger fonts
-2. **Virtual Desktop** — confines the app in a fixed-size window (e.g. 1080p)
+1. **LogPixels** - tells Windows "more pixels per inch" → larger fonts
+2. **Virtual Desktop** - confines the app in a fixed-size window (e.g. 1080p)
 
 ```bash
 # 1. Clean any previous DPI attempt

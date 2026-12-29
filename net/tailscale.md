@@ -1,4 +1,4 @@
-# 🔒 Tailscale — SSH to Your Homelab, From Anywhere
+# 🔒 Tailscale - SSH to Your Homelab, From Anywhere
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10) · **Node:** `kpihx-labs` (homelab server)
 > **Lived on:** 2026-03 · **Status:** Production-stable
@@ -13,7 +13,7 @@ ssh kpihx-labs
 
 Configured once in `~/.ssh/config`, forgotten since. Clean, simple, instant.
 
-Then one evening it stopped working. Not "connection refused" — worse: it
+Then one evening it stopped working. Not "connection refused" - worse: it
 connected to *something*, but not my homelab. A wrong-host-key warning,
 a login prompt for a machine I didn't recognize. DNS was lying to me.
 
@@ -23,11 +23,11 @@ That was my introduction to Tailscale.
 
 ## What Tailscale actually does
 
-Before the fix — let me explain what was broken, and why Tailscale is the right answer.
+Before the fix - let me explain what was broken, and why Tailscale is the right answer.
 
 My homelab sits behind NAT, on a private network I don't fully control. Opening a port and exposing SSH to the internet is not something I want to do. VPNs are an option, but traditional VPNs route *all* traffic through a server, which is slow and complicated to maintain.
 
-Tailscale is different. It builds a **WireGuard mesh** between your devices — each device talks directly to the others over encrypted tunnels, with no central server in the data path. Every machine gets a stable IP in the `100.x.x.x` range and a hostname resolvable via **MagicDNS** — Tailscale's built-in DNS resolver.
+Tailscale is different. It builds a **WireGuard mesh** between your devices - each device talks directly to the others over encrypted tunnels, with no central server in the data path. Every machine gets a stable IP in the `100.x.x.x` range and a hostname resolvable via **MagicDNS** - Tailscale's built-in DNS resolver.
 
 ```
 Without Tailscale:
@@ -45,14 +45,14 @@ With Tailscale:
             → Tailscale IP → tunnel ✅
 ```
 
-The result: `ssh kpihx-labs` works from any network — home, campus WiFi,
-phone hotspot — with zero port forwarding, zero public exposure.
+The result: `ssh kpihx-labs` works from any network - home, campus WiFi,
+phone hotspot - with zero port forwarding, zero public exposure.
 
 ---
 
 ## Installing Tailscale
 
-The official install script handles everything — GPG key, apt repo, daemon:
+The official install script handles everything - GPG key, apt repo, daemon:
 
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh
@@ -66,7 +66,7 @@ sudo tailscale up
 
 A URL appears in the terminal. Open it in a browser, log in with your
 Tailscale account, and authorize the machine. The daemon stays running
-after reboot — nothing else to configure.
+after reboot - nothing else to configure.
 
 Verify both machines are visible to each other:
 
@@ -94,7 +94,7 @@ Host kpihx-labs
 ```
 
 `ServerAliveInterval` keeps the connection from dropping silently on idle
-links — important when SSH-ing over cellular or flaky WiFi.
+links - important when SSH-ing over cellular or flaky WiFi.
 
 ---
 
@@ -103,7 +103,7 @@ links — important when SSH-ing over cellular or flaky WiFi.
 For a few weeks, everything was perfect. Then I went back to campus.
 
 On the École Polytechnique network, `ssh kpihx-labs` started resolving to
-a wrong IP again — the same symptom as before Tailscale. But Tailscale was
+a wrong IP again - the same symptom as before Tailscale. But Tailscale was
 running, connected, and `kpihx-labs` was showing as `active`.
 
 The problem wasn't Tailscale. It was DNS ordering.
@@ -111,7 +111,7 @@ The problem wasn't Tailscale. It was DNS ordering.
 Here's what happens under the hood. Ubuntu uses `systemd-resolved` as a
 stub DNS resolver. It builds a search domain list from two sources: your
 global config, and whatever the current WiFi's DHCP pushes. On X campus,
-the DHCP pushes `eleves.polytechnique.fr` as a `DefaultRoute=yes` domain —
+the DHCP pushes `eleves.polytechnique.fr` as a `DefaultRoute=yes` domain -
 meaning it wants to be consulted first for everything.
 
 ```
@@ -127,7 +127,7 @@ What systemd-resolved sees on campus WiFi:
     (never reaches Tailscale's resolver)
 ```
 
-The fix is to anchor Tailscale's DNS resolver at the **global** level —
+The fix is to anchor Tailscale's DNS resolver at the **global** level -
 before any per-link config from DHCP. Global entries always win over
 per-link in systemd-resolved's priority model.
 
@@ -150,8 +150,8 @@ Domains=tail2527bd.ts.net ~ts.net
 
 Two things happening here:
 
-- `DNS=100.100.100.100` — Tailscale's MagicDNS resolver, set at global level.
-- `~ts.net` — a *routing domain*. The tilde prefix means: any `*.ts.net`
+- `DNS=100.100.100.100` - Tailscale's MagicDNS resolver, set at global level.
+- `~ts.net` - a *routing domain*. The tilde prefix means: any `*.ts.net`
   query goes **only** to `100.100.100.100`, never to any other resolver.
   Campus DNS cannot intercept it.
 
@@ -176,11 +176,11 @@ sudo systemctl restart systemd-resolved
 resolvectl status | grep -A8 "Global"
 ```
 
-This fix survives DHCP renews and WiFi reconnects — `/etc/systemd/resolved.conf.d/`
+This fix survives DHCP renews and WiFi reconnects - `/etc/systemd/resolved.conf.d/`
 has permanent priority over per-link config.
 
 > **`tail2527bd.ts.net`** is your Tailscale tailnet's search domain. Find
-> yours in the Tailscale admin panel, or run `tailscale status` — it appears
+> yours in the Tailscale admin panel, or run `tailscale status` - it appears
 > in the DNS section. It does not change unless you change your tailnet name.
 
 ---
@@ -191,7 +191,7 @@ With DNS fixed, `ssh kpihx-labs` resolves correctly and Tailscale routes
 the connection. But authentication still needs an SSH key.
 
 I don't store SSH keys as files on disk. I use **Bitwarden Desktop** as my
-SSH agent — keys live in the vault, encrypted at rest, and Bitwarden
+SSH agent - keys live in the vault, encrypted at rest, and Bitwarden
 exposes them through a local socket when unlocked.
 
 The socket path is `~/.bitwarden-ssh-agent.sock`. To wire it as the SSH
@@ -211,7 +211,7 @@ ssh-add -l
 # → Lists SSH keys currently loaded from Bitwarden
 ```
 
-When you first SSH to a new host — or push to GitHub for the first time —
+When you first SSH to a new host - or push to GitHub for the first time -
 Bitwarden Desktop pops up a confirmation dialog. Approve it, and the
 connection proceeds. Subsequent connections to the same host are automatic
 until you lock the vault.
@@ -292,7 +292,7 @@ Recreate it and run `sudo systemctl restart systemd-resolved`.
 → Bitwarden Desktop is locked or not running. Unlock it, then retry.
 
 **First SSH to a host hangs or fails**
-→ Bitwarden popup is waiting for your approval. Check the desktop — there's
+→ Bitwarden popup is waiting for your approval. Check the desktop - there's
 a dialog asking you to confirm the key use.
 
 **`tailscale status` shows `kpihx-labs` as offline**

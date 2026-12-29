@@ -7,14 +7,14 @@
 
 I had been running bw-env for months and the secret injection worked
 perfectly in every terminal I opened. Then I started writing Python scripts
-that called `os.environ["SOME_API_KEY"]` — and got `KeyError`. Same machine,
+that called `os.environ["SOME_API_KEY"]` - and got `KeyError`. Same machine,
 same secrets, same shell. Why?
 
 Later, when I added AI CLI widgets to WaveTerm, the exact same failure
 appeared: the CLIs launched but couldn't authenticate. The env was empty.
 
 Both problems have the same root cause: **not all Zsh instances source the
-same startup files**. Understanding which file is sourced when — and why —
+same startup files**. Understanding which file is sourced when - and why -
 unlocks the whole picture.
 
 ---
@@ -23,7 +23,7 @@ unlocks the whole picture.
 
 Zsh has three startup files that each target a different kind of shell
 invocation. They are not interchangeable. They are not a hierarchy where
-the last one "wins" — they are three separate entry points.
+the last one "wins" - they are three separate entry points.
 
 ```
 Shell invocation type          Files sourced
@@ -61,7 +61,7 @@ Visual map:
 
 ## 📁 What Each File Is For
 
-### `.zshenv` — The Universal Stub
+### `.zshenv` - The Universal Stub
 
 Sourced by **every** Zsh process without exception: interactive, non-interactive,
 login, non-login, scripts called with `zsh script.sh`, subshells, everything.
@@ -76,39 +76,39 @@ login, non-login, scripts called with `zsh script.sh`, subshells, everything.
 - Interactive aliases or prompt setup
 - Anything that produces output (breaks scripts)
 
-On KpihX-Ubuntu, `.zshenv` is intentionally minimal — it only sources
+On KpihX-Ubuntu, `.zshenv` is intentionally minimal - it only sources
 `.cargo/env` and bun completions. Secrets are deliberately NOT put here
 because `.zshenv` is sourced even in untrusted script contexts.
 
 ```bash
-# ~/.zshenv — current state (KpihX-Ubuntu)
+# ~/.zshenv - current state (KpihX-Ubuntu)
 . "$HOME/.cargo/env"
 [ -s "/home/kpihx/.bun/_bun" ] && source "/home/kpihx/.bun/_bun"
 ```
 
-### `.zprofile` — The Login Shell Hook
+### `.zprofile` - The Login Shell Hook
 
-Sourced only for **login shells** — when Zsh is started as the first shell
+Sourced only for **login shells** - when Zsh is started as the first shell
 of a session: SSH connections, TTY consoles, `zsh -l`, `zsh --login`, and
 GUI terminal emulators configured to start login shells.
 
 **What belongs here:**
-- Secret injection (bw-env, kshrc) — login implies a trusted, full session
+- Secret injection (bw-env, kshrc) - login implies a trusted, full session
 - Tools that need to run once per login (pyenv init, nvm, PATH augmentation)
 
 On KpihX-Ubuntu:
 
 ```bash
-# ~/.zprofile — current state
+# ~/.zprofile - current state
 [[ -f ~/.kshrc ]] && source ~/.kshrc   # Universal hub → secrets + PATH
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
 ```
 
-### `.zshrc` — The Interactive Shell Config
+### `.zshrc` - The Interactive Shell Config
 
-Sourced only for **interactive shells** — shells that have a prompt and
+Sourced only for **interactive shells** - shells that have a prompt and
 respond to user input. This is what runs when you open a terminal window.
 
 **What belongs here:**
@@ -117,11 +117,11 @@ respond to user input. This is what runs when you open a terminal window.
 - Aliases and functions used interactively
 - Key bindings, history config
 
-On KpihX-Ubuntu, `.zshrc` also sources `~/.kshrc` at line 8 — so opening
+On KpihX-Ubuntu, `.zshrc` also sources `~/.kshrc` at line 8 - so opening
 a terminal tab also gets the full secret environment:
 
 ```bash
-# ~/.zshrc — line 8
+# ~/.zshrc - line 8
 [[ -f ~/.kshrc ]] && source ~/.kshrc
 # ... then oh-my-zsh, plugins, aliases ...
 ```
@@ -141,7 +141,7 @@ Zsh session that is either login or interactive gets the full environment.
 ```
 
 `.kshrc` contains:
-- `source ~/Work/sh/bw-env/shell.sh` — triggers secret injection
+- `source ~/Work/sh/bw-env/shell.sh` - triggers secret injection
 - `export NPM_CONFIG_PREFIX`, `NVM_DIR`, `SSH_AUTH_SOCK`, `PATH` augmentations
 - Shell-agnostic aliases and functions
 
@@ -153,7 +153,7 @@ case $- in *i*) ;; *) return ;; esac
 
 This guard blocks interactive-only content (aliases, prompts) from running
 in non-interactive contexts. It MUST be placed **after** all `export`
-statements — if placed at the top (like in a standard `.bashrc`), it silently
+statements - if placed at the top (like in a standard `.bashrc`), it silently
 blocks all exports for non-interactive shells, breaking MCPs and scripts.
 
 ---
@@ -165,7 +165,7 @@ Here's the concrete problem that triggered this investigation.
 When you launch WaveTerm from the desktop (app menu, `.desktop` file, dock),
 the desktop session manager starts it with a **minimal environment**. There
 is no shell involved. The process inherits only what the display server
-provides — typically `HOME`, `USER`, `DISPLAY`, `WAYLAND_DISPLAY`, `PATH`
+provides - typically `HOME`, `USER`, `DISPLAY`, `WAYLAND_DISPLAY`, `PATH`
 (system default only), and a handful of XDG variables.
 
 ```
@@ -188,16 +188,16 @@ The same gap exists for any GUI app started outside a terminal:
 
 And for scripts invoked without a login shell:
 ```python
-# script.py — called as: python3 script.py
+# script.py - called as: python3 script.py
 import os
-os.environ["GEMINI_API_KEY"]  # KeyError — not in env
+os.environ["GEMINI_API_KEY"]  # KeyError - not in env
 ```
 
 ---
 
 ## 🔧 The Fix: `zsh -l -c`
 
-The fix for both cases — WaveTerm cmd widgets and Python scripts — is to
+The fix for both cases - WaveTerm cmd widgets and Python scripts - is to
 explicitly invoke a **login shell** that sources `.zprofile` → `.kshrc` →
 secrets before executing the target command.
 
@@ -213,7 +213,7 @@ Execution flow:
 ```
 WaveTerm spawns: zsh -l -c 'claude --continue'
      │
-     ├── zsh sources ~/.zshenv  (minimal — cargo, bun)
+     ├── zsh sources ~/.zshenv  (minimal - cargo, bun)
      ├── zsh sources ~/.zprofile
      │        └── sources ~/.kshrc
      │                 └── sources bw-env/shell.sh
@@ -223,7 +223,7 @@ WaveTerm spawns: zsh -l -c 'claude --continue'
      └── exec: claude --continue  ← inherits full env with API keys ✅
 ```
 
-**Startup time:** ~100ms (login shell without `-i`) vs ~2–3s (with `-i` which
+**Startup time:** ~100ms (login shell without `-i`) vs ~2 - 3s (with `-i` which
 triggers oh-my-zsh + all plugins). For widgets, `-l` alone is the right choice.
 
 ### For Python scripts
@@ -257,7 +257,7 @@ MCPs registered in Claude Code that need secrets follow the same pattern:
 ```
 
 This is mandatory for any MCP binary that reads tokens from `os.environ`
-at startup — Claude Code itself is launched as a GUI child process and
+at startup - Claude Code itself is launched as a GUI child process and
 inherits the same minimal environment as WaveTerm widgets.
 
 ---
@@ -286,7 +286,7 @@ inherits the same minimal environment as WaveTerm widgets.
 ## ⚡ Quick Reference
 
 ```bash
-# Check which startup files are sourced — add this temporarily:
+# Check which startup files are sourced - add this temporarily:
 echo "sourced: $0" >> /tmp/zsh_trace.log
 # Put in .zshenv, .zprofile, .zshrc and watch what appears
 
@@ -300,7 +300,7 @@ env | grep -E "API|TOKEN" | cut -d= -f1   # run from terminal
 zsh -l -c 'python3 /path/to/script.py'
 
 # Get a single secret from Python without a full login shell subprocess per call
-# (cache the result — each zsh -l call costs ~100ms)
+# (cache the result - each zsh -l call costs ~100ms)
 import functools, subprocess
 @functools.lru_cache(maxsize=None)
 def get_secret(name: str) -> str:
@@ -313,5 +313,5 @@ def get_secret(name: str) -> str:
 
 ## 🔗 See Also
 
-- [🌊 WaveTerm](apps/waveterm.md) — cmd widget configuration and the `zsh -l -c` pattern applied
-- [🔑 bw-env — Secret Injection](system/bw-env.md) — how secrets reach `/dev/shm` and what `.kshrc` loads
+- [🌊 WaveTerm](apps/waveterm.md) - cmd widget configuration and the `zsh -l -c` pattern applied
+- [🔑 bw-env - Secret Injection](system/bw-env.md) - how secrets reach `/dev/shm` and what `.kshrc` loads

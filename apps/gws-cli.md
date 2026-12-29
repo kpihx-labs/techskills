@@ -1,6 +1,6 @@
 # Google Workspace CLI (`gws`)
 
-> Terminal access to Gmail, Drive, Calendar, Sheets, Docs, and other Workspace APIs — Discovery-based, JSON output, agent-friendly.
+> Terminal access to Gmail, Drive, Calendar, Sheets, Docs, and other Workspace APIs - Discovery-based, JSON output, agent-friendly.
 
 Package: [`googleworkspace/cli`](https://github.com/googleworkspace/cli) · binary: **`gws`**
 
@@ -24,7 +24,7 @@ Uses the npm global prefix (`$HOME/.npm-global/bin/gws`).
 | CLI | Role |
 |-----|------|
 | **`gws`** | Workspace **content** (mail, drive files via API, calendar, docs) |
-| **`gcloud`** | GCP **container** (projects, VMs, buckets, IAM) — see Google Cloud docs |
+| **`gcloud`** | GCP **container** (projects, VMs, buckets, IAM) - see Google Cloud docs |
 
 Do not use `gcloud` for Gmail or personal Drive file workflows.
 
@@ -40,7 +40,7 @@ gws auth login
 
 - Requires a Google Cloud project + OAuth client (Desktop app).
 - Store client id/secret in Vaultwarden; inject via `bw-env` when scripting.
-- Agents must **not** complete OAuth interactively without KπX at the keyboard — same policy as `m365 login`.
+- Agents must **not** complete OAuth interactively without KπX at the keyboard - same policy as `m365 login`.
 
 Check status after KπX authenticates:
 
@@ -88,9 +88,9 @@ See upstream docs if consent screen blocks personal `@gmail.com` accounts.
 
 | Need | Tool |
 |------|------|
-| Mounted Drive trees (`$HOME/Gdrive*`) | `rclone` — `$HOME/Work/techskills/` + `k-rclone` |
+| Mounted Drive trees (`$HOME/Gdrive*`) | `rclone` - `$HOME/Work/techskills/` + `k-rclone` |
 | Folder map / matricule paths | `k-drive` |
-| Poly Zimbra mail | mail-mcp — `k-mail` (not `gws`) |
+| Poly Zimbra mail | mail-mcp - `k-mail` (not `gws`) |
 
 ---
 
@@ -98,4 +98,4 @@ See upstream docs if consent screen blocks personal `@gmail.com` accounts.
 
 | Date | Note |
 |------|------|
-| 2026-05-25 | Initial doc — `gws` 0.22.5 installed on KπX workstation |
+| 2026-05-25 | Initial doc - `gws` 0.22.5 installed on KπX workstation |

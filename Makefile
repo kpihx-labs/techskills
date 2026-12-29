@@ -5,7 +5,7 @@ HF_REPO ?= KpihX/techskills
 BUILD_CMD = uv run --no-project --with markdown --with pygments python scripts/build.py
 UPLOAD_CMD = uv run --no-project --with huggingface_hub --with hf-xet python scripts/upload_hf.py
 
-# Source push — GitHub Pages (docsify) and GitLab stay intact.
+# Source push - GitHub Pages (docsify) and GitLab stay intact.
 push:
 	@echo "--> Pushing to all remotes (github & gitlab)..."
 	git push gitlab HEAD

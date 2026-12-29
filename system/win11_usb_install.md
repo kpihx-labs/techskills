@@ -10,7 +10,7 @@ The problem? Windows Setup is designed to be a "Yes-Man" for internal disks but 
 
 Normally, the Windows Installer (WinPE) performs a "Hardware Check" before letting you pick a drive. If it sees a "Removable" bit or a USB controller, it refuses to install. 
 
-The logic we use is to **ignore the GUI entirely**. We manually apply the Windows system image (WIM/ESD) to the disk—much like a master key—then manually tell the motherboard's firmware where the boot files are.
+The logic we use is to **ignore the GUI entirely**. We manually apply the Windows system image (WIM/ESD) to the disk - much like a master key - then manually tell the motherboard's firmware where the boot files are.
 
 ### 🏗️ Architecture: GUI vs. CLI
 

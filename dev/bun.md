@@ -1,16 +1,16 @@
-# Bun — Sovereign JS/TS Runtime & Package Manager
+# Bun - Sovereign JS/TS Runtime & Package Manager
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Production-stable
 
 ---
 
-Node.js + npm get the job done, but they are slow, verbose, and fragmented —
+Node.js + npm get the job done, but they are slow, verbose, and fragmented -
 `npm install`, `npx`, `tsc`, `jest`, `esbuild` are four separate tools to install
 and configure before you write a single line of code.
 
 **Bun** collapses the entire JS/TS toolchain into one binary:
-runtime, package manager, test runner, bundler, and publisher — all built-in,
+runtime, package manager, test runner, bundler, and publisher - all built-in,
 all fast.
 
 The mental model that makes this click:
@@ -24,7 +24,7 @@ PyPI                ↔  npmjs.com  (bun publishes there too)
 jsr.io              ↔  future TS-native package registry
 ```
 
-Bun does NOT replace Node.js on this machine — `nvm` and Node stay, because
+Bun does NOT replace Node.js on this machine - `nvm` and Node stay, because
 Gemini CLI, Codex, Copilot, and Claude Code are Node-dependent. Bun is the
 **sovereign choice for KpihX-owned projects**.
 
@@ -41,7 +41,7 @@ Add it to `~/.kshrc` (the universal shell hub) **before** the nvm block so Bun
 takes priority for own projects:
 
 ```bash
-# ~/.kshrc — near the top, before nvm block
+# ~/.kshrc - near the top, before nvm block
 export PATH="$HOME/.bun/bin:$HOME/.npm-global/bin:$PATH"
 ```
 
@@ -76,7 +76,7 @@ bunx <pkg>      npx <pkg>              Runs a package without installing
 bun init        npm init                Scaffolds a new project
 ```
 
-`bun run` also executes TypeScript files directly — no `ts-node`, no compile
+`bun run` also executes TypeScript files directly - no `ts-node`, no compile
 step:
 
 ```bash
@@ -109,7 +109,7 @@ Declare the engine in `package.json`:
 
 ---
 
-## TypeScript — zero config
+## TypeScript - zero config
 
 Bun runs TypeScript natively. For strict mode (mandatory for new KpihX projects):
 
@@ -125,7 +125,7 @@ Bun runs TypeScript natively. For strict mode (mandatory for new KpihX projects)
 }
 ```
 
-No need to install `typescript` as a dependency — Bun uses its own TS parser.
+No need to install `typescript` as a dependency - Bun uses its own TS parser.
 Install `typescript` only if you need `tsc` for type-checking in CI:
 
 ```bash
@@ -135,7 +135,7 @@ bunx tsc --noEmit   # type-check without emitting files
 
 ---
 
-## Linting & formatting — Biome
+## Linting & formatting - Biome
 
 Biome replaces ESLint + Prettier in one tool.
 
@@ -165,9 +165,9 @@ bunx biome check --write .  # auto-fix
 
 ---
 
-## Testing — bun test
+## Testing - bun test
 
-`bun test` uses a jest-compatible API — no migration needed if you have existing
+`bun test` uses a jest-compatible API - no migration needed if you have existing
 jest tests.
 
 ```typescript
@@ -196,7 +196,7 @@ bun test --coverage
 
 ---
 
-## Bundling — bun build
+## Bundling - bun build
 
 ```bash
 bun build src/index.ts --outdir dist --target node
@@ -214,7 +214,7 @@ bun build src/index.ts --compile --outfile dist/my-tool
 
 ## Publishing to npmjs.com
 
-`bun publish` pushes to npmjs.com — same registry as npm.
+`bun publish` pushes to npmjs.com - same registry as npm.
 
 ```bash
 bun build                  # build first if needed
@@ -222,10 +222,10 @@ bun publish                # dry-run by default in some versions
 bun publish --access public  # for scoped packages
 ```
 
-Lock file `bun.lockb` is binary — commit it:
+Lock file `bun.lockb` is binary - commit it:
 
 ```bash
-# .gitignore — do NOT ignore bun.lockb
+# .gitignore - do NOT ignore bun.lockb
 # node_modules/ ← yes, ignore
 # bun.lockb    ← NO, commit this
 ```

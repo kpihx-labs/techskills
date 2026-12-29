@@ -1,4 +1,4 @@
-# 🧰 TechSkills — Tools & Apps
+# 🧰 TechSkills - Tools & Apps
 
 > A living inventory of the tools installed on KpihX-Ubuntu (25.10).
 > Each entry: what problem it solves + how to install.
@@ -11,7 +11,7 @@
 ### micro
 
 A modern terminal text editor. Replaces `nano` and avoids the learning curve
-of `vim` for quick edits — mouse support, familiar shortcuts (`Ctrl+S`,
+of `vim` for quick edits - mouse support, familiar shortcuts (`Ctrl+S`,
 `Ctrl+Z`, `Ctrl+C` to copy), syntax highlighting out of the box.
 
 ```bash
@@ -31,7 +31,7 @@ echo 'export EDITOR=micro' >> ~/.kshrc
 ### plocate
 
 Ultra-fast file search by filename. Replaces `find` for "where is that file"
-queries — results in milliseconds via a pre-built index.
+queries - results in milliseconds via a pre-built index.
 
 ```bash
 sudo apt install plocate
@@ -47,7 +47,7 @@ plocate tailscale.conf
 
 ## 🧹 System Maintenance
 
-### clean — Unified Cleanup Suite
+### clean - Unified Cleanup Suite
 
 Modular disk cleanup system for Ubuntu. Five specialized scripts orchestrated
 by a single entry point, with four flag levels from read-only analysis to deep
@@ -60,7 +60,7 @@ AI models (Ollama, HuggingFace), and `~/Work/` project artifacts.
 ~/Work/sh/clean/clean_all.sh --purge    # deep clean (prompted)
 ```
 
-→ **Full guide:** [clean.md](system/clean.md) — module breakdown, flag levels, automation via systemd.
+→ **Full guide:** [clean.md](system/clean.md) - module breakdown, flag levels, automation via systemd.
 
 ---
 
@@ -69,7 +69,7 @@ AI models (Ollama, HuggingFace), and `~/Work/` project artifacts.
 ### ImageMagick (`magick`)
 
 Swiss-army knife for image manipulation from the CLI. Crop, resize, convert
-format, annotate, compose — without opening a GUI. The go-to tool for preparing
+format, annotate, compose - without opening a GUI. The go-to tool for preparing
 screenshots and assets for tutorials.
 
 ```bash
@@ -89,7 +89,7 @@ magick convert input.png output.jpg         # format conversion
 ### Tailscale
 
 WireGuard-based mesh VPN. Makes any device (homelab, phone, server) reachable
-via a stable `hostname` from anywhere — no port forwarding, no public IP,
+via a stable `hostname` from anywhere - no port forwarding, no public IP,
 no VPN server to maintain. Each device gets a `100.x.x.x` IP and a MagicDNS
 hostname resolvable from all other Tailscale nodes.
 
@@ -98,7 +98,7 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 
-→ **Full guide:** [tailscale.md](net/tailscale.md) — MagicDNS fix, SSH config,
+→ **Full guide:** [tailscale.md](net/tailscale.md) - MagicDNS fix, SSH config,
 Bitwarden SSH agent, FQDN hardening.
 
 ---
@@ -123,9 +123,9 @@ sudo systemctl stop rustdesk.service
 
 ## 📦 JS/TS Runtimes
 
- ### fnm — Fast Node Manager (Rust)
+ ### fnm - Fast Node Manager (Rust)
 
-Manages Node.js versions with dynamic PATH resolution — no shell function
+Manages Node.js versions with dynamic PATH resolution - no shell function
 overhead, no hardcoded version strings. Written in Rust, ~15ms shell init
 (vs ~700ms for nvm). Auto-switches on `cd` via `.nvmrc`/`.node-version`.
 
@@ -135,7 +135,7 @@ fnm install 24
 fnm default 24
 ```
 
-→ **Full guide:** [fnm.md](dev/fnm.md) — installation, `--use-on-cd` auto-switch,
+→ **Full guide:** [fnm.md](dev/fnm.md) - installation, `--use-on-cd` auto-switch,
 systemd service paths, and comparison with nvm.
 
 **Key differences from nvm:**
@@ -153,7 +153,7 @@ systemd service paths, and comparison with nvm.
 `NPM_CONFIG_PREFIX` in `.kshrc`, same `~/.npm-global/` for all CLI tools.
 
 ```bash
-# ~/.kshrc — fnm block + npm-global belt-and-suspenders
+# ~/.kshrc - fnm block + npm-global belt-and-suspenders
 FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
     export PATH="$FNM_PATH:$PATH"
@@ -163,10 +163,10 @@ export NPM_CONFIG_PREFIX="$HOME/.npm-global"
 export PATH="$HOME/.npm-global/bin:$PATH"
 ```
 
-For the `.kshrc` interactive guard: keep it **after** all exports — this
+For the `.kshrc` interactive guard: keep it **after** all exports - this
 prevents silent exits from breaking MCPs, scripts, and `zsh -l -c`.
 
-### Bun — JS/TS Runtime & Package Manager
+### Bun - JS/TS Runtime & Package Manager
 
 The sovereign JS/TS toolchain for KpihX-owned projects. One binary replaces
 `npm`, `npx`, `node`, `jest`, `esbuild`, and `tsc` for day-to-day use. Runs
@@ -176,16 +176,16 @@ npmjs.com with `bun publish`.
 ```bash
 curl -fsSL https://bun.sh/install | bash
 
-# Add to ~/.kshrc (before nvm block — bun takes priority for own projects):
+# Add to ~/.kshrc (before nvm block - bun takes priority for own projects):
 export PATH="$HOME/.bun/bin:$HOME/.npm-global/bin:$PATH"
 ```
 
-Node.js + nvm are KEPT — Gemini CLI, Codex, Copilot, and Claude Code depend on
+Node.js + nvm are KEPT - Gemini CLI, Codex, Copilot, and Claude Code depend on
 Node. Bun and Node coexist without conflict.
 
-→ **Full guide:** [bun.md](dev/bun.md) — project scaffold, TypeScript strict mode, Biome linter, `bun test`, Docker base image, coexistence with fnm.
+→ **Full guide:** [bun.md](dev/bun.md) - project scaffold, TypeScript strict mode, Biome linter, `bun test`, Docker base image, coexistence with fnm.
 
-### qmd — Quick Markdown Search
+### qmd - Quick Markdown Search
 
 A local, AI-powered semantic search engine for your Markdown notes and code.
 Indexes your entire knowledge base and allows natural language queries,
@@ -195,7 +195,7 @@ vector search, and hybrid search. Integrates with Git for auto-updates.
 bun install -g @tobilu/qmd
 ```
 
-→ **Full guide:** [qmd.md](apps/qmd.md) — installation, configuration, search modes, Git hooks automation.
+→ **Full guide:** [qmd.md](apps/qmd.md) - installation, configuration, search modes, Git hooks automation.
 
 ---
 
@@ -203,17 +203,17 @@ bun install -g @tobilu/qmd
 
 ---
 
-### pyenv — Python Version Manager
+### pyenv - Python Version Manager
 
 The Python equivalent of nvm. Manages multiple Python versions on the same
 machine, completely isolated from the system Python. Each version lives in
-`~/.pyenv/versions/<version>/` — no sudo, no apt, no system pollution.
+`~/.pyenv/versions/<version>/` - no sudo, no apt, no system pollution.
 
 ```bash
 curl https://pyenv.run | bash
 ```
 
-Add to `~/.kshrc` (universal hub — before the interactive guard):
+Add to `~/.kshrc` (universal hub - before the interactive guard):
 
 ```bash
 export PYENV_ROOT="$HOME/.pyenv"
@@ -233,13 +233,13 @@ pyenv version               # show current active version
 ```
 
 The `.python-version` file at the project root is the pyenv equivalent of
-nvm's `.nvmrc` — pyenv switches automatically when you `cd` into the directory.
+nvm's `.nvmrc` - pyenv switches automatically when you `cd` into the directory.
 
 ```bash
 # In a project that needs Python 3.12:
 echo "3.12" > .python-version
 
-# Auto-switch fires on cd — no manual command needed:
+# Auto-switch fires on cd - no manual command needed:
 cd myproject/
 # → pyenv activates 3.12 silently
 python --version
@@ -247,20 +247,20 @@ python --version
 ```
 
 Unlike nvm (which needs an explicit `nvm use` hook wired in `~/.zshrc`),
-pyenv's auto-switch is built into `eval "$(pyenv init ...)"` — it installs
+pyenv's auto-switch is built into `eval "$(pyenv init ...)"` - it installs
 a `chpwd` hook in zsh and a `cd` wrapper in bash automatically.
 
 Works seamlessly with `uv`: `uv` respects the active pyenv Python when you
 run `uv venv` or `uv run` inside a project that has `.python-version`.
 
-**⚠️ Gotcha — shell-specific `pyenv init` in a shell-agnostic `.kshrc`**
+**⚠️ Gotcha - shell-specific `pyenv init` in a shell-agnostic `.kshrc`**
 
 `eval "$(pyenv init - zsh)"` generates **zsh-specific** shell code. When
 `.kshrc` is sourced from bash (e.g. via `~/.bashrc`), this produces syntax
 errors. Fix: detect the active shell dynamically:
 
 ```bash
-# In ~/.kshrc — shell-agnostic, works for both zsh and bash:
+# In ~/.kshrc - shell-agnostic, works for both zsh and bash:
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - $(basename "$SHELL"))"
@@ -278,13 +278,13 @@ Without the fix:                   With the fix:
 
 Note: auto-switch only fires in interactive shells where `pyenv init` ran.
 Scripts and non-interactive subprocesses use whichever version `pyenv global`
-set — same constraint as nvm in non-sourced contexts.
+set - same constraint as nvm in non-sourced contexts.
 
 ---
 
 ## 🐙 Git & Forges
 
-### gh — GitHub CLI
+### gh - GitHub CLI
 
 GitHub's official CLI. Create repos, manage PRs, issues, releases, and access
 the full GitHub REST API from the terminal. Replaces most github.com browser
@@ -296,11 +296,11 @@ sudo apt install gh
 gh auth login
 ```
 
-→ **Full guide:** [gh.md](dev/gh.md) — repos, PRs, issues, releases, API, CI.
+→ **Full guide:** [gh.md](dev/gh.md) - repos, PRs, issues, releases, API, CI.
 
-### glab — GitLab CLI
+### glab - GitLab CLI
 
-GitLab's official CLI. Same philosophy as `gh` but for GitLab — including
+GitLab's official CLI. Same philosophy as `gh` but for GitLab - including
 native CI/CD pipeline management, job logs, artifacts, and protected variables.
 
 ```bash
@@ -309,7 +309,7 @@ sudo apt install glab
 glab auth login
 ```
 
-→ **Full guide:** [glab.md](dev/glab.md) — repos, MRs, pipelines, CI/CD, secrets.
+→ **Full guide:** [glab.md](dev/glab.md) - repos, MRs, pipelines, CI/CD, secrets.
 
 ---
 
@@ -319,24 +319,24 @@ glab auth login
 
 Zero-build Markdown site generator. Drop one `index.html` in a repo of
 Markdown files, push to GitHub Pages, and it's a full website. No build step,
-no CI, no compiled output — Docsify fetches and renders `.md` files
+no CI, no compiled output - Docsify fetches and renders `.md` files
 client-side at runtime.
 
 ```bash
-# No install needed — npx runs it on demand
+# No install needed - npx runs it on demand
 npx docsify-cli serve .
 ```
 
-→ **Full guide:** [github-pages.md](dev/github-pages.md) — setup, `.nojekyll` trap, local preview, GitHub Pages activation.
+→ **Full guide:** [github-pages.md](dev/github-pages.md) - setup, `.nojekyll` trap, local preview, GitHub Pages activation.
 
 **Templates:**
-- `github-pages-index.html` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/github-pages-index.html`) — ready-to-use `index.html`: VS Code dark theme, search, sidebar, inline code color fix. Copy to repo root, rename to `index.html`, replace the 4 `SITE_*` placeholders. Real source: `.agents/skills/k-git-pages/assets/github-pages-index.html`.
-- `_sidebar.md` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/_sidebar.md`) — generic Docsify sidebar with `.nojekyll` reminder. Copy to repo root as `_sidebar.md`. Real source: `.agents/skills/k-git-pages/assets/_sidebar.md`.
+- `github-pages-index.html` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/github-pages-index.html`) - ready-to-use `index.html`: VS Code dark theme, search, sidebar, inline code color fix. Copy to repo root, rename to `index.html`, replace the 4 `SITE_*` placeholders. Real source: `.agents/skills/k-git-pages/assets/github-pages-index.html`.
+- `_sidebar.md` (private kernel template: `kpihx-labs/agents:skills/k-git-pages/assets/_sidebar.md`) - generic Docsify sidebar with `.nojekyll` reminder. Copy to repo root as `_sidebar.md`. Real source: `.agents/skills/k-git-pages/assets/_sidebar.md`.
 
-### grip — GitHub-flavored Markdown preview
+### grip - GitHub-flavored Markdown preview
 
 Renders any `.md` file locally in the browser exactly as GitHub would display it
-— same CSS, same syntax highlighting, same table and checkbox rendering. No
+- same CSS, same syntax highlighting, same table and checkbox rendering. No
 Docsify setup needed, no repo push required. Instant sanity-check before
 committing docs.
 
@@ -359,7 +359,7 @@ unauthenticated).
 ### bw-env
 
 Shell wrapper that injects Bitwarden vault secrets into RAM at unlock time.
-Secrets exist only while the session is active — lock the vault or sleep the
+Secrets exist only while the session is active - lock the vault or sleep the
 machine and they're purged. The vault lives in a self-hosted Vaultwarden
 instance, reachable only via Tailscale.
 
@@ -392,7 +392,7 @@ bw unlock
 
 ### Bitwarden Desktop
 
-Desktop app that acts as a hardware-backed **SSH agent** — SSH keys live in
+Desktop app that acts as a hardware-backed **SSH agent** - SSH keys live in
 the vault, exposed through a local socket (`~/.bitwarden-ssh-agent.sock`)
 when unlocked. Replaces `ssh-agent` and key files on disk.
 
@@ -410,7 +410,7 @@ export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 
 ### WaveTerm
 
-A modern GPU-accelerated terminal with a block-based layout — each command,
+A modern GPU-accelerated terminal with a block-based layout - each command,
 SSH session, or web view lives in its own independently scrollable block.
 Sidebar widgets launch AI CLIs (claude, codex, gemini) or open URLs in one
 click. BYOK AI chat built in via Groq, Mistral, or any OpenAI-compatible API.
@@ -421,15 +421,15 @@ Download the `.deb` from [waveterm.dev](https://waveterm.dev):
 sudo dpkg -i waveterm_*.deb
 ```
 
-→ **Full guide:** [waveterm.md](apps/waveterm.md) — sidebar widgets, SSH connections, BYOK AI modes (Groq, Mistral), wsh secrets.
+→ **Full guide:** [waveterm.md](apps/waveterm.md) - sidebar widgets, SSH connections, BYOK AI modes (Groq, Mistral), wsh secrets.
 
 **Templates:**
-- [`apps/assets/templates/waveterm-widgets.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-widgets.json) — AI CLI sidebar widgets (claude, codex, gemini, copilot, vibe) + GitHub/GitLab web shortcuts. Copy to `~/.config/waveterm/widgets.json`, fill `BINARY_PATH_*` and `SESSION_ID_*`.
-- [`apps/assets/templates/waveterm-ai-modes.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-ai-modes.json) — BYOK AI Modes (Groq Scout, Groq Maverick, Mistral Large, Codestral, Pixtral). Set secrets via `wsh secret set`, paste into Wave Config → Wave AI Modes.
+- [`apps/assets/templates/waveterm-widgets.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-widgets.json) - AI CLI sidebar widgets (claude, codex, gemini, copilot, vibe) + GitHub/GitLab web shortcuts. Copy to `~/.config/waveterm/widgets.json`, fill `BINARY_PATH_*` and `SESSION_ID_*`.
+- [`apps/assets/templates/waveterm-ai-modes.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-ai-modes.json) - BYOK AI Modes (Groq Scout, Groq Maverick, Mistral Large, Codestral, Pixtral). Set secrets via `wsh secret set`, paste into Wave Config → Wave AI Modes.
 
 ### Warp
 
-AI-first terminal for Ubuntu — built-in AI command suggestions, natural-language
+AI-first terminal for Ubuntu - built-in AI command suggestions, natural-language
 command generation (`Ctrl+I`), and collaborative Warp Drive for sharing runbooks.
 
 Download the `.deb` from [warp.dev](https://warp.dev):
@@ -456,7 +456,7 @@ chsh -s $(which zsh)
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-→ **Full guide:** [zsh_env.md](system/zsh_env.md) — `.zshenv` / `.zprofile` / `.zshrc` triptych, when each file is sourced, the `zsh -l -c` secret injection pattern, and the GUI app gap (WaveTerm, VS Code).
+→ **Full guide:** [zsh_env.md](system/zsh_env.md) - `.zshenv` / `.zprofile` / `.zshrc` triptych, when each file is sourced, the `zsh -l -c` secret injection pattern, and the GUI app gap (WaveTerm, VS Code).
 
 ### Neovim
 
@@ -467,30 +467,30 @@ nvim                 # daily driver
 vim                  # fallback: SSH, containers, visudo
 ```
 
-→ **Full guide:** [nvim.md](dev/nvim.md) — centralized config, LSP map, uv Python provider, tmux workflow, trash system.
+→ **Full guide:** [nvim.md](dev/nvim.md) - centralized config, LSP map, uv Python provider, tmux workflow, trash system.
 
 ### tmux
 
-Persistent terminal multiplexer — the session survives closed terminals and SSH drops. One named session per equipment, windows as tabs, panes as splits. The ONLY channel for `sudo`/passphrase elevation (agents never raw-sudo), armed `send-keys` with automatic completion notifications, resurrect+continuum session survival, mouse + 50k scrollback.
+Persistent terminal multiplexer - the session survives closed terminals and SSH drops. One named session per equipment, windows as tabs, panes as splits. The ONLY channel for `sudo`/passphrase elevation (agents never raw-sudo), armed `send-keys` with automatic completion notifications, resurrect+continuum session survival, mouse + 50k scrollback.
 
 ```bash
 tmux ls && tmux new -ds work
 ```
 
-→ **Full guide:** [tmux.md](system/tmux.md) — mental model, sudo gate, run-and-notify, survival kit.
+→ **Full guide:** [tmux.md](system/tmux.md) - mental model, sudo gate, run-and-notify, survival kit.
 
 ## 🤖 AI Runtimes
 
 ### OpenCode
 
-Terminal-native agent runtime wired to the sovereign `~/.agents/` kernel — one config, shared skills/agents across brands. 19 plugins (hooks, voice TUI, slash commands, web lens), three provider lanes (local Ollama, remote Ollama6, OpenCode Go), 3-tier permissions, 3-service web stack over Tailscale Serve.
+Terminal-native agent runtime wired to the sovereign `~/.agents/` kernel - one config, shared skills/agents across brands. 19 plugins (hooks, voice TUI, slash commands, web lens), three provider lanes (local Ollama, remote Ollama6, OpenCode Go), 3-tier permissions, 3-service web stack over Tailscale Serve.
 
 ```bash
 curl -fsSL https://opencode.ai/install | bash
 opencode --version && opencode debug config
 ```
 
-→ **Full guide:** [opencode.md](ai/opencode.md) — kernel wiring, full plugin tree, providers, permissions, web stack.
+→ **Full guide:** [opencode.md](ai/opencode.md) - kernel wiring, full plugin tree, providers, permissions, web stack.
 
 ---
 
@@ -498,7 +498,7 @@ opencode --version && opencode debug config
 
 ## 🤖 Messaging & APIs
 
-### tg — Telegram CLI
+### tg - Telegram CLI
 
 Like `gh` for GitHub but for Telegram. Manages bots (Bot API, auto-discovers tokens from `TELEGRAM_*_TOKEN`) and personal conversations (Telethon MTProto, one-time OTP setup). Two independent layers, zero magic.
 
@@ -510,41 +510,41 @@ uv tool install --editable .
 
 **Full documentation (architecture, Bot API, Telethon user API, config, security):**
 → [github.com/kpihx-labs/tg-proxy](https://github.com/kpihx-labs/tg-proxy) · [gitlab.com/kpihx-labs/proxies/tg-proxy](https://gitlab.com/kpihx-labs/proxies/tg-proxy)
-**Proxy (solo):** [tg-proxy](proxies/tg-proxy.md) — 24 actions, `tg-proxy do <action>`, BotFather flows included.
+**Proxy (solo):** [tg-proxy](proxies/tg-proxy.md) - 24 actions, `tg-proxy do <action>`, BotFather flows included.
 
 ---
 
-### m365 CLI — Microsoft 365
+### m365 CLI - Microsoft 365
 
-Official CLI for Graph API access to Outlook mail, calendar, and OneDrive. Device code auth — authenticate once in a browser, tokens auto-refresh. Works with personal Microsoft/Hotmail accounts.
+Official CLI for Graph API access to Outlook mail, calendar, and OneDrive. Device code auth - authenticate once in a browser, tokens auto-refresh. Works with personal Microsoft/Hotmail accounts.
 
 ```bash
 npm install -g @pnp/cli-microsoft365
 m365 login --authType deviceCode
 ```
 
-→ **Full guide:** [m365-cli.md](apps/m365-cli.md) — Azure App Registration, device code flow, mail/calendar/OneDrive commands.
+→ **Full guide:** [m365-cli.md](apps/m365-cli.md) - Azure App Registration, device code flow, mail/calendar/OneDrive commands.
 
 ---
 
-### flarectl — Cloudflare CLI
+### flarectl - Cloudflare CLI
 
-Official Go CLI for Cloudflare zone and DNS management. Reads `CF_API_TOKEN` from env (injected by bw-env). Full DNS CRUD from the terminal — essential for Traefik DNS-01 challenges and homelab record management.
+Official Go CLI for Cloudflare zone and DNS management. Reads `CF_API_TOKEN` from env (injected by bw-env). Full DNS CRUD from the terminal - essential for Traefik DNS-01 challenges and homelab record management.
 
 ```bash
 go install github.com/cloudflare/cloudflare-go/cmd/flarectl@latest
 ln -sf ~/go/bin/flarectl ~/.local/bin/flarectl
 ```
 
-→ **Full guide:** [cloudflare.md](net/cloudflare.md) — zone list, DNS CRUD, token scoping.
+→ **Full guide:** [cloudflare.md](net/cloudflare.md) - zone list, DNS CRUD, token scoping.
 
 ---
 
 ## 🔌 MCP Servers
 
-> **Solo usage? Prefer the proxies.** Each MCP below has a non-MCP twin — same catalog as a plain shell binary (`<proxy> do <action>`, baked-in `--help`, HITL on writes, no MCP runtime). More reliable for humans, scripts, and cron. Full story: [🔁 Proxies](proxies/proxies.md).
+> **Solo usage? Prefer the proxies.** Each MCP below has a non-MCP twin - same catalog as a plain shell binary (`<proxy> do <action>`, baked-in `--help`, HITL on writes, no MCP runtime). More reliable for humans, scripts, and cron. Full story: [🔁 Proxies](proxies/proxies.md).
 
-### bw-mcp — Bitwarden AI-Blind Proxy
+### bw-mcp - Bitwarden AI-Blind Proxy
 
 Security-hardened MCP proxy between LLMs and the Bitwarden CLI. The model can organize your entire vault (rename, move, tag) while being physically incapable of reading any secret value. 7-layer defense: Pydantic validation, force-redact, Zenity HITL, ACID engine, WAL, LIFO rollback, full audit trail.
 
@@ -553,12 +553,12 @@ cd ~/Work/AI/MCPs/bw_mcp
 uv tool install --editable .   # installs bw-mcp + bw-admin
 ```
 
-→ **Full guide:** [mcps/bw-mcp.md](mcps/bw-mcp.md) — architecture, Claude Code config, transactions, WAL recovery.
+→ **Full guide:** [mcps/bw-mcp.md](mcps/bw-mcp.md) - architecture, Claude Code config, transactions, WAL recovery.
 **Repos:** `kpihx-labs/kpihx-bw` (GitHub, private) · [GitLab](https://gitlab.com/kpihx/bw-mcp)
 
 ---
 
-### tick-mcp — TickTick MCP Server
+### tick-mcp - TickTick MCP Server
 
 71 MCP tools for full TickTick control from any agent. Covers V1 (official API) and V2 (unofficial). Dual transport: local stdio fallback + homelab HTTP at `tick.kpihx-labs.com/mcp`.
 
@@ -568,13 +568,13 @@ uv tool install --editable .   # local fallback
 # homelab: already deployed at tick.kpihx-labs.com
 ```
 
-→ **Full guide:** [mcps/tick-mcp.md](mcps/tick-mcp.md) — tool categories, Claude Code config, API gotchas.
+→ **Full guide:** [mcps/tick-mcp.md](mcps/tick-mcp.md) - tool categories, Claude Code config, API gotchas.
 **Repos:** `kpihx-labs/tick-mcp` (GitHub, private) · `kpihx-labs/tick-mcp` (GitLab, private)
-**Proxy (solo):** [tick-proxy](proxies/tick-proxy.md) — 52 actions, `tick-proxy do <action>`, verified composites.
+**Proxy (solo):** [tick-proxy](proxies/tick-proxy.md) - 52 actions, `tick-proxy do <action>`, verified composites.
 
 ---
 
-### whats-mcp — WhatsApp MCP Server
+### whats-mcp - WhatsApp MCP Server
 
 64 MCP tools for WhatsApp messaging, contacts, groups, channels, and analytics. Powered by Baileys. Intent-first entry points: `whatsup`, `daily_digest`, `find_messages`. Dual transport: stdio + homelab HTTP at `whats.kpihx-labs.com/mcp`.
 
@@ -584,11 +584,11 @@ npm link                       # local fallback (npm global)
 # homelab: already deployed at whats.kpihx-labs.com
 ```
 
-→ **Full guide:** [mcps/whats-mcp.md](mcps/whats-mcp.md) — tool categories, pairing, operator surfaces.
+→ **Full guide:** [mcps/whats-mcp.md](mcps/whats-mcp.md) - tool categories, pairing, operator surfaces.
 **Repos:** `kpihx-labs/whats-mcp` (GitHub, private) · `kpihx-labs/whats-mcp` (GitLab, private)
-**Proxy (solo):** [whats-proxy](proxies/whats-proxy.md) — 68 actions, guarded daemon, `whats-proxy do <action>`.
+**Proxy (solo):** [whats-proxy](proxies/whats-proxy.md) - 68 actions, guarded daemon, `whats-proxy do <action>`.
 
-### desk-mcp — Desktop Automation MCP
+### desk-mcp - Desktop Automation MCP
 
 Gives any AI agent eyes and hands on the KpihX-Ubuntu desktop. Screenshot via XDG Desktop Portal (no dialog, native GNOME Wayland), mouse/keyboard via xdotool. Crop to window name or `{x,y,w,h}` region. 9 tools: `screenshot`, `get_windows`, `get_screen`, `click`, `double_click`, `right_click`, `move_mouse`, `type_text`, `key`, `scroll`.
 
@@ -602,9 +602,9 @@ sudo apt install xdotool python3-gi python3-dbus   # system deps
 
 ---
 
-### mail-mcp — Generic IMAP+SMTP MCP Server
+### mail-mcp - Generic IMAP+SMTP MCP Server
 
-Connects any AI agent to any email account via IMAP+SMTP — no OAuth2, no vendor lock-in. Intent-first tools (`mail_guide`, `check_inbox`, `daily_digest`, `search_messages`, `send_message`, `reply_message`…). Triple admin surface: `mail-admin` CLI + HTTP routes + Telegram bot. Dual transport: stdio fallback + homelab HTTP at `mail.kpihx-labs.com/mcp`. Credentials managed via bw-env, live-updateable without restart via `/data/mail-admin.env` (Docker volume).
+Connects any AI agent to any email account via IMAP+SMTP - no OAuth2, no vendor lock-in. Intent-first tools (`mail_guide`, `check_inbox`, `daily_digest`, `search_messages`, `send_message`, `reply_message`…). Triple admin surface: `mail-admin` CLI + HTTP routes + Telegram bot. Dual transport: stdio fallback + homelab HTTP at `mail.kpihx-labs.com/mcp`. Credentials managed via bw-env, live-updateable without restart via `/data/mail-admin.env` (Docker volume).
 
 ```bash
 cd ~/Work/AI/MCPs/mail_mcp
@@ -620,11 +620,11 @@ mail-admin credentials set poly <login> <pass>   # live update without restart
 ```
 
 **Repos:** `kpihx-labs/mail-mcp` (GitHub, private) · `kpihx-labs/mail-mcp` (GitLab, private)
-**Proxy (solo):** [mail-proxy](proxies/mail-proxy.md) — 37 actions, `mail-proxy do <action>`, Zimbra tags, bounce probes.
+**Proxy (solo):** [mail-proxy](proxies/mail-proxy.md) - 37 actions, `mail-proxy do <action>`, Zimbra tags, bounce probes.
 
-### linkedin-mcp — LinkedIn MCP Server
+### linkedin-mcp - LinkedIn MCP Server
 
-Wraps LinkedIn's official OAuth 2.0 surface (`openid profile email w_member_social`) for agent-driven social actions: post text or images, like, comment, delete, read profile and auth status. No unofficial scraping — pure official API. Three-level admin: `linkedin-admin` CLI + HTTP routes + Telegram bot. Dual transport: stdio fallback + homelab HTTP at `linkedin.kpihx-labs.com/mcp` (port 8095). Token stored in `/data/state/token.json`; expires every 60 days (no refresh token for non-Partner apps).
+Wraps LinkedIn's official OAuth 2.0 surface (`openid profile email w_member_social`) for agent-driven social actions: post text or images, like, comment, delete, read profile and auth status. No unofficial scraping - pure official API. Three-level admin: `linkedin-admin` CLI + HTTP routes + Telegram bot. Dual transport: stdio fallback + homelab HTTP at `linkedin.kpihx-labs.com/mcp` (port 8095). Token stored in `/data/state/token.json`; expires every 60 days (no refresh token for non-Partner apps).
 
 ```bash
 cd ~/Work/AI/MCPs/linkedin_mcp
@@ -644,11 +644,11 @@ Token lifecycle (60 days):
 ```
 Day 0  → linkedin-admin auth   OR   linkedin-admin token set <token>
 Day 55+ → linkedin-admin status   (shows days_left)
-Day 60 → token invalid — re-run auth
+Day 60 → token invalid - re-run auth
 ```
 
 **Repos:** `kpihx-labs/linkedin-mcp` (GitHub, private) · `kpihx-labs/linkedin-mcp` (GitLab, private)
-**Proxy (solo):** [link-proxy](proxies/link-proxy.md) — 10 actions, `link-proxy do <action>`, official REST v2.
+**Proxy (solo):** [link-proxy](proxies/link-proxy.md) - 10 actions, `link-proxy do <action>`, official REST v2.
 
 ---
 

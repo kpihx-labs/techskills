@@ -15,4 +15,4 @@ Ready-to-use config and boilerplate files. Copy, rename, fill placeholders.
 
 ---
 
-*Each template is self-documented — open it, read the header comment, follow the instructions.*
+*Each template is self-documented - open it, read the header comment, follow the instructions.*

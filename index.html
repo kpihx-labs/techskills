@@ -1,154 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <title>TechSkills — KpihX Tech Knowledge Base</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Ubuntu-focused knowledge base. Real problems, real fixes, documented as they happen on KpihX-Ubuntu.">
+  <title>TechSkills - Ubuntu field notes and tutorials</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="description" content="TechSkills. Ubuntu-focused knowledge base. Real problems, real fixes, documented as they happen on KpihX-Ubuntu.">
+  <meta property="og:title" content="TechSkills">
+  <meta property="og:image" content="assets/banner-techskills.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <link rel="icon" href="assets/techskills-logo.png" type="image/png" />
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/style.min.css" title="docsify-darklight-theme" type="text/css" />
-  <style>
-    /* Brand banner as the one uniform background (no boxes, no dissonance) — same as sciencurious */
-    body {
-      background: url('assets/techskills-bg.png') center / cover no-repeat fixed;
-    }
-    /* Uniform theme veil over the whole page: readability, identical both themes */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: var(--background);
-      opacity: 0.3;
-      pointer-events: none;
-      z-index: 0;
-    }
-    main {
-      position: relative;
-      z-index: 1;
-    }
-    /* Main logo in sidebar — same proportions as sciencurious */
-    .app-name-link img {
-      max-height: 200px;
-      width: 92%;
-      border-radius: 14px;
-    }
-
-    .sidebar {
-      display: flex !important;
-      flex-direction: column !important;
-      background-color: var(--sidebar-background) !important;
-    }
-
-    .app-name {
-      order: 1 !important;
-      margin-top: 20px !important;
-      font-weight: bold !important;
-      font-size: 1.5rem !important;
-    }
-
-    .search {
-      order: 2 !important;
-      margin-bottom: 20px !important;
-    }
-
-    .sidebar-nav {
-      order: 3 !important;
-      flex: 1 !important;
-    }
-
-    #docsify-darklight-theme {
-      top: 15px !important;
-      right: 15px !important;
-      width: 28px !important;
-      height: 28px !important;
-      box-shadow: 0 0 5px rgba(0,0,0,0.3) !important;
-    }
-
-    .search input {
-      background-color: var(--codeBackgroundColor) !important;
-      border: 1px solid var(--borderColor) !important;
-      color: var(--textColor) !important;
-      border-radius: 3px !important;
-    }
-
-    /* --- INLINE CODE READABILITY FIX ---
-       Override docsify-darklight-theme's codeTypeColor (#007acc blue in light,
-       applied to inline <code> tags) which is hard to read on both themes.
-       We force inline code to use the same readable color as block code text,
-       with an explicit background so it's never invisible on a matching bg. */
-    p code, li code, td code, blockquote code,
-    h1 code, h2 code, h3 code, h4 code {
-      background-color: var(--codeBackgroundColor) !important;
-      color: var(--codeTextColor) !important;
-      padding: 2px 6px !important;
-      border-radius: 3px !important;
-      font-size: 0.875em !important;
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/techskills.svg">
+  <link rel="stylesheet" href="k-ui/tokens.css">
+  <link rel="stylesheet" href="k-ui/primitives.css">
+  <link rel="stylesheet" href="k-ui/docsify.css">
+  <script>try{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+  <canvas id="pi-canvas" class="k-pi-canvas" aria-hidden="true"
+          data-pi-shapes="k-ui/shapes"
+          data-pi-default="text:techskills"
+          data-pi-cycle="text:techskills,shape:bulb,shape:pi"></canvas>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <header class="k-header ts-header" id="ts-header">
+    <div class="k-header-inner">
+      <button type="button" class="k-icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <svg class="k-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="k-brand" href="#/" data-pi="auto">
+        <span class="k-brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+            <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 47h18M25.5 52.5h13M28.5 57.5h7"/>
+              <path d="M32 7C20.4 7 12 15.6 12 26.5c0 7 3.8 11.4 7.5 15.6 1.5 1.7 2.5 3.1 2.8 4.9h19.4c.3-1.8 1.3-3.2 2.8-4.9C48.2 37.9 52 33.5 52 26.5 52 15.6 43.6 7 32 7Z"/>
+            </g>
+            <g stroke="var(--logo-accent, #d4a15e)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M28 47V34l-5.5-5.5v-5"/>
+              <path d="M36 47V34l5.5-5.5v-5"/>
+              <path d="M32 14v5.5"/>
+              <polygon points="32,21.5 37.5,27 32,32.5 26.5,27"/>
+            </g>
+            <g fill="var(--logo-accent, #d4a15e)">
+              <circle cx="22.5" cy="21.5" r="2"/>
+              <circle cx="41.5" cy="21.5" r="2"/>
+              <circle cx="32" cy="14" r="2"/>
+            </g>
+          </svg>
+        </span>
+        <span>TechSkills</span>
+      </a>
+      <div class="breadcrumb" id="ts-breadcrumb"><span>Home</span></div>
+      <div class="k-header-right">
+        <div class="topbar-actions">
+          <a class="k-icon-btn" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg class="k-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg>
+          </a>
+          <button type="button" class="k-icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+            <span class="k-icon-sun">
+              <svg class="k-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            </span>
+            <span class="k-icon-moon">
+              <svg class="k-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
   <div id="app">Loading TechSkills...</div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
   <script>
     window.$docsify = {
-      name: '🛠️ TechSkills',
-      logo: 'assets/techskills-logo.png',
-      repo: 'https://github.com/kpihx-labs/techskills',
+      name: 'TechSkills',
       loadSidebar: true,
-      subMaxLevel: 2,
+      subMaxLevel: 0,
       auto2top: true,
-      themeColor: '#007acc',
-      alias: {
-        '/.*/_sidebar.md': '/_sidebar.md'
-      },
+      themeColor: '#d4a15e',
+      alias: { '/.*/_sidebar.md': '/_sidebar.md' },
       search: {
         maxAge: 86400000,
         paths: 'auto',
-        placeholder: '🔍 Search guides...',
-        noData: '❌ No results found.',
+        placeholder: 'Search guides...',
+        noData: 'No results found.',
         depth: 6
-      },
-      darklightTheme: {
-        siteFont: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif",
-        defaultTheme: 'dark',
-        codeFontFamily: 'Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace',
-        bodyFontSize: '16px',
-        dark: {
-          accent: '#007acc',
-          background: '#1e1e1e',
-          sidebarBackground: '#252526',
-          textColor: '#d4d4d4',
-          codeTextColor: '#ce9178',       /* VS Code string orange — readable on dark */
-          codeBackgroundColor: '#2d2d2d', /* slightly lighter than bg for contrast */
-          borderColor: '#333333',
-          blockQuoteColor: '#6a9955',
-          highlightColor: '#264f78',
-          sidebarSubColor: '#cccccc',
-          codeTypeColor: '#ce9178',       /* same as codeTextColor to avoid blue override */
-          toogleImage: 'url(https://cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/icons/sun.svg)'
-        },
-        light: {
-          accent: '#007acc',
-          background: '#ffffff',
-          sidebarBackground: '#f3f3f3',
-          textColor: '#333333',
-          codeTextColor: '#c7254e',       /* GitHub-style dark red — readable on light bg */
-          codeBackgroundColor: '#f0f0f0', /* light gray — visible contrast on white page */
-          borderColor: 'rgba(0,0,0,.1)',
-          blockQuoteColor: '#858585',
-          highlightColor: '#e7f3ff',
-          sidebarSubColor: '#666666',
-          codeTypeColor: '#c7254e',       /* same as codeTextColor to avoid blue override */
-          toogleImage: 'url(https://cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/icons/moon.svg)'
-        }
       }
-    }
+    };
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/index.min.js" type="text/javascript"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-ini.min.js"></script>
+  <script src="k-ui/pi-field.js" defer></script>
+  <script src="k-ui/docsify.js" defer></script>
 </body>
 </html>

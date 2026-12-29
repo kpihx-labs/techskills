@@ -1,8 +1,8 @@
-# 🔁 Proxies — Solo CLIs for Everything Agents Used to Do Over MCP
+# 🔁 Proxies - Solo CLIs for Everything Agents Used to Do Over MCP
 
-I kept hitting the same wall: my MCP servers (`tg-mcp`, `tick-mcp`, `whats-mcp`, `mail-mcp`) were great *inside* an MCP host — Claude Code, Codex, Gemini — and useless everywhere else. No shell. No scripts. No cron. No quick one-liner when I just wanted to check my inbox from a terminal.
+I kept hitting the same wall: my MCP servers (`tg-mcp`, `tick-mcp`, `whats-mcp`, `mail-mcp`) were great *inside* an MCP host - Claude Code, Codex, Gemini - and useless everywhere else. No shell. No scripts. No cron. No quick one-liner when I just wanted to check my inbox from a terminal.
 
-So I rebuilt each MCP as a **proxy**: the same catalog, the same safety rails, but as a plain binary you call from any shell. No MCP runtime required. That worked — and then the proxies quietly became *better* than the MCPs they replaced: baked-in `--help` with examples on every action, human-in-the-loop approval on every write, read-back verification on every destructive call.
+So I rebuilt each MCP as a **proxy**: the same catalog, the same safety rails, but as a plain binary you call from any shell. No MCP runtime required. That worked - and then the proxies quietly became *better* than the MCPs they replaced: baked-in `--help` with examples on every action, human-in-the-loop approval on every write, read-back verification on every destructive call.
 
 ## 🧩 1. The shared ADN (learn once, drive all seven)
 
@@ -14,7 +14,7 @@ Every proxy is one binary with two namespaces. I learned this shape on `tg-proxy
 <proxy> do <action> --help         # full docs + examples, baked into the binary
 ```
 
-That last line is the whole trick. There is no separate docs site to keep in sync — the binary *is* the docs:
+That last line is the whole trick. There is no separate docs site to keep in sync - the binary *is* the docs:
 
 ```
 You (or an agent)                    The proxy binary
@@ -30,7 +30,7 @@ Every successful call returns the same envelope, so agents and scripts parse one
 {"meta": {"status": "ok", "comment": "", "edited": false}, "data": {...}}
 ```
 
-Options never carry business data — only presentation:
+Options never carry business data - only presentation:
 
 | Flag | Meaning |
 |------|---------|
@@ -47,7 +47,7 @@ write action              → HITL web UI opens (600 s, fail-closed)
         │                   you review the exact payload, approve or edit
         ▼
 destructive action        → HITL + preflight identity lock + read-back verification
-                            result carries data.verification.ok — false + exit 1
+                            result carries data.verification.ok - false + exit 1
                             on any silent partial write
 ```
 
@@ -67,7 +67,7 @@ Secrets live in `~/.config/<proxy>/.env` (0700 dir, 0600 files), injected per-pr
 
 Python proxies ship on PyPI (`uv tool install <proxy>`); TypeScript proxies link locally (`bun link` in the repo, needs Bun ≥ 1.1).
 
-## 🔀 3. Before / after — MCP vs proxy
+## 🔀 3. Before / after - MCP vs proxy
 
 ```
 BEFORE (MCP only)                          AFTER (proxy)
@@ -84,7 +84,7 @@ agent ──MCP wire──▶ *-mcp server           agent ──shell──▶ 
    │  groupId dropped)    │                   │  read-back proofs)
 ```
 
-The proxies didn't just port the MCPs — they fixed them. TickTick's silently-ignored `parentId` became a verified `subtask-create` composite. Gmail's lying star became a documented IMAP-only verification caveat. Each fix is captured in the action's own `--help`, so the next agent inherits the lesson instead of rediscovering the bug.
+The proxies didn't just port the MCPs - they fixed them. TickTick's silently-ignored `parentId` became a verified `subtask-create` composite. Gmail's lying star became a documented IMAP-only verification caveat. Each fix is captured in the action's own `--help`, so the next agent inherits the lesson instead of rediscovering the bug.
 
 ## 📚 References
 

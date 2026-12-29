@@ -1,8 +1,8 @@
-# 💬 whats-mcp — WhatsApp MCP Server
+# 💬 whats-mcp - WhatsApp MCP Server
 
-> 64 MCP tools for WhatsApp — messaging, chats, contacts, groups, analytics, and intent-first overview flows.
+> 64 MCP tools for WhatsApp - messaging, chats, contacts, groups, analytics, and intent-first overview flows.
 
-Managing WhatsApp from the terminal felt impossible — the protocol is proprietary, the official API requires a business account, and everything unofficial felt fragile. `whats-mcp` wraps [Baileys](https://github.com/WhiskeySockets/Baileys), the most mature reverse-engineered WhatsApp library, and exposes it as a proper MCP server with dual transport and operator surfaces.
+Managing WhatsApp from the terminal felt impossible - the protocol is proprietary, the official API requires a business account, and everything unofficial felt fragile. `whats-mcp` wraps [Baileys](https://github.com/WhiskeySockets/Baileys), the most mature reverse-engineered WhatsApp library, and exposes it as a proper MCP server with dual transport and operator surfaces.
 
 ---
 
@@ -72,7 +72,7 @@ curl -X POST https://whats.kpihx-labs.com/admin/pair-code \
 
 ## 🔌 Claude Code config
 
-Two entries — homelab HTTP (primary) with local stdio fallback:
+Two entries - homelab HTTP (primary) with local stdio fallback:
 
 ```json
 // In ~/.claude.json → projects["/home/kpihx"]["mcpServers"]
@@ -85,7 +85,7 @@ Two entries — homelab HTTP (primary) with local stdio fallback:
 }
 ```
 
-The stdio fallback needs no login shell wrapper — whats-mcp reads its config from `config.json`, not env vars.
+The stdio fallback needs no login shell wrapper - whats-mcp reads its config from `config.json`, not env vars.
 
 ---
 
@@ -106,7 +106,7 @@ The stdio fallback needs no login shell wrapper — whats-mcp reads its config f
 
 ### Start here: `whatsup`
 
-`whatsup` is the intent-first entry point — it gives a concise overview of recent activity, unread chats, and pending watchlisted contacts. Call it first in any WhatsApp-focused session.
+`whatsup` is the intent-first entry point - it gives a concise overview of recent activity, unread chats, and pending watchlisted contacts. Call it first in any WhatsApp-focused session.
 
 ---
 
@@ -126,7 +126,7 @@ POST /admin/reconnect                # force reconnect
 POST /admin/pair-code                # generate pair code for re-linking
 ```
 
-Telegram admin bridge is also configured — send `/status` to the configured bot for a quick health check without opening Claude.
+Telegram admin bridge is also configured - send `/status` to the configured bot for a quick health check without opening Claude.
 
 ---
 
@@ -134,9 +134,9 @@ Telegram admin bridge is also configured — send `/status` to the configured bo
 
 | Limitation | Notes |
 |---|---|
-| Session stability | Baileys is unofficial — WhatsApp can invalidate sessions after app updates |
+| Session stability | Baileys is unofficial - WhatsApp can invalidate sessions after app updates |
 | No broadcast lists | Not yet implemented in Baileys |
-| Rate limiting | Sending too fast triggers WhatsApp spam detection — space out bulk sends |
+| Rate limiting | Sending too fast triggers WhatsApp spam detection - space out bulk sends |
 | Media size | Large files (>50MB) may fail on the upload path |
 
 If the session drops: `whats-admin reconnect` or use the `/admin/reconnect` HTTP endpoint, then re-scan QR or request pair code.

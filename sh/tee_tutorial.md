@@ -1,8 +1,8 @@
-# 🔀 tee — The Stream Splitter
+# 🔀 tee - The Stream Splitter
 
 ## 🎯 The Concrete Problem
 
-I was running a long compilation — 20 minutes of output streaming past. I needed two things at once:
+I was running a long compilation - 20 minutes of output streaming past. I needed two things at once:
 
 1. Watch the output **live** to catch any errors as they happened.
 2. Save everything to a log file to share with a colleague later.
@@ -23,7 +23,7 @@ That's when `tee` came to the rescue.
 
 ---
 
-## 💡 Part 1: The "Why" — tee's Philosophy
+## 💡 Part 1: The "Why" - tee's Philosophy
 
 The command `tee` takes its name from a plumbing fitting: the **T-shaped pipe connector**. Its philosophy is simple but essential: **bifurcation**.
 
@@ -53,7 +53,7 @@ source_command ──► tee ──┤
 
 ---
 
-## ⚙️ Part 2: The "How" — Syntax and Basic Usage
+## ⚙️ Part 2: The "How" - Syntax and Basic Usage
 
 General structure:
 
@@ -61,9 +61,9 @@ General structure:
 command | tee [OPTIONS] [FILE...]
 ```
 
-- `command |` — `tee` almost always reads from a pipe
-- `[OPTIONS]` — modify write behavior (e.g., append instead of overwrite)
-- `[FILE...]` — the file(s) where output should be saved
+- `command |` - `tee` almost always reads from a pipe
+- `[OPTIONS]` - modify write behavior (e.g., append instead of overwrite)
+- `[FILE...]` - the file(s) where output should be saved
 
 ### The simplest usage
 
@@ -75,7 +75,7 @@ The file list displays in your terminal AND gets saved to `listing.txt`. If `lis
 
 ### The essential option: `-a` (append)
 
-By default, `tee` behaves like `>` — it overwrites the file. To behave like `>>` (append to end), use `-a`:
+By default, `tee` behaves like `>` - it overwrites the file. To behave like `>>` (append to end), use `-a`:
 
 ```bash
 echo "New log entry" | tee -a journal.log
@@ -100,7 +100,7 @@ This is the most clever application of `tee`. I wanted to add an entry to a syst
 sudo echo "127.0.0.1 mysite.local" >> /etc/hosts
 ```
 
-Why not? Because `sudo` applies to `echo`, but the `>>` redirection is handled by your current shell — which doesn't have root privileges.
+Why not? Because `sudo` applies to `echo`, but the `>>` redirection is handled by your current shell - which doesn't have root privileges.
 
 ```
 What actually happens:

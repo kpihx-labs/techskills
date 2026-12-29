@@ -1,4 +1,4 @@
-# 🌊 WaveTerm — The AI-Native Terminal
+# 🌊 WaveTerm - The AI-Native Terminal
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Production-stable
@@ -9,15 +9,15 @@ For a long time I used the default GNOME terminal. It works. One window,
 one shell, tab support if you need multiple. That covers 90% of what a
 terminal does.
 
-Then I started running multiple AI CLIs simultaneously — Claude Code in
+Then I started running multiple AI CLIs simultaneously - Claude Code in
 one pane, Codex in another, checking GitHub in a third. GNOME terminal
 handles that with splits and tabs, but everything is ad hoc: you launch,
 type, arrange manually, every session. There's no memory of "I usually
 want these things open together."
 
 WaveTerm is built around a different idea. It's not a shell with a window.
-It's a workspace where blocks — terminal sessions, SSH connections, web
-views, file browsers — are first-class persistent objects. You arrange them
+It's a workspace where blocks - terminal sessions, SSH connections, web
+views, file browsers - are first-class persistent objects. You arrange them
 once. They're still there next time.
 
 ---
@@ -25,7 +25,7 @@ once. They're still there next time.
 ## 🧱 The Block Paradigm
 
 In a classic terminal, you have a window containing a shell. In WaveTerm,
-you have a workspace containing **blocks** — and a shell is just one type
+you have a workspace containing **blocks** - and a shell is just one type
 of block.
 
 ```
@@ -44,10 +44,10 @@ Classic terminal                WaveTerm workspace
 ```
 
 Each block type has its own controller:
-- `term` — a shell session (local or remote via SSH)
-- `web` — a browser view embedded inline
-- `cmd` — a command that auto-runs when the block opens
-- `preview` — file or URL preview
+- `term` - a shell session (local or remote via SSH)
+- `web` - a browser view embedded inline
+- `cmd` - a command that auto-runs when the block opens
+- `preview` - file or URL preview
 
 The block model is what makes the sidebar widgets useful.
 
@@ -61,7 +61,7 @@ Download the `.deb` from [waveterm.dev](https://waveterm.dev):
 sudo dpkg -i waveterm_*.deb
 ```
 
-WaveTerm also ships as an AppImage. The `.deb` is preferred on Ubuntu —
+WaveTerm also ships as an AppImage. The `.deb` is preferred on Ubuntu -
 it integrates with system menus and gets system-managed updates.
 
 Config files live in `~/.config/waveterm/`.
@@ -71,7 +71,7 @@ Config files live in `~/.config/waveterm/`.
 ## 🧩 Sidebar Widgets
 
 The sidebar is a column of shortcut buttons on the left edge of WaveTerm.
-Each button opens a block with a pre-defined configuration — a specific
+Each button opens a block with a pre-defined configuration - a specific
 command, a URL, a connection. You define them once in `widgets.json` and
 they appear immediately.
 
@@ -126,20 +126,20 @@ auto-resume sessions, pass the right flag:
 - Codex: `resume <session-id>` (get the ID from `~/.codex/`)
 - Gemini / Copilot: `--resume 1`
 
-> **Template:** [`apps/assets/templates/waveterm-widgets.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-widgets.json) — full template with claude, codex, gemini, copilot, vibe, github, gitlab. Copy to `~/.config/waveterm/widgets.json`, fill in `BINARY_PATH_*` and `SESSION_ID_*` placeholders.
+> **Template:** [`apps/assets/templates/waveterm-widgets.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-widgets.json) - full template with claude, codex, gemini, copilot, vibe, github, gitlab. Copy to `~/.config/waveterm/widgets.json`, fill in `BINARY_PATH_*` and `SESSION_ID_*` placeholders.
 
 ---
 
-## 🔐 Secrets & Environment — the `zsh -l -c` pattern
+## 🔐 Secrets & Environment - the `zsh -l -c` pattern
 
 There's a subtle problem with `cmd` widgets that took a while to surface.
 
-WaveTerm is a GUI app — it's launched by the desktop session manager, not
+WaveTerm is a GUI app - it's launched by the desktop session manager, not
 by a terminal. That means it starts with a **minimal environment**: just the
 few variables the display server injects. None of the things that live in
 `~/.kshrc` (secrets, API keys, PATH additions) are present.
 
-When a widget fires its `cmd`, it's an **exec** — not a shell invocation.
+When a widget fires its `cmd`, it's an **exec** - not a shell invocation.
 The binary runs directly, inheriting WaveTerm's minimal env. Result: any
 AI CLI that reads an API key from `$SOME_API_KEY` finds nothing and fails.
 
@@ -147,7 +147,7 @@ AI CLI that reads an API key from `$SOME_API_KEY` finds nothing and fails.
 GUI desktop session
      │
      ▼
-WaveTerm process (minimal env — no bw-env secrets)
+WaveTerm process (minimal env - no bw-env secrets)
      │
      ├── web block  ✅  (no env needed)
      ├── term block ✅  (launches a shell → sources .zshrc → gets secrets)
@@ -179,15 +179,15 @@ zsh -l -c 'binary'
 ```
 
 **Why not `zsh -l -i`?** The `-i` flag makes the shell interactive, which
-triggers oh-my-zsh, all plugins, and completions — adds 2–3 seconds of
+triggers oh-my-zsh, all plugins, and completions - adds 2 - 3 seconds of
 startup overhead per widget. The `-l` flag alone sources login files only
 (~100ms) and is sufficient for secret injection.
 
 **Why not `zsh -i` alone?** Interactive-only shells source `~/.zshrc` but
 not `~/.zprofile`. Since `~/.kshrc` is sourced by both `~/.zprofile` and
-`~/.zshrc`, either path works — but `-l` is faster (no oh-my-zsh).
+`~/.zshrc`, either path works - but `-l` is faster (no oh-my-zsh).
 
-> **Full tutorial:** [zsh_env.md](system/zsh_env.md) — the complete `.zshenv` /
+> **Full tutorial:** [zsh_env.md](system/zsh_env.md) - the complete `.zshenv` /
 > `.zprofile` / `.zshrc` triptych, when each file is sourced, and how
 > this fits into the broader secret injection architecture.
 
@@ -195,7 +195,7 @@ not `~/.zprofile`. Since `~/.kshrc` is sourced by both `~/.zprofile` and
 
 ## 🔌 SSH Connections
 
-WaveTerm natively manages SSH connections — they appear as connection options
+WaveTerm natively manages SSH connections - they appear as connection options
 when you open a new block, and reconnect automatically if the session drops.
 
 Connections live in `~/.config/waveterm/connections.json`:
@@ -208,11 +208,11 @@ Connections live in `~/.config/waveterm/connections.json`:
 }
 ```
 
-With `conn:wshenabled: true`, WaveTerm installs `wsh` on the remote host —
+With `conn:wshenabled: true`, WaveTerm installs `wsh` on the remote host -
 its shell integration that enables block features (file browser, port
 forwarding, remote `wsh` commands) over the same SSH connection.
 
-![Wave Config — Connections](apps/assets/waveterm-connections.png)
+![Wave Config - Connections](apps/assets/waveterm-connections.png)
 
 You can also manage connections from **Wave Config → Connections** (the gear
 icon in the top-left). The UI writes to `connections.json` directly.
@@ -227,7 +227,7 @@ feature lets you register custom models from any OpenAI-compatible endpoint.
 
 This is where Groq and Mistral come in: both expose OpenAI-compatible APIs,
 so you can run Llama 4, Mistral Large, or Codestral directly inside
-WaveTerm's AI blocks — at Groq's hardware speeds.
+WaveTerm's AI blocks - at Groq's hardware speeds.
 
 The AI modes config looks like this:
 
@@ -245,16 +245,16 @@ The AI modes config looks like this:
 }
 ```
 
-The `ai:apitokensecretname` field doesn't store the key directly — it names
+The `ai:apitokensecretname` field doesn't store the key directly - it names
 a **wsh secret** that WaveTerm reads at runtime. That's the next section.
 
-> **Template:** [`apps/assets/templates/waveterm-ai-modes.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-ai-modes.json) — 6 models pre-configured: Groq Scout, Groq 120B, Groq Maverick, Mistral Large, Codestral, Pixtral. Copy the content into Wave Config → Wave AI Modes and set your secrets.
+> **Template:** [`apps/assets/templates/waveterm-ai-modes.json`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/waveterm-ai-modes.json) - 6 models pre-configured: Groq Scout, Groq 120B, Groq Maverick, Mistral Large, Codestral, Pixtral. Copy the content into Wave Config → Wave AI Modes and set your secrets.
 
 ---
 
 ## 🔑 wsh Secrets
 
-WaveTerm has its own secret store, accessible via `wsh` — the Wave Shell
+WaveTerm has its own secret store, accessible via `wsh` - the Wave Shell
 helper installed alongside it.
 
 ```bash
@@ -269,10 +269,10 @@ wsh secret list
 wsh secret get GROQ_API_KEY
 ```
 
-Secrets are stored encrypted in WaveTerm's local database — not in env vars,
+Secrets are stored encrypted in WaveTerm's local database - not in env vars,
 not in files. The AI modes config reads them by name at runtime.
 
-![Wave Config — Secrets](apps/assets/waveterm-secrets.png)
+![Wave Config - Secrets](apps/assets/waveterm-secrets.png)
 
 ---
 
@@ -286,7 +286,7 @@ not in files. The AI modes config reads them by name at runtime.
 └── settings.json       ← General Wave preferences
 ```
 
-All files are plain JSON — readable, version-controllable, portable.
+All files are plain JSON - readable, version-controllable, portable.
 
 ---
 
@@ -305,5 +305,5 @@ wsh secret get KEY
 wsh conn <connection-name>
 
 # Restart WaveTerm (applies widget/config changes)
-close and reopen — no daemon restart needed
+close and reopen - no daemon restart needed
 ```

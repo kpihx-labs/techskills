@@ -1,4 +1,4 @@
-// WaveTerm BYOK AI Modes — paste content into Wave Config → Wave AI Modes
+// WaveTerm BYOK AI Modes - paste content into Wave Config → Wave AI Modes
 // Set API keys via: wsh secret set GROQ_API_KEY=<value>
 //                   wsh secret set MISTRAL_API_KEY=<value>
 // The "ai:apitokensecretname" references the wsh secret name (not the value directly)
@@ -52,7 +52,7 @@
     "display:name": "Codestral",
     "display:order": 5,
     "display:icon": "code",
-    "display:description": "Mistral code specialist — Python and 80+ languages",
+    "display:description": "Mistral code specialist - Python and 80+ languages",
     "ai:apitype": "openai-chat",
     "ai:model": "codestral-latest",
     "ai:endpoint": "https://api.mistral.ai/v1/chat/completions",
@@ -63,7 +63,7 @@
     "display:name": "Pixtral",
     "display:order": 6,
     "display:icon": "camera",
-    "display:description": "Mistral native vision — images and documents",
+    "display:description": "Mistral native vision - images and documents",
     "ai:apitype": "openai-chat",
     "ai:model": "pixtral-12b-latest",
     "ai:endpoint": "https://api.mistral.ai/v1/chat/completions",

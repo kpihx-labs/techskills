@@ -1,8 +1,8 @@
-# ✅ tick-mcp — TickTick MCP Server
+# ✅ tick-mcp - TickTick MCP Server
 
-> 71 MCP tools for full TickTick control from any agent — tasks, projects, habits, focus, queries, and intent-first views.
+> 71 MCP tools for full TickTick control from any agent - tasks, projects, habits, focus, queries, and intent-first views.
 
-I was constantly context-switching between Claude and the TickTick web app — asking Claude to help me organize tasks, then manually executing the changes in the browser. `tick-mcp` collapses that gap: the agent can read, create, move, organize, and query my entire TickTick workspace directly, with no copy-paste in between.
+I was constantly context-switching between Claude and the TickTick web app - asking Claude to help me organize tasks, then manually executing the changes in the browser. `tick-mcp` collapses that gap: the agent can read, create, move, organize, and query my entire TickTick workspace directly, with no copy-paste in between.
 
 ---
 
@@ -35,8 +35,8 @@ I was constantly context-switching between Claude and the TickTick web app — a
 ```
 
 Two transports, same tools:
-- **stdio** — local binary, launch by Claude Code directly
-- **streamable-HTTP** — homelab deployment behind Traefik, reachable from any agent (Claude.ai, etc.)
+- **stdio** - local binary, launch by Claude Code directly
+- **streamable-HTTP** - homelab deployment behind Traefik, reachable from any agent (Claude.ai, etc.)
 
 ---
 
@@ -53,7 +53,7 @@ tick-admin        # Rich+Typer admin CLI
 
 ## 🔌 Claude Code config
 
-Two entries — homelab HTTP (primary) with local stdio fallback:
+Two entries - homelab HTTP (primary) with local stdio fallback:
 
 ```json
 // In ~/.claude.json → projects["/home/kpihx"]["mcpServers"]
@@ -88,7 +88,7 @@ Two entries — homelab HTTP (primary) with local stdio fallback:
 
 ### Start here: `ticktick_guide`
 
-Always call `ticktick_guide` first in a new session — it orients the agent on the current workspace structure and recommends the right tool flow for your intent.
+Always call `ticktick_guide` first in a new session - it orients the agent on the current workspace structure and recommends the right tool flow for your intent.
 
 ---
 

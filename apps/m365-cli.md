@@ -1,8 +1,8 @@
-# 📧 m365 CLI — Microsoft 365 from the Terminal
+# 📧 m365 CLI - Microsoft 365 from the Terminal
 
 > Access Outlook mail, calendar, and OneDrive from the terminal via the Microsoft Graph API.
 
-I wanted to read and manage my Outlook (`ivann.kamdem@hotmail.com`) and Polytechnique mail from the terminal — without a browser-first workflow. Microsoft has an official CLI for this: `@pnp/cli-microsoft365`. It uses device-code OAuth, which means it prints a URL and a code, you paste the code in a browser once, and after that the CLI handles the rest via stored tokens.
+I wanted to read and manage my Outlook (`ivann.kamdem@hotmail.com`) and Polytechnique mail from the terminal - without a browser-first workflow. Microsoft has an official CLI for this: `@pnp/cli-microsoft365`. It uses device-code OAuth, which means it prints a URL and a code, you paste the code in a browser once, and after that the CLI handles the rest via stored tokens.
 
 ---
 
@@ -51,7 +51,7 @@ This is the one-time setup that links the CLI to your Microsoft account.
 3. **Supported account types:** keep your existing working app registration (do not rotate IDs unless required)
 4. **Redirect URI:** leave empty (device code flow doesn't need it)
 5. Click **Register**
-6. Note the **Application (client) ID** and **Directory (tenant) ID** — store them in Bitwarden `GLOBAL_ENV_VARS`
+6. Note the **Application (client) ID** and **Directory (tenant) ID** - store them in Bitwarden `GLOBAL_ENV_VARS`
 7. Go to **Authentication** → enable **"Allow public client flows"** → Save
 
 ```
@@ -94,7 +94,7 @@ To sign in, use a web browser to open the page https://microsoft.com/devicelogin
 and enter the code XXXXXXXX to authenticate.
 ```
 
-Open the URL in a browser, paste the code, sign in with your Microsoft account. Done — tokens are cached locally and refreshed automatically.
+Open the URL in a browser, paste the code, sign in with your Microsoft account. Done - tokens are cached locally and refreshed automatically.
 
 ```bash
 # Verify connection metadata
@@ -110,7 +110,7 @@ Note: `m365 status` may show `"connectedAs": ""` even when reads work. Validate 
 m365 request --url "https://graph.microsoft.com/v1.0/me" --method get --output json
 ```
 
-On personal MSA, `--folderName Inbox` may return `[]` while `m365 outlook message list` (no folder) still returns mail — use `/me` or list without folder.
+On personal MSA, `--folderName Inbox` may return `[]` while `m365 outlook message list` (no folder) still returns mail - use `/me` or list without folder.
 
 ---
 
@@ -208,7 +208,7 @@ m365 request \
   --method get
 ```
 
-This is the escape hatch — full Graph API access through the CLI's auth context.
+This is the escape hatch - full Graph API access through the CLI's auth context.
 
 ---
 
@@ -225,7 +225,7 @@ Tokens (OAuth refresh) are cached locally by the CLI (v11+) at:
 - `$HOME/.cli-m365-connection.json` (active connection)
 - `$HOME/.cli-m365-all-connections.json` (named connections)
 
-These are not stored in Bitwarden. Access tokens (~1 h) refresh automatically while the refresh token is valid (~**90 days** idle for MSA `consumers` — Microsoft policy, not CLI-configurable).
+These are not stored in Bitwarden. Access tokens (~1 h) refresh automatically while the refresh token is valid (~**90 days** idle for MSA `consumers` - Microsoft policy, not CLI-configurable).
 
 **Persist CLI defaults once:**
 

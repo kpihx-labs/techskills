@@ -49,7 +49,7 @@ ls -l /dev/disk/by-uuid/ | grep sda1
 lsblk -f
 ```
 
-Example result: `FB3F-DE07` (exFAT volume UUID — `lsblk -f` or `blkid` shows it)
+Example result: `FB3F-DE07` (exFAT volume UUID - `lsblk -f` or `blkid` shows it)
 
 ### 2. Create a Permanent Home
 For `systemd` to place its "sensor", the directory must exist and be static.

@@ -1,4 +1,4 @@
-# 📦 Node.js Version & Package Management — nvm, npm, and the Global Prefix Trap
+# 📦 Node.js Version & Package Management - nvm, npm, and the Global Prefix Trap
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Production-stable
@@ -6,12 +6,12 @@
 ---
 
 When you install Node.js on Ubuntu, you typically end up with whatever version
-is in the apt repo — often outdated, always system-managed, and shared with
+is in the apt repo - often outdated, always system-managed, and shared with
 everything. That works fine for a one-off script. It breaks the moment you have
 two projects requiring different Node versions, or when you install a CLI tool
 globally and it conflicts with a system package.
 
-The solution most developers land on is **fnm** (or nvm) — a Node version manager.
+The solution most developers land on is **fnm** (or nvm) - a Node version manager.
 fnm is the current choice on KpihX-Ubuntu (Rust-based, dynamic PATH, ~15ms init).
 See [fnm.md](dev/fnm.md) for the migration rationale.
 
@@ -41,7 +41,7 @@ With nvm:
 ```
 
 Each version is completely self-contained. Global packages installed under
-`v22` are invisible to `v18`. No sudo needed — everything lives in your home
+`v22` are invisible to `v18`. No sudo needed - everything lives in your home
 directory.
 
 ---
@@ -94,7 +94,7 @@ After `nvm use 22`, the `node`, `npm`, and `npx` in your PATH all come from
 ## Installing global CLI tools with nvm
 
 With nvm active, `npm install -g` installs into the current version's bin
-directory — no sudo, no system pollution:
+directory - no sudo, no system pollution:
 
 ```bash
 nvm use 22
@@ -107,13 +107,13 @@ v18 for a project, `codex` won't be in PATH unless you install it there too.
 
 That's the intended behavior. For project-specific tools, it's perfect.
 For daily-driver CLI tools (AI assistants, build tools), it can become
-surprising — `codex` disappears when you `nvm use 18`.
+surprising - `codex` disappears when you `nvm use 18`.
 
 ---
 
 ## Managing multiple projects with different Node versions
 
-nvm's real power comes from `.nvmrc` files — a one-line file at the project
+nvm's real power comes from `.nvmrc` files - a one-line file at the project
 root that specifies the required Node version:
 
 ```bash
@@ -126,7 +126,7 @@ nvm use
 # → Now using node v18.20.0
 ```
 
-You can automate this further — add a hook to your shell that calls
+You can automate this further - add a hook to your shell that calls
 `nvm use` automatically when you `cd` into a directory containing `.nvmrc`:
 
 ```bash
@@ -151,7 +151,7 @@ load-nvmrc
 
 ---
 
-## The problem nvm doesn't solve — and when it bites you
+## The problem nvm doesn't solve - and when it bites you
 
 nvm is excellent for project isolation. But it has one structural limitation:
 **the global package directory is tied to the Node version.**
@@ -163,7 +163,7 @@ This becomes a problem for tools that:
    agent subprocesses, MCP server launchers)
 
 In those cases, `npm install -g` might resolve to a *different* npm than the
-one that installed the tool originally — or worse, to the **system npm**
+one that installed the tool originally - or worse, to the **system npm**
 (owned by root, prefix `/usr`), triggering an EACCES permission error.
 
 ---
@@ -189,7 +189,7 @@ npm error Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules'
 ```
 
 The root cause: the update ran in a context where nvm was **not sourced**.
-Without nvm, the system `npm` at `/usr/local/bin/npm` was used — with its
+Without nvm, the system `npm` at `/usr/local/bin/npm` was used - with its
 default prefix `/usr/local`, which requires root. My user doesn't have root
 for npm, so it blew up.
 
@@ -219,14 +219,14 @@ depend on which Node version is active or whether nvm is sourced.
 # Create the directory
 mkdir -p ~/.npm-global
 
-# Tell npm to always use it — this file is read regardless of shell state
+# Tell npm to always use it - this file is read regardless of shell state
 echo "prefix=/home/kpihx/.npm-global" >> ~/.npmrc
 ```
 
 Add it to PATH in `~/.kshrc` (universal shell hub, sourced everywhere):
 
 ```bash
-# After the nvm block — takes priority over nvm-versioned bin
+# After the nvm block - takes priority over nvm-versioned bin
 export PATH="$HOME/.npm-global/bin:$PATH"
 ```
 
@@ -248,7 +248,7 @@ Now Codex's auto-updater writes to `~/.npm-global/bin/codex`, which it owns.
 No EACCES. No sudo. Works with or without nvm sourced.
 
 For tools like Codex, Gemini CLI, or any daily-driver binary that auto-updates
-or gets used outside nvm context — install into the global prefix, not into nvm:
+or gets used outside nvm context - install into the global prefix, not into nvm:
 
 ```bash
 npm install -g @openai/codex
@@ -281,7 +281,7 @@ rm ~/.nvm/versions/node/v22.14.0/bin/gemini
 ```
 
 For your own local packages (not from the npm registry), use `npm link`
-instead — it's the npm equivalent of `uv tool install --editable .`:
+instead - it's the npm equivalent of `uv tool install --editable .`:
 
 ```bash
 cd ~/Work/AI/MCPs/my-mcp-server
@@ -310,14 +310,14 @@ node --version
 # → v18.x.x (nvm-managed)
 
 npm config get prefix
-# → /home/kpihx/.npm-global (unchanged — reads ~/.npmrc)
+# → /home/kpihx/.npm-global (unchanged - reads ~/.npmrc)
 ```
 
 ---
 
 ---
 
-## ⚠️ Gotcha — the `.npmrc` prefix vs version manager warning (keep `prefix=`, ignore the warning)
+## ⚠️ Gotcha - the `.npmrc` prefix vs version manager warning (keep `prefix=`, ignore the warning)
 
 Once you set `prefix=~/.npm-global` in `~/.npmrc`, some version managers
 (nvm in particular) print a warning on startup:
@@ -327,12 +327,12 @@ Your user's .npmrc file has a prefix setting which is incompatible with nvm.
 Run `nvm use --delete-prefix v22.x.x --silent` to unset it.
 ```
 
-fnm does **not** print this warning — it has no shell function that checks
+fnm does **not** print this warning - it has no shell function that checks
 `.npmrc`. The prefix works transparently with fnm.
 
-**Do not run that command** — it would remove the prefix you just set.
+**Do not run that command** - it would remove the prefix you just set.
 
-**Do not remove `prefix=` from `~/.npmrc` either** — that approach seems
+**Do not remove `prefix=` from `~/.npmrc` either** - that approach seems
 cleaner (use `NPM_CONFIG_PREFIX` env var instead) but breaks in practice:
 `NPM_CONFIG_PREFIX` is only visible to shells that source `~/.kshrc`. Any
 tool that auto-updates itself by spawning `npm install -g` in a subprocess
@@ -366,27 +366,27 @@ With prefix= in ~/.npmrc:
   ~/.npm-global/bin/codex  ✅
 ```
 
-The nvm warning is **cosmetic** — it appears on every new interactive terminal
+The nvm warning is **cosmetic** - it appears on every new interactive terminal
 but has no functional impact. The correct `~/.npmrc`:
 
 ```bash
 # ~/.npmrc
 # Read by ALL npm invocations regardless of shell/nvm state.
-# ⚠️ nvm warns about this — that warning is harmless. Do NOT remove this line.
+# ⚠️ nvm warns about this - that warning is harmless. Do NOT remove this line.
 prefix=/home/kpihx/.npm-global
 ```
 
 Also keep `NPM_CONFIG_PREFIX` in `~/.kshrc` as a belt-and-suspenders redundancy
-for interactive shells — it reinforces the same value at the env level.
+for interactive shells - it reinforces the same value at the env level.
 
 **Silencing the nvm warning without suppressing real errors**
 
 Since the warning is printed to stderr during nvm init, a simple `2>/dev/null`
-would silence it — but also swallow legitimate nvm errors. The surgical fix:
+would silence it - but also swallow legitimate nvm errors. The surgical fix:
 redirect stderr to a temp file during nvm sourcing, then replay it through `grep -v`:
 
 ```bash
-# In ~/.kshrc — replace the plain `. nvm.sh` line with:
+# In ~/.kshrc - replace the plain `. nvm.sh` line with:
 if [ -s "$NVM_DIR/nvm.sh" ]; then
     _nvm_stderr=$(mktemp)
     \. "$NVM_DIR/nvm.sh" 2>"$_nvm_stderr"
@@ -417,7 +417,7 @@ Real nvm errors (`version not found`, `no such file`, etc.) pass through unaffec
 
 ---
 
-## ⚠️ Gotcha — the interactive guard that silently breaks everything
+## ⚠️ Gotcha - the interactive guard that silently breaks everything
 
 If your universal shell hub (`~/.kshrc`) was bootstrapped from a `.bashrc`
 template, it likely contains this near the top:
@@ -431,14 +431,14 @@ esac
 ```
 
 This causes `.kshrc` to **exit immediately** for any non-interactive shell
-(`zsh -l -c`, scripts, MCP server launchers). Everything below — PATH, nvm,
-`NPM_CONFIG_PREFIX`, `SSH_AUTH_SOCK` — is silently skipped.
+(`zsh -l -c`, scripts, MCP server launchers). Everything below - PATH, nvm,
+`NPM_CONFIG_PREFIX`, `SSH_AUTH_SOCK` - is silently skipped.
 
 The fix: move that guard to **after** all `export` statements. Only aliases,
 history settings, and color support need to be interactive-only.
 
 ```bash
-# ── Universal exports — always run, all shell types ─────────────────────────
+# ── Universal exports - always run, all shell types ─────────────────────────
 
 if [ -z "$NVM_LOADED" ]; then           # idempotency guard (prevents double-
     export NVM_DIR="$HOME/.nvm"         # sourcing when zshrc + zprofile both
@@ -451,7 +451,7 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 export SSH_AUTH_SOCK=~/.bitwarden-ssh-agent.sock
 # ... all other exports ...
 
-# ── Interactive-only — skip for scripts, MCPs, zsh -l -c ────────────────────
+# ── Interactive-only - skip for scripts, MCPs, zsh -l -c ────────────────────
 case $- in *i*) ;; *) return ;; esac
 
 HISTCONTROL=ignoreboth

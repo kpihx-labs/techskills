@@ -1,4 +1,4 @@
-# 🧹 clean — The Unified Cleanup Suite
+# 🧹 clean - The Unified Cleanup Suite
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Production-stable
@@ -11,7 +11,7 @@ into. `uv` and `npm` cache packages from months-old installs. Docker leaves
 dangling images after every failed build. HuggingFace fills gigabytes with
 model weights you downloaded once, tried, and forgot.
 
-None of this breaks anything — until your disk hits 95% and you start hunting
+None of this breaks anything - until your disk hits 95% and you start hunting
 the cause. By then you're guessing: `du -sh *` on every subdirectory, deleting
 things you're not sure about.
 
@@ -33,7 +33,7 @@ clean_all.sh  ←  orchestrator (entry point)
     └── clean_ai.sh      ←  Ollama models, HuggingFace cache
 ```
 
-All modules share the same flag API — you can call `clean_all.sh` to run
+All modules share the same flag API - you can call `clean_all.sh` to run
 everything, or a single module for targeted cleanup.
 
 ---
@@ -69,9 +69,9 @@ Risk level:
 
 ## 📦 Module Breakdown
 
-### clean_snap — Snap Revisions & Caches
+### clean_snap - Snap Revisions & Caches
 
-Snap keeps every installed revision on disk by default — even disabled ones.
+Snap keeps every installed revision on disk by default - even disabled ones.
 On a machine that's been running for months, this adds up fast.
 
 ```bash
@@ -81,7 +81,7 @@ On a machine that's been running for months, this adds up fast.
 ./clean_snap.sh --system   # Delete all Snap snapshots (sudo snap saved --delete)
 ```
 
-### clean_cache — Package & Browser Caches
+### clean_cache - Package & Browser Caches
 
 Covers the most common disk hogs: `uv` pip caches, `npm`/`pnpm` global caches,
 browser data (Edge code cache, static files), trash, and diagnostic logs.
@@ -93,9 +93,9 @@ browser data (Edge code cache, static files), trash, and diagnostic logs.
 ./clean_cache.sh --system  # APT cache, systemd journal (sudo), root npm cache
 ```
 
-### clean_docker — Images, Volumes, Networks
+### clean_docker - Images, Volumes, Networks
 
-Docker's `system prune` is blunt. These modules are surgical — dangling images
+Docker's `system prune` is blunt. These modules are surgical - dangling images
 first (safe), unused everything second (purge).
 
 ```bash
@@ -104,7 +104,7 @@ first (safe), unused everything second (purge).
 ./clean_docker.sh --purge   # docker system prune --volumes (unused images + volumes)
 ```
 
-### clean_ai — Ollama & HuggingFace
+### clean_ai - Ollama & HuggingFace
 
 AI caches are the fastest-growing disk consumers. Ollama keeps models in
 `/usr/share/ollama`, HuggingFace in `~/.cache/huggingface/`.
@@ -115,7 +115,7 @@ AI caches are the fastest-growing disk consumers. Ollama keeps models in
 ./clean_ai.sh --purge   # Remove phantom Ollama models + full HuggingFace cache
 ```
 
-### clean_work — ~/Work/ Artifacts
+### clean_work - ~/Work/ Artifacts
 
 Project debris: `__pycache__`, `.pytest_cache`, `node_modules`, `.venv` in
 abandoned projects. This module is project-aware and scoped to `~/Work/`.
@@ -130,19 +130,19 @@ abandoned projects. This module is project-aware and scoped to `~/Work/`.
 
 ## 🎯 Typical Workflow
 
-**Weekly check — see what's piling up:**
+**Weekly check - see what's piling up:**
 
 ```bash
 ~/Work/sh/clean/clean_all.sh --infos
 ```
 
-**Monthly safe pass — remove obvious dead weight:**
+**Monthly safe pass - remove obvious dead weight:**
 
 ```bash
 ~/Work/sh/clean/clean_all.sh --safe
 ```
 
-**Quarterly deep clean — free serious space:**
+**Quarterly deep clean - free serious space:**
 
 ```bash
 ~/Work/sh/clean/clean_all.sh --purge
@@ -169,7 +169,7 @@ systemctl status clean-kpihx.timer
 cat ~/Work/sh/clean/logs/clean_$(date +%Y-%m-%d).log
 ```
 
-The automated run uses `--safe` — conservative by default, no destructive
+The automated run uses `--safe` - conservative by default, no destructive
 operations without manual trigger. The `--purge` and `--system` modes are
 always manual, always prompted.
 

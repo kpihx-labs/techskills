@@ -1,11 +1,11 @@
-# 🌐 Publishing Markdown Notes as a Website — Docsify + GitHub Pages
+# 🌐 Publishing Markdown Notes as a Website - Docsify + GitHub Pages
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Production-stable (this very site)
 
 ---
 
-I had a pile of Markdown files — Ubuntu fixes, homelab notes, things I kept
+I had a pile of Markdown files - Ubuntu fixes, homelab notes, things I kept
 looking up. I wanted to share them as a browseable site without setting up
 a build system, a CI pipeline, or committing node_modules to a repo.
 
@@ -22,7 +22,7 @@ Here's the full story.
 
 ## How Docsify works
 
-Docsify isn't a static site generator — it's a client-side runtime. The
+Docsify isn't a static site generator - it's a client-side runtime. The
 browser fetches your `.md` files directly, and a small JavaScript library
 renders them as HTML in real time.
 
@@ -48,15 +48,15 @@ The entire "build system" is one `<script>` tag pointing at the Docsify CDN.
 
 ---
 
-## Setting it up — the three files
+## Setting it up - the three files
 
 You need exactly three things in your repo root: `index.html`, `_sidebar.md`,
 and `.nojekyll`. Let me walk through each.
 
-### `index.html` — the Docsify bootstrap
+### `index.html` - the Docsify bootstrap
 
 This is the only non-Markdown file. It loads the Docsify runtime from CDN
-and configures the site — theme, search, sidebar, dark/light toggle.
+and configures the site - theme, search, sidebar, dark/light toggle.
 
 > **Template available:** `templates/github-pages-index.html` (private kernel source: `.agents/skills/k-git-pages/assets/github-pages-index.html`)
 > Copy it to your repo root, rename to `index.html`, replace the 4 placeholders
@@ -71,7 +71,7 @@ and configures the site — theme, search, sidebar, dark/light toggle.
   <title>Your Site Title</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
-  <!-- Theme CSS — the title attribute is required for theme switching to work -->
+  <!-- Theme CSS - the title attribute is required for theme switching to work -->
   <link rel="stylesheet"
         href="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/style.min.css"
         title="docsify-darklight-theme"
@@ -90,7 +90,7 @@ and configures the site — theme, search, sidebar, dark/light toggle.
       width: 28px !important; height: 28px !important;
     }
 
-    /* Inline code readability — override the default blue codeTypeColor */
+    /* Inline code readability - override the default blue codeTypeColor */
     p code, li code, td code, blockquote code {
       background-color: var(--codeBackgroundColor) !important;
       color: var(--codeTextColor) !important;
@@ -125,7 +125,7 @@ and configures the site — theme, search, sidebar, dark/light toggle.
           textColor: '#d4d4d4',
           codeTextColor: '#ce9178',       /* readable orange on dark */
           codeBackgroundColor: '#2d2d2d',
-          codeTypeColor: '#ce9178'        /* match codeTextColor — avoid blue override */
+          codeTypeColor: '#ce9178'        /* match codeTextColor - avoid blue override */
         },
         light: {
           background: '#ffffff',
@@ -133,7 +133,7 @@ and configures the site — theme, search, sidebar, dark/light toggle.
           textColor: '#333333',
           codeTextColor: '#c7254e',       /* readable dark red on light */
           codeBackgroundColor: '#f0f0f0', /* visible contrast on white page */
-          codeTypeColor: '#c7254e'        /* match codeTextColor — avoid blue override */
+          codeTypeColor: '#c7254e'        /* match codeTextColor - avoid blue override */
         }
       }
     }
@@ -153,12 +153,12 @@ The `title` attribute on the `<link>` tag is not optional. The darklight theme
 plugin locates the stylesheet by that exact string to swap it at runtime. Remove
 it, and the theme toggle button renders as an empty square and does nothing.
 
-And `codeTypeColor` — the darklight theme uses this for inline `<code>` elements.
+And `codeTypeColor` - the darklight theme uses this for inline `<code>` elements.
 The default is `#007acc` (VS Code blue), which looks fine in a code editor but
 is hard to read at body-text size, especially on a white background. Setting it
 to the same value as `codeTextColor` keeps things consistent and readable.
 
-### `_sidebar.md` — the navigation
+### `_sidebar.md` - the navigation
 
 Docsify reads this file to build the left panel. The format is simple Markdown:
 
@@ -177,7 +177,7 @@ Docsify reads this file to build the left panel. The format is simple Markdown:
 Each `- [Label](file.md)` becomes a clickable entry. Indented items are
 sub-entries. Update this file every time you add a tutorial.
 
-### `.nojekyll` — the most important file you didn't know you needed
+### `.nojekyll` - the most important file you didn't know you needed
 
 I pushed everything and visited my GitHub Pages URL. The content loaded.
 The dark theme worked. But the sidebar was completely gone.
@@ -209,14 +209,14 @@ With .nojekyll present:
   └── *.md           → served ✅
 ```
 
-`.nojekyll` has no content — its presence is the signal. Commit it, push it,
+`.nojekyll` has no content - its presence is the signal. Commit it, push it,
 and the sidebar appears.
 
 ---
 
 ## Previewing locally before pushing
 
-Before pushing, I always verify the site locally. No server needed — just `npx`:
+Before pushing, I always verify the site locally. No server needed - just `npx`:
 
 ```bash
 cd ~/Work/techskills
@@ -235,31 +235,31 @@ toggle the theme.
 
 ---
 
-## Creating the GitHub repo — two ways
+## Creating the GitHub repo - two ways
 
 Once everything works locally, time to put it on GitHub.
 
 ```
   ┌──────────────────────────────────────────────────────┐
-  │  Method A — git + github.com                         │
+  │  Method A - git + github.com                         │
   │  You open a browser, create the repo through the UI, │
   │  then add the remote and push from the terminal.     │
   ├──────────────────────────────────────────────────────┤
-  │  Method B — gh CLI                                   │
+  │  Method B - gh CLI                                   │
   │  Everything from the terminal. No browser needed.    │
   └──────────────────────────────────────────────────────┘
 ```
 
-### Method A — git + github.com
+### Method A - git + github.com
 
 ```bash
-# Stage and commit — including .nojekyll
+# Stage and commit - including .nojekyll
 git add .
 git commit -m "feat: initial Docsify setup"
 ```
 
-Go to **https://github.com/new**. Fill in the name, choose Public, and —
-importantly — **don't** check "Initialize this repository". You already have
+Go to **https://github.com/new**. Fill in the name, choose Public, and -
+importantly - **don't** check "Initialize this repository". You already have
 files. GitHub will show you a remote URL; grab the SSH one.
 
 ```bash
@@ -267,10 +267,10 @@ git remote add github git@github.com:yourname/techskills.git
 git push -u github master
 ```
 
-### Method B — gh CLI (terminal only)
+### Method B - gh CLI (terminal only)
 
 ```bash
-# Stage and commit — including .nojekyll
+# Stage and commit - including .nojekyll
 git add .
 git commit -m "feat: initial Docsify setup"
 
@@ -286,21 +286,21 @@ git remote add github git@github.com:yourname/techskills.git
 git push github HEAD
 ```
 
-> For a full `gh` CLI guide — repos, PRs, issues, releases — see [gh.md](dev/gh.md).
+> For a full `gh` CLI guide - repos, PRs, issues, releases - see [gh.md](dev/gh.md).
 
 ---
 
-## Enabling GitHub Pages — two ways
+## Enabling GitHub Pages - two ways
 
 After pushing, Pages needs to be activated once. Again, two options:
 
-### Method A — web UI
+### Method A - web UI
 
 Go to your repo → **Settings** → **Pages**.
 Under *Build and deployment*: Source = `Deploy from a branch`,
 Branch = `master`, Folder = `/ (root)`. Save.
 
-### Method B — gh api (instant, no browser)
+### Method B - gh api (instant, no browser)
 
 ```bash
 gh api repos/yourname/techskills/pages \
@@ -309,7 +309,7 @@ gh api repos/yourname/techskills/pages \
   -f "source[path]=/"
 ```
 
-The response includes `html_url` — your site's URL. After about a minute,
+The response includes `html_url` - your site's URL. After about a minute,
 it's live.
 
 ```
@@ -360,7 +360,7 @@ Only works through the local server. Open `http://localhost:3000`, not `file://`
 
 ### GitHub Pages shows 404
 
-Wait 1-2 minutes after enabling — the first deploy takes time. If it persists,
+Wait 1-2 minutes after enabling - the first deploy takes time. If it persists,
 verify the branch and root folder in Settings → Pages.
 
 ---
@@ -372,11 +372,11 @@ verify the branch and root folder in Settings → Pages.
 npx docsify-cli serve .
 # → sidebar visible, dark toggle works, search works
 
-# Remote — site is up
+# Remote - site is up
 curl -s -o /dev/null -w "%{http_code}" https://yourname.github.io/techskills/
 # → 200
 
-# Remote — _sidebar.md is served (Jekyll is disabled)
+# Remote - _sidebar.md is served (Jekyll is disabled)
 curl -s -o /dev/null -w "%{http_code}" https://yourname.github.io/techskills/_sidebar.md
 # → 200  (would be 404 without .nojekyll)
 ```

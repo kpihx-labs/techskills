@@ -25,7 +25,7 @@ The ASUS VE228 has a native physical panel of **1366x768** but accepts standard 
 
 ---
 
-## 2. The Exploration & Failures (Paths A–G)
+## 2. The Exploration & Failures (Paths A - G)
 
 Before arriving at the elegant native solution, I explored and tested multiple layers of the Linux display stack:
 
@@ -60,7 +60,7 @@ xrandr --output HDMI-1 --mode 1920x1080 --fb 1920x880 --transform 1,0,0,0,1,0,0,
 
 ### Path F: OBS Studio Projector (Solution A)
 I configured the output to 1080p, opened OBS Studio, captured an 880p window, positioned it at coordinate `Y=0` (Top), and launched a Fullscreen Projector to the HDMI output.
-*   *Why it failed:* This solved the stretching visually, but it destroyed all interactivity. The projection is a read-only video stream—you cannot click or type inside it.
+*   *Why it failed:* This solved the stretching visually, but it destroyed all interactivity. The projection is a read-only video stream - you cannot click or type inside it.
 
 ### Path G: CEA-861 EDID Overscan Margins
 I attempted to inject a 1080p EDID with asymmetrical overscan border flags written into the CEA-861 Extension Block.

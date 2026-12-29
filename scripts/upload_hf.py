@@ -23,7 +23,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if not (DIST / "index.html").is_file():
-        raise SystemExit("dist/index.html missing — run `make build` first")
+        raise SystemExit("dist/index.html missing - run `make build` first")
 
     info = HfApi().upload_folder(
         folder_path=DIST,

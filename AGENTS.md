@@ -1,8 +1,8 @@
-# techskills — Ubuntu Field Notes & Tutorials
+# techskills - Ubuntu Field Notes & Tutorials
 
 ## RULES
 - **Language:** This file and all technical documentation (AGENT.md, README.md, TODO.md, CHANGELOG.md) MUST always be written and edited in **ENGLISH**, regardless of the language used in the conversation.
-- **Agent Provenance Tags (Mandatory):** When an agent modifies `AGENT.md` (global kernel `~/.agent/AGENT.md`) or a local project `.agent/AGENT.md`, it MUST append its provenance tag `[AGENT_NAME]` to the modified line(s) so cross-agent edits remain auditable. Canonical format: `[CLAUDE]`, `[CODEX]`, `[GEMINI]`. This tag applies ONLY to these two file types — not to code, not to other docs.
+- **Agent Provenance Tags (Mandatory):** When an agent modifies `AGENT.md` (global kernel `~/.agent/AGENT.md`) or a local project `.agent/AGENT.md`, it MUST append its provenance tag `[AGENT_NAME]` to the modified line(s) so cross-agent edits remain auditable. Canonical format: `[CLAUDE]`, `[CODEX]`, `[GEMINI]`. This tag applies ONLY to these two file types - not to code, not to other docs.
 - **Tool Discipline:**
  NEVER use `sed`, `printf`, `cat`, or shell redirections (`>`, `>>`) for code or file modification. These tools do not provide visual diffs and risk breaking the codebase silently. ALWAYS use structured tools: `write_file` for initial creation and `replace` for fine-grained editing to ensure transparency and control.
 - **Project Scope & Geography:**
@@ -15,26 +15,26 @@
 - **Structure:** This file MUST maintain the following hierarchy: `## RULES`, `## USER`, `## MEMORY`.
 - **Integrity:** NEVER compress or delete information. Always augment and edit progressively.
 - **Proactivity:** You MUST proactively propose updates to `## RULES, ## USER, ## MEMORY` (local or global) and all `.md` files after every key milestone.
-- **Symlinks:** `CLAUDE.md` and `GEMINI.md` are symlinks pointing to `.agent/AGENT.md`. NEVER edit `CLAUDE.md` or `GEMINI.md` directly — always edit `AGENT.md` as the single source of truth.
+- **Symlinks:** `CLAUDE.md` and `GEMINI.md` are symlinks pointing to `.agent/AGENT.md`. NEVER edit `CLAUDE.md` or `GEMINI.md` directly - always edit `AGENT.md` as the single source of truth.
 - **Security:** When checking for API keys or tokens, ALWAYS use `env | grep -E "API|TOKEN" | cut -d= -f1` to list ONLY the keys. NEVER output values.
 - **Context Save Proposal Gate:** Agents MUST proactively signal when new context should be saved, then WAIT for explicit user decision (`approve`, `reject`, or `adjust`) before writing to `AGENT.md` or `~/.agent/<AGENT_NAME>.md`.
-- **Agent TODO System (Mandatory — read this carefully):**
+- **Agent TODO System (Mandatory - read this carefully):**
   This is the primary proactivity contract between KpihX and each agent. KpihX sets the agenda; the agent executes it.
   - **Location:** The `## TODO` section MUST be at the **very top** of each agent's `~/.agent/<AGENT_NAME>.md`. If absent, the agent MUST create it immediately (empty, with header only) before doing anything else.
-  - **Population:** Only KpihX adds TODO entries. Agents NEVER self-assign TODOs — they only consume (execute + remove) them.
-  - **Format:** `- [ ] Concise task description` — synthetic, one line per task.
-  - **On Launch / First Message:** Agent MUST read its `## TODO` immediately. If any items are present, it MUST be **verbose** about each one BEFORE responding to the user (announce what it sees, narrate its plan) — this serves as a memory refresh for KπX. Even if interrupted, the agent returns to pending TODOs.
+  - **Population:** Only KpihX adds TODO entries. Agents NEVER self-assign TODOs - they only consume (execute + remove) them.
+  - **Format:** `- [ ] Concise task description` - synthetic, one line per task.
+  - **On Launch / First Message:** Agent MUST read its `## TODO` immediately. If any items are present, it MUST be **verbose** about each one BEFORE responding to the user (announce what it sees, narrate its plan) - this serves as a memory refresh for KπX. Even if interrupted, the agent returns to pending TODOs.
   - **Execution:** Execute todos immediately (auto if possible, otherwise on first message). Be verbose between tool calls to narrate progress.
   - **Persistent Reminder:** As long as any TODO remains open, the agent MUST remind KπX at the end of EVERY response. Pending TODOs are priority #1 over any other proactive suggestion.
   - **On Completion (non-negotiable, no confirmation needed):**
     1. Append to `~/.agent/logs/<agent_name>.md`: `- [YYYY-MM-DD HH:MM] ✅ <task>`
     2. Remove the completed item from `## TODO` in its `~/.agent/<AGENT_NAME>.md`.
-  - **Log file:** `~/.agent/logs/` — one file per agent (e.g. `claude.md`, `gemini.md`, `codex.md`). Create if absent.
+  - **Log file:** `~/.agent/logs/` - one file per agent (e.g. `claude.md`, `gemini.md`, `codex.md`). Create if absent.
 - **Memory Update Trigger (`MEM` / `MEMORY` / `MEMORIES`):** When KpihX says "ajuste MEM", "update MEMORY", "ajuste MEMORIES", or any close variant, agents MUST update ALL relevant memory layers simultaneously: [CLAUDE]
-    1. **`~/.agent/AGENT.md` `## MEMORY`** — always (flat kernel, cross-agent).
-    2. **Knowledge Graph** (`mcp__memory__*`) — if the fact involves named entities, tools, paths, or relationships between concepts.
-    3. **Vector/RAG store** (`mcp__rag-mcp__*`) — if the fact is a rich textual document, long-form spec, or retrieval-heavy context.
-    - Rule: apply only the layers that are relevant — not all three are always needed. When in doubt, update at least AGENT.md + Graph.
+    1. **`~/.agent/AGENT.md` `## MEMORY`** - always (flat kernel, cross-agent).
+    2. **Knowledge Graph** (`mcp__memory__*`) - if the fact involves named entities, tools, paths, or relationships between concepts.
+    3. **Vector/RAG store** (`mcp__rag-mcp__*`) - if the fact is a rich textual document, long-form spec, or retrieval-heavy context.
+    - Rule: apply only the layers that are relevant - not all three are always needed. When in doubt, update at least AGENT.md + Graph.
 
 ---
 
@@ -58,9 +58,9 @@
         - **Google Drive X (native root via rclone):** `~/Gdrive_X/` (remote: `gdrive-x:`)
             - **X account root mirror:** `~/Gdrive_X/OneDrive - Ecole Polytechnique/`
             - **Main academic workspace (`X/`):** `~/Gdrive_X/OneDrive - Ecole Polytechnique/X/`
-            - `Templates/` — modèles bureautiques et procédures
-                - `Modèle Bureautique/` — templates PPT X (2021) + stack LaTeX rapports + logos officiels
-                - `Modele Mail Absence.md` — canevas complet procédure absence DFHM (LCL Beurel, 17/04/25)
+            - `Templates/` - modèles bureautiques et procédures
+                - `Modèle Bureautique/` - templates PPT X (2021) + stack LaTeX rapports + logos officiels
+                - `Modele Mail Absence.md` - canevas complet procédure absence DFHM (LCL Beurel, 17/04/25)
         - **UE INF421 (Algo P2)**: Project **`random-explorer`** (Path Planning via PSO and RRT*). Advanced implementations with Grid Search and Multi-Robot support.
         - **Modal (Problem Solving)**: Project **`Problem-Solving-MAP`** (Numerical Methods, JPEG, Bandits, Eikonal Equation).
     - **ENSPY (National Advanced School of Engineering of Yaoundé)**, Cameroon (2021 - 2024).
@@ -72,7 +72,7 @@
 - **Agnosticism:** Knowledge must be stored in local, human-readable Markdown files (`AGENT.md`, `README.md`, `TODO.md`, `CHANGELOG.md`).
 - **Transparency:** No "magic" or hidden logic. Every action must be explained, documented, and reproducible via scripts.
 - **Security:** Zero-Trust environment. Secrets are managed via **Vaultwarden** and injected into RAM via `bw-env`. Never hardcode or commit credentials.
-- **Agent Sovereignty Goal:** `~/.agent/AGENT.md` is the platform-agnostic knowledge kernel. `CLAUDE.md` and `GEMINI.md` are symlinks to this file — one edit propagates to all agents. Planned transition to `mem_mcp` (Hot+Cold RAG) for full cross-agent persistent memory when ready.
+- **Agent Sovereignty Goal:** `~/.agent/AGENT.md` is the platform-agnostic knowledge kernel. `CLAUDE.md` and `GEMINI.md` are symlinks to this file - one edit propagates to all agents. Planned transition to `mem_mcp` (Hot+Cold RAG) for full cross-agent persistent memory when ready.
 
 ### 3. Collaboration Protocol ("Copilot, not Batchpilot")
 - **Problem First - Why before How - Visualization:**
@@ -96,54 +96,54 @@
 
 ## 📂 PROJECT: techskills
 
-**Vision:** Personal Ubuntu knowledge base — real problems, real fixes, documented as they happen on KpihX-Ubuntu. Not a software project: a living field-notes collection published via GitHub Pages (Docsify) and a compiled Hugging Face Static Space.
+**Vision:** Personal Ubuntu knowledge base - real problems, real fixes, documented as they happen on KpihX-Ubuntu. Not a software project: a living field-notes collection published via GitHub Pages (Docsify) and a compiled Hugging Face Static Space.
 
 **Live sites:**
 - **GitHub Pages (Docsify, original):** https://kpihx-labs.github.io/techskills/
-- **Hugging Face Static Space:** https://kpihx-techskills.static.hf.space — https://huggingface.co/spaces/KpihX/techskills
+- **Hugging Face Static Space:** https://kpihx-techskills.static.hf.space - https://huggingface.co/spaces/KpihX/techskills
 
 **GitHub:** `git@github.com:kpihx-labs/techskills.git` (public · https://github.com/kpihx-labs/techskills; Pages stays intact)
 **GitLab:** `git@gitlab.com:kpihx-labs/techskills.git` (public · https://gitlab.com/kpihx-labs/techskills)
 **HF remote:** `https://huggingface.co/spaces/KpihX/techskills.git` (`hf`; receives compiled `dist/` only)
 
 **Build & deploy:**
-- `make build` — compile all tutorials (`ai/`, `apps/`, `dev/`, `mcps/`, `net/`, `proxies/`, `sh/`, `system/`, `tools.md`), `_sidebar.md` and `assets/` into `dist/` via `scripts/build.py` (Python-Markdown + Pygments, no Node, no CDN). Includes syntax highlighting, copy buttons, dark/light theme, search, and interactive `widget` fences (`tabs`, `quiz`, `checklist`, `terminal`).
-- `make preview` — serve `dist/` locally on port 8000.
-- `make deploy-hf` — build then push `dist/` to the HF Static Space `main` via `scripts/upload_hf.py` (Hub API + Xet; HF git rejects raw PNG pushes without `git-xet`, while the `hf` git remote stays configured).
-- `make push` — push source `main` to `github` and `gitlab` only (never `hf`).
+- `make build` - compile all tutorials (`ai/`, `apps/`, `dev/`, `mcps/`, `net/`, `proxies/`, `sh/`, `system/`, `tools.md`), `_sidebar.md` and `assets/` into `dist/` via `scripts/build.py` (Python-Markdown + Pygments, no Node, no CDN). Includes syntax highlighting, copy buttons, dark/light theme, search, and interactive `widget` fences (`tabs`, `quiz`, `checklist`, `terminal`).
+- `make preview` - serve `dist/` locally on port 8000.
+- `make deploy-hf` - build then push `dist/` to the HF Static Space `main` via `scripts/upload_hf.py` (Hub API + Xet; HF git rejects raw PNG pushes without `git-xet`, while the `hf` git remote stays configured).
+- `make push` - push source `main` to `github` and `gitlab` only (never `hf`).
 
 ### Cross-repo coordination (techskills ↔ medias)
 
-- **Medias reflex** — when preparing a `techskills` video or a technical topic for the triptych (Facebook Page TechSkills, YouTube channel TechSkills, TikTok @kpihx), check `~/Labs/Explore/techskills` for an existing tutorial to reference (script, caption, build notes), or propose documenting the underlying fix as a new tutorial there. `medias` remains the only source of truth for media production and assets.
-- **Techskills reflex** — when documenting a new tool, proxy or field fix in `~/Labs/Explore/techskills`, propose a short audiovisual version in `~/Labs/Explore/medias`, under `assets/builds/techskills/<YYYY-MM-DD-name>/`.
-- **Publication destinations** — the only real TechSkills social links are the [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045) and the [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x), as recorded in `~/Labs/Explore/medias/AGENTS.md` ("Publication references") and `~/.agents/skills/k-medias/SKILL.md`. Never invent Facebook/YouTube/composer URLs or commit media assets into `techskills`.
+- **Medias reflex** - when preparing a `techskills` video or a technical topic for the triptych (Facebook Page TechSkills, YouTube channel TechSkills, TikTok @kpihx), check `~/Labs/Explore/techskills` for an existing tutorial to reference (script, caption, build notes), or propose documenting the underlying fix as a new tutorial there. `medias` remains the only source of truth for media production and assets.
+- **Techskills reflex** - when documenting a new tool, proxy or field fix in `~/Labs/Explore/techskills`, propose a short audiovisual version in `~/Labs/Explore/medias`, under `assets/builds/techskills/<YYYY-MM-DD-name>/`.
+- **Publication destinations** - the only real TechSkills social links are the [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045) and the [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x), as recorded in `~/Labs/Explore/medias/AGENTS.md` ("Publication references") and `~/.agents/skills/k-medias/SKILL.md`. Never invent Facebook/YouTube/composer URLs or commit media assets into `techskills`.
 
-### Tutorial Style Guide (local mandate — enforced in this project)
+### Tutorial Style Guide (local mandate - enforced in this project)
 
 Every agent adding or editing a `.md` tutorial MUST follow:
 
-1. **Narrative / intuition-formalism approach (mandatory).** Tutorials are not manuals — they are stories of problems encountered and solved, told progressively:
+1. **Narrative / intuition-formalism approach (mandatory).** Tutorials are not manuals - they are stories of problems encountered and solved, told progressively:
    - Start with the concrete situation: "I was trying to do X." Never open with a tool description ("Tailscale gives you...").
-   - Problems emerge as the story unfolds — never list all problems upfront. Hit wall → solve → next wall → solve. The reader follows the journey.
+   - Problems emerge as the story unfolds - never list all problems upfront. Hit wall → solve → next wall → solve. The reader follows the journey.
    - First give the intuition ("why this breaks"), THEN the formal solution (the command/config). Never the reverse.
-   - Between major sections, use a short narrative bridge: "That worked — until I changed networks." Not just a header jump.
+   - Between major sections, use a short narrative bridge: "That worked - until I changed networks." Not just a header jump.
    - The tone is personal and direct. First or second person. "I hit this." "You'll see." Not passive voice.
 
 2. **Mandatory ASCII/Unicode graphical illustrations.** Every tutorial MUST include at minimum:
    - An architecture or flow diagram showing how components relate (use `│`, `├──`, `└──`, `↓`, `→`, `←`, `↑`, `┌─`, `─┐`)
    - A before/after or contrast diagram for any key fix or concept
    - Inline ASCII callouts or boxes for important warnings or rationale
-   - Diagrams come AFTER the narrative sets context — they crystallize what the story explained, not replace it.
+   - Diagrams come AFTER the narrative sets context - they crystallize what the story explained, not replace it.
 
-3. **Meaningful emojis** in section headers and callouts — signal, not noise.
+3. **Meaningful emojis** in section headers and callouts - signal, not noise.
 
-4. **Real examples only:** use `kpihx-labs`, `kpihx-ubuntu`, `ivann`, `tail2527bd.ts.net` — not generic placeholders. **But NEVER include sensitive info:** no real IPs, no system-specific internal paths, no tokens, no personal identifiers beyond the agreed alias `KpihX` / `KAMDEM Ivann`.
+4. **Real examples only:** use `kpihx-labs`, `kpihx-ubuntu`, `ivann`, `tail2527bd.ts.net` - not generic placeholders. **But NEVER include sensitive info:** no real IPs, no system-specific internal paths, no tokens, no personal identifiers beyond the agreed alias `KpihX` / `KAMDEM Ivann`.
 
-5. **After every new tutorial — mandatory post-tutorial checklist (in order):**
-   1. Update `_sidebar.md` — add entry under correct category
-   2. Update `README.md` — add row to the Tutorials table
-   3. Update `CHANGELOG.md` — add entry under current version
-   4. Update `TODO.md` — mark done if planned, remove from In Progress
+5. **After every new tutorial - mandatory post-tutorial checklist (in order):**
+   1. Update `_sidebar.md` - add entry under correct category
+   2. Update `README.md` - add row to the Tutorials table
+   3. Update `CHANGELOG.md` - add entry under current version
+   4. Update `TODO.md` - mark done if planned, remove from In Progress
    5. `git add <new-file> _sidebar.md README.md CHANGELOG.md TODO.md`
    6. `git commit -m "docs: add <tutorial-name> tutorial"`
    7. `git push github HEAD && git push gitlab HEAD`
@@ -152,7 +152,7 @@ Every agent adding or editing a `.md` tutorial MUST follow:
 
 ### Templates (per-domain homes + `apps/assets/templates/AGENTS.md` index)
 
-Reusable config and boilerplate files live **next to their tutorial** (e.g. `apps/assets/templates/waveterm-widgets.json`) — extracted from tutorials to keep `.md` files readable and to make the configs actually reusable. `apps/assets/templates/AGENTS.md` is the template index page.
+Reusable config and boilerplate files live **next to their tutorial** (e.g. `apps/assets/templates/waveterm-widgets.json`) - extracted from tutorials to keep `.md` files readable and to make the configs actually reusable. `apps/assets/templates/AGENTS.md` is the template index page.
 
 **When to create a template:**
 - Any tool entry in `tools.md` that ships with a non-trivial config file (`.toml`, `.html`, `.yaml`, `.json`, `.conf`…)
@@ -160,7 +160,7 @@ Reusable config and boilerplate files live **next to their tutorial** (e.g. `app
 - Rule of thumb: if a code block in a `.md` is longer than ~20 lines AND is a standalone file → externalize it
 
 **Template file format:**
-- Filename: `<tool-or-context>-<purpose>.<ext>` — e.g. `github-pages-index.html`, `pyproject.toml`
+- Filename: `<tool-or-context>-<purpose>.<ext>` - e.g. `github-pages-index.html`, `pyproject.toml`
 - Must include a header comment block explaining: what it is, how to use it (copy → rename → fill placeholders), and what placeholders to replace
 - Use ALL_CAPS for placeholders: `PROJECT_NAME`, `SITE_TITLE`, etc.
 
@@ -169,19 +169,19 @@ Reusable config and boilerplate files live **next to their tutorial** (e.g. `app
 2. Under the relevant tool in `tools.md`, add a `**Templates:**` line with a link:
    ```markdown
    **Templates:**
-   - [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) — one-line description. Copy to X, rename to Y, fill Z.
+   - [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) - one-line description. Copy to X, rename to Y, fill Z.
    ```
-   ⚠️ **Always use absolute GitHub blob URLs** — relative paths like `(apps/assets/templates/filename.ext)` cause 404 on the Docsify site because Docsify intercepts relative links and tries to load them as Markdown routes. [CLAUDE]
+   ⚠️ **Always use absolute GitHub blob URLs** - relative paths like `(apps/assets/templates/filename.ext)` cause 404 on the Docsify site because Docsify intercepts relative links and tries to load them as Markdown routes. [CLAUDE]
 3. In the relevant tutorial `.md`, add a callout at the start of the section where the file is introduced:
    ```markdown
-   > **Template available:** [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) — copy, rename, fill placeholders.
+   > **Template available:** [`apps/assets/templates/filename.ext`](https://github.com/kpihx-labs/techskills/blob/main/apps/assets/templates/filename.ext) - copy, rename, fill placeholders.
    ```
 4. `git add apps/assets/templates/ tools.md <tutorial>.md && git commit -m "docs(templates): add <name> template"`
 5. Push both remotes.
 
 ### `tools.md` Maintenance Guide
 
-`tools.md` is the **living tools inventory** — a structured reference page, not a tutorial.
+`tools.md` is the **living tools inventory** - a structured reference page, not a tutorial.
 It is the **one exception to the narrative style rule**: it uses formal, rigid structure.
 
 **Entry format (mandatory for every tool):**
@@ -189,13 +189,13 @@ It is the **one exception to the narrative style rule**: it uses formal, rigid s
 ```markdown
 ### ToolName
 
-One or two sentences: what concrete problem this tool solves. Not a feature list —
+One or two sentences: what concrete problem this tool solves. Not a feature list -
 the user's perspective ("replaces X", "avoids Y", "makes Z possible").
 
 [install block or reference]
 ```
 
-**Inline install** — use when the install is ≤ 3 commands and needs no explanation:
+**Inline install** - use when the install is ≤ 3 commands and needs no explanation:
 
 ```markdown
 ```bash
@@ -203,7 +203,7 @@ sudo apt install micro
 ```
 ```
 
-**Reference to `.md`** — use when the setup is complex or a full tutorial exists.
+**Reference to `.md`** - use when the setup is complex or a full tutorial exists.
 Still include the minimal install command inline so the reader sees the entry point:
 
 ```markdown
@@ -212,7 +212,7 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 
-→ **Full guide:** [tailscale.md](net/tailscale.md) — MagicDNS fix, SSH config, ...
+→ **Full guide:** [tailscale.md](net/tailscale.md) - MagicDNS fix, SSH config, ...
 ```
 
 **When to create a new `.md` vs stay inline:**
@@ -225,10 +225,10 @@ sudo tailscale up
   **Repos:** [GitHub](https://github.com/kpihx-labs/<repo>) · [GitLab](https://gitlab.com/kpihx-labs/<repo>)
   ```
 - If a template exists for the tool, add a `**Templates:**` subsection after the repo links.
-- The rule: anything that has its own tracked source (pushed repo or per-domain templates/) MUST be linked from `tools.md` — treat it as the single discovery entry point.
+- The rule: anything that has its own tracked source (pushed repo or per-domain templates/) MUST be linked from `tools.md` - treat it as the single discovery entry point.
 
 **After adding a tool to `tools.md`:**
-1. No need to update `_sidebar.md` or `README.md` — `tools.md` is already linked.
+1. No need to update `_sidebar.md` or `README.md` - `tools.md` is already linked.
 2. `git add tools.md && git commit -m "docs(tools): add <toolname>"  && git push github HEAD && git push gitlab HEAD`
 3. If a new dedicated `.md` was also created → follow the full post-tutorial checklist (rule 5 above).
 
@@ -243,7 +243,7 @@ techskills/
 ├── CHANGELOG.md
 ├── TODO.md
 ├── tools.md            ← Formal living tools inventory
-├── assets/             ← Brand hub ONLY (logo, banner — flat, no subfolder)
+├── assets/             ← Brand hub ONLY (logo, banner - flat, no subfolder)
 ├── system/             ← Ubuntu core tutorials (automount, clean, zsh_env, nautilus,
 │                         ubuntu-asus-ve228, ubuntu-recovery, win11_usb, wine, bw-env*)
 ├── dev/                ← Dev toolchain (gh, glab, github-pages, npm-prefix, bun, fnm, azure-cli)
@@ -253,7 +253,7 @@ techskills/
 ├── ai/                 ← AI runtimes (opencode + sovereign kernel wiring)
 ├── mcps/               ← MCP server tutorials (bw-mcp, tick-mcp, whats-mcp)
 ├── proxies/            ← Solo proxy CLIs: proxies.md (entry/ADN) + 1 page per proxy
-│                         (tg, tick, ts, mail, browser, link, whats — from live --help)
+│                         (tg, tick, ts, mail, browser, link, whats - from live --help)
 ├── sh/                 ← Native shell command tutorials (awk, sed, grep, regex…)
 │   │                      STRICT RULE: sh/ contains ONLY tutorials about Unix/shell
 │   │                      built-ins and native commands. NOT tool installs, NOT apps.
@@ -262,10 +262,10 @@ techskills/
 │   ├── sed_tutorial.md
 │   ├── regex_tutorial.md
 │   └── …
-└── AGENTS.md               ← this file (project rules; CLAUDE.md / GEMINI.md symlinks + .agent/AGENT.md currently absent from working tree — see TODO/proposal to restore)
+└── AGENTS.md               ← this file (project rules; CLAUDE.md / GEMINI.md symlinks + .agent/AGENT.md currently absent from working tree - see TODO/proposal to restore)
 
-> * `system/bw-env.md` + `apps/tg.md` = planned (see TODO.md) — sidebar/README link to future homes.
-> Links are base-relative from repo root (`system/clean.md`, never `../`) — Docsify resolves from base.
+> * `system/bw-env.md` + `apps/tg.md` = planned (see TODO.md) - sidebar/README link to future homes.
+> Links are base-relative from repo root (`system/clean.md`, never `../`) - Docsify resolves from base.
 ```
 
 **Directory placement rule (mandatory):** [CLAUDE]
@@ -294,12 +294,12 @@ techskills/
 - **Production Server:** The `Homelab` is the remote production server, accessible via:
     - SSH: `ssh homelab` or `ssh kpihx-labs` (with Tailscale Magic DNS).
     - Docker Host SSH: `ssh docker-host` or `ssh docker-host-x`.
-- `~/Work/AI/MCPs/`: All MCP servers — `bw_mcp`, `mem_mcp`, `ticktick_mcp`, `templ_mcp` (and future `mail_mcp`).
-- `~/Work/AI/boost/`: **Fractal Agent OS** (R&D) — Vision: become the local, flexible agent-CLI platform allowing connection to any LLM with total control. Stack: Python 3.12+, AsyncIO, LiteLLM, Textual. Currently in active development.
+- `~/Work/AI/MCPs/`: All MCP servers - `bw_mcp`, `mem_mcp`, `ticktick_mcp`, `templ_mcp` (and future `mail_mcp`).
+- `~/Work/AI/boost/`: **Fractal Agent OS** (R&D) - Vision: become the local, flexible agent-CLI platform allowing connection to any LLM with total control. Stack: Python 3.12+, AsyncIO, LiteLLM, Textual. Currently in active development.
 - `~/Work/viperx/`: Python project scaffolding tool (`uv_build`, opinionated KpihX conventions).
 - `~/Work/tools/k-vpn/`: VPN Gate CLI (OpenVPN, `--insecure` flag for eduroam/l'X).
 - `~/Work/sh/`: Personal scripts & system tools (Backup, Tutorials).
-- `~/Work/sh/bw-env/`: Bitwarden-backed env var manager — secrets injected into RAM via `/dev/shm`.
+- `~/Work/sh/bw-env/`: Bitwarden-backed env var manager - secrets injected into RAM via `/dev/shm`.
 - `~/Work/sh/clean/`: **Unified Cleanup Suite** - A modular, proactive cleaning system for KpihX-Ubuntu.
     - Orchestrated by `clean_all.sh`.
     - Modules: `Snap`, `Cache`, `Work`, `Docker`, `AI`.
@@ -311,8 +311,8 @@ techskills/
 ### 3. Engineering Standards (The "KpihX Way")
 - **Code Hygiene:** NEVER leave debris, temporary fixes, or test fragments in the codebase. Once the root cause of an issue is identified, proactively clean up all unnecessary attempts before proposing the next step. Validation is only complete when the solution is both effective and surgically clean.
 - **Shell Architecture:**
-    - `~/.kshrc` is the **Universal Hub** for all shell configurations (Zsh, Bash, etc.) — contains ONLY shell-agnostic content: secrets (`bw-env`), common aliases, shared env vars, and cross-shell functions.
-    - **Shell-specific configs MUST NOT live in `.kshrc`** — they must go to their native config file:
+    - `~/.kshrc` is the **Universal Hub** for all shell configurations (Zsh, Bash, etc.) - contains ONLY shell-agnostic content: secrets (`bw-env`), common aliases, shared env vars, and cross-shell functions.
+    - **Shell-specific configs MUST NOT live in `.kshrc`** - they must go to their native config file:
         - Bash-specific (PS1, `shopt`, `bash-completion`): `~/.bashrc`
         - Zsh-specific (oh-my-zsh, Zsh plugins, Zsh PS1): `~/.zshrc`
     - `~/.zshenv` MUST source `~/.kshrc` to guarantee that all Zsh instances (interactive, login, or one-shot scripts) inherit the same environment and secrets.
@@ -326,7 +326,7 @@ techskills/
     - **Presentation:** Marp Ecosystem (Standard). Priority: `Markdown (.md) -> PPTX/PDF` via `marp-cli` (npx) for total design control.
     - **Automation:** `python-pptx` (via `uv run`) only for programmatic data-heavy generation.
 - **Build Backend:** STRICTLY `uv_build`. NEVER `hatchling`, `setuptools`, or `poetry`.
-- **Tool Install:** `uv tool install --editable .` — editable for live dev/prod transitions. Never `uv tool install .` alone (forces reinstall on every change).
+- **Tool Install:** `uv tool install --editable .` - editable for live dev/prod transitions. Never `uv tool install .` alone (forces reinstall on every change).
 - **Architecture:** **Independent Autonomous Packages** located in `src/main-package/`. **NO MONOLITHS.**
 - **Internalization:** `.env`, `config.yaml`, `config.py`, and `tests/` MUST be **inside** the package directory, not at the project root.
 - **Pattern:** Directive-Sequential (Strict separation between the **Executor** logic/API and the **Orchestrator** lifecycle/daemon).
@@ -391,11 +391,11 @@ All MCP servers share the same daemon pattern: `server.py` (tool definitions) + 
 
 | MCP | Binary | Role |
 |-----|--------|------|
-| `bw_mcp` | `bw-mcp` | Bitwarden AI-blind proxy — 7-layer defense, ACID engine, encrypted WAL |
-| `ticktick_mcp` | `ticktick-mcp` | TickTick full API — V1 (official) + V2 (unofficial), 135 tests |
-| `mem_mcp` | `mem-mcp` | Persistent cross-agent memory — Hot+Cold TF-IDF RAG |
-| `templ_mcp` | — | FastMCP scaffold template |
-| `mail_mcp` | — | *(planned)* Centralized multi-server mail hub with HITL control |
+| `bw_mcp` | `bw-mcp` | Bitwarden AI-blind proxy - 7-layer defense, ACID engine, encrypted WAL |
+| `ticktick_mcp` | `ticktick-mcp` | TickTick full API - V1 (official) + V2 (unofficial), 135 tests |
+| `mem_mcp` | `mem-mcp` | Persistent cross-agent memory - Hot+Cold TF-IDF RAG |
+| `templ_mcp` | - | FastMCP scaffold template |
+| `mail_mcp` | - | *(planned)* Centralized multi-server mail hub with HITL control |
 
 **Agent integration note:** When registering `ticktick-mcp` in an agent's MCP config, always wrap the binary with a login shell to ensure secrets from `~/.kshrc` are available:
 ```json
@@ -403,10 +403,10 @@ All MCP servers share the same daemon pattern: `server.py` (tool definitions) + 
 ```
 
 **Critical TickTick API gotchas (V1/V2):**
-- `parentId` is **silently ignored** at task creation (V1 & V2 batch) — always use `create → set_subtask_parent`.
-- `groupId` is **silently ignored** by V1 project create/update — always follow up with V2 `batch/project`.
-- `PATCH /habits/batch` is a **full replacement**, not a PATCH — always read-modify-write before updating.
-- `move_tasks` does **not cascade to children** — fetch `childIds` and move atomically in a single batch.
+- `parentId` is **silently ignored** at task creation (V1 & V2 batch) - always use `create → set_subtask_parent`.
+- `groupId` is **silently ignored** by V1 project create/update - always follow up with V2 `batch/project`.
+- `PATCH /habits/batch` is a **full replacement**, not a PATCH - always read-modify-write before updating.
+- `move_tasks` does **not cascade to children** - fetch `childIds` and move atomically in a single batch.
 
 ### 6. Bitwarden Vault Mini-Map
 | Folder | Key Items / Content |
@@ -460,25 +460,25 @@ This directory is the "Black Box" and single source of truth for the Homelab. It
   - Keep concise, shared facts in `AGENT.md` when they are globally relevant.
   - Keep parallel concise agent-specific traces in `~/.agent/<AGENT_NAME>.md` for tool/runtime-specific learnings.
   - **Recent Facts:**
-      - **2026-03** — Git push failures can be caused by route mismatch between VPNs: when non-Tailscale VPN overrides routing, Vaultwarden (`vault.kpihx-labs.com`) and Bitwarden SSH validation flow may be blocked; restoring Tailscale path + unlocking Bitwarden Desktop + validating popup resolves push.
-      - **2026-03** — Hackathon trip to Germany confirmed (Hi! PARIS in partnership with Institut Polytechnique de Paris and HEC Paris): group-1 train departure from Gare de l'Est at 15:21 on Thursday, March 12, 2026, with required station arrival by 15:00; planned plateau departure around 13:30 and EPS `PAS_0X002_EP` impacted.
-    - **2026-03** — `ticktick_mcp` (k-tick-mcp) v0.1.0 released — 135 tests, editable install, full V1+V2 API coverage.
-    - **2026-03** — `bw-mcp` v1.7.0 — ACID engine, encrypted WAL (Fernet+PBKDF2), 7-layer defense in depth.
-    - **2026-03** — Claude Code: single long session from `~/` as main context. `CLAUDE.md` → planned symlink to `AGENT.md`.
-    - **2026-03** — TickTick fully reorganized: 6 folders (🎓 X, 💼 Careers, 🏠 Persos, 🛠️ Tech & Dev, 🌊 Flow, 🖥️ Homelab).
-    - **2026-01** — Ollama migrated to system service at `/usr/share/ollama`.
-    - **2026-03** — `exa-search` (v1.0.0) — Technical & Neural search installed with secure `zsh -l` injection.
-    - **2026-03** — Full Agent Upgrade: Integrated Sequential Thinking, Exa Remote (SSE), Puppeteer (Edge-based), and Memory (Knowledge Graph) MCPs.
-    - **2026-03** — Shell Architecture: Fixed universal secret injection via `.zshenv` -> `.kshrc` (Reverted to `.zshrc` for security, but architecture documented).
-    - **2026-03** — Shell Architecture refinement: `.kshrc` is shell-agnostic ONLY. Bash-specific configs (PS1, shopt) moved to `~/.bashrc`; Zsh-specific configs stay in `~/.zshrc`. Putting Bash PS1 in `.kshrc` causes literal escape sequence output when sourced in Zsh. [CLAUDE]
-    - **2026-03** — Gemini Mandates: Added Code Hygiene, Reload Protocol, Tool Discipline (No printf/sed/redirection), and Sudo Privilege restrictions.
-    - **2026-05** — Cursor AI on Ubuntu: official `.deb` only (`/usr/bin/cursor`, `/usr/share/cursor/`). Legacy AppImage extract + `~/.local/bin/cursor` wrapper removed; see `~/.agents/skills/k-code/references/cursor.md`.
-    - **Ongoing** — `bw-env`: secrets injected into RAM via `/dev/shm`, auto-lock on sleep/screen-lock via D-Bus.
-    - **Ongoing** — Using `plocate` for high-speed file searching (faster than `find`).
-    - **Ongoing** — Homelab Architecture (`KpihX-Labs`): Proxmox on 802.1X network, Docker-Host LXC, Tailscale Overlay (Split DNS), Cloudflare Tunnel (Zero Trust), Traefik (DNS-01), GitLab CI/CD, and Watchdog self-healing.
-    - **2026-03** — npm global prefix migrated to `~/.npm-global` (set in `~/.npmrc`) — version-agnostic, no nvm sourcing needed for `npm install -g`. All AI CLI tools (codex, gemini, claude-code) now live in `~/.npm-global/bin/`. [CLAUDE]
-    - **2026-03** — Claude Code migrated from npm to **native standalone installer** (`curl https://claude.ai/install.sh | bash`). Binary: `~/.local/bin/claude`. npm method officially deprecated by Anthropic. Auto-updates built-in, no npm dependency. Data stays in `~/.claude/`. [CLAUDE]
-    - **2026-03** — Wave terminal widgets config: `~/.config/waveterm/widgets.json`. All AI CLI widget paths updated to their respective stable locations (see §12). [CLAUDE]
+      - **2026-03** - Git push failures can be caused by route mismatch between VPNs: when non-Tailscale VPN overrides routing, Vaultwarden (`vault.kpihx-labs.com`) and Bitwarden SSH validation flow may be blocked; restoring Tailscale path + unlocking Bitwarden Desktop + validating popup resolves push.
+      - **2026-03** - Hackathon trip to Germany confirmed (Hi! PARIS in partnership with Institut Polytechnique de Paris and HEC Paris): group-1 train departure from Gare de l'Est at 15:21 on Thursday, March 12, 2026, with required station arrival by 15:00; planned plateau departure around 13:30 and EPS `PAS_0X002_EP` impacted.
+    - **2026-03** - `ticktick_mcp` (k-tick-mcp) v0.1.0 released - 135 tests, editable install, full V1+V2 API coverage.
+    - **2026-03** - `bw-mcp` v1.7.0 - ACID engine, encrypted WAL (Fernet+PBKDF2), 7-layer defense in depth.
+    - **2026-03** - Claude Code: single long session from `~/` as main context. `CLAUDE.md` → planned symlink to `AGENT.md`.
+    - **2026-03** - TickTick fully reorganized: 6 folders (🎓 X, 💼 Careers, 🏠 Persos, 🛠️ Tech & Dev, 🌊 Flow, 🖥️ Homelab).
+    - **2026-01** - Ollama migrated to system service at `/usr/share/ollama`.
+    - **2026-03** - `exa-search` (v1.0.0) - Technical & Neural search installed with secure `zsh -l` injection.
+    - **2026-03** - Full Agent Upgrade: Integrated Sequential Thinking, Exa Remote (SSE), Puppeteer (Edge-based), and Memory (Knowledge Graph) MCPs.
+    - **2026-03** - Shell Architecture: Fixed universal secret injection via `.zshenv` -> `.kshrc` (Reverted to `.zshrc` for security, but architecture documented).
+    - **2026-03** - Shell Architecture refinement: `.kshrc` is shell-agnostic ONLY. Bash-specific configs (PS1, shopt) moved to `~/.bashrc`; Zsh-specific configs stay in `~/.zshrc`. Putting Bash PS1 in `.kshrc` causes literal escape sequence output when sourced in Zsh. [CLAUDE]
+    - **2026-03** - Gemini Mandates: Added Code Hygiene, Reload Protocol, Tool Discipline (No printf/sed/redirection), and Sudo Privilege restrictions.
+    - **2026-05** - Cursor AI on Ubuntu: official `.deb` only (`/usr/bin/cursor`, `/usr/share/cursor/`). Legacy AppImage extract + `~/.local/bin/cursor` wrapper removed; see `~/.agents/skills/k-code/references/cursor.md`.
+    - **Ongoing** - `bw-env`: secrets injected into RAM via `/dev/shm`, auto-lock on sleep/screen-lock via D-Bus.
+    - **Ongoing** - Using `plocate` for high-speed file searching (faster than `find`).
+    - **Ongoing** - Homelab Architecture (`KpihX-Labs`): Proxmox on 802.1X network, Docker-Host LXC, Tailscale Overlay (Split DNS), Cloudflare Tunnel (Zero Trust), Traefik (DNS-01), GitLab CI/CD, and Watchdog self-healing.
+    - **2026-03** - npm global prefix migrated to `~/.npm-global` (set in `~/.npmrc`) - version-agnostic, no nvm sourcing needed for `npm install -g`. All AI CLI tools (codex, gemini, claude-code) now live in `~/.npm-global/bin/`. [CLAUDE]
+    - **2026-03** - Claude Code migrated from npm to **native standalone installer** (`curl https://claude.ai/install.sh | bash`). Binary: `~/.local/bin/claude`. npm method officially deprecated by Anthropic. Auto-updates built-in, no npm dependency. Data stays in `~/.claude/`. [CLAUDE]
+    - **2026-03** - Wave terminal widgets config: `~/.config/waveterm/widgets.json`. All AI CLI widget paths updated to their respective stable locations (see §12). [CLAUDE]
 
 ### 12. AI CLI Tools Map & Wave Widgets
 **Source of truth for all AI CLI binary locations:**

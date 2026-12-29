@@ -1,4 +1,4 @@
-# 🦊 GitLab CLI (`glab`) — GitLab Without the Browser
+# 🦊 GitLab CLI (`glab`) - GitLab Without the Browser
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Daily driver
@@ -8,10 +8,10 @@
 GitLab isn't just a GitHub mirror. The philosophy is different: CI/CD is
 native and tightly integrated, Merge Requests have structured approval flows,
 secrets have fine-grained protection (masked, protected branches only), and
-you can self-host the entire thing — which I do with my homelab.
+you can self-host the entire thing - which I do with my homelab.
 
 For a long time I was managing all of this through the web UI. It works, but
-GitLab's interface has a lot of layers to navigate — especially for pipeline
+GitLab's interface has a lot of layers to navigate - especially for pipeline
 status and variable management.
 
 `glab` is the official GitLab CLI. Same idea as `gh` for GitHub: pull the
@@ -37,7 +37,7 @@ glab --version
 # → glab version 1.x.x
 ```
 
-Alternative — direct binary if you prefer not to add the repo:
+Alternative - direct binary if you prefer not to add the repo:
 
 ```bash
 VERSION="1.53.0"  # check latest at gitlab.com/gitlab-org/cli/-/releases
@@ -79,7 +79,7 @@ If you also use a self-hosted GitLab instance (like I do with the homelab):
 glab auth login --hostname gitlab.homelab.internal
 ```
 
-`glab` handles both simultaneously — it reads the git remote URL of the
+`glab` handles both simultaneously - it reads the git remote URL of the
 current directory and picks the right instance automatically.
 
 ---
@@ -147,7 +147,7 @@ glab mr checkout 42
 glab mr approve 42
 
 # Add a note
-glab mr note 42 --message "LGTM — one nit on line 42"
+glab mr note 42 --message "LGTM - one nit on line 42"
 
 # Merge (squash + delete source branch)
 glab mr merge 42 --squash-before-merge --remove-source-branch
@@ -174,9 +174,9 @@ glab issue close 7 --message "Fixed in MR !42"
 
 ---
 
-## CI/CD pipelines — where GitLab shines
+## CI/CD pipelines - where GitLab shines
 
-This is where `glab` earns its place. GitLab CI is native — every push can
+This is where `glab` earns its place. GitLab CI is native - every push can
 trigger a pipeline defined in `.gitlab-ci.yml`. Managing pipelines from
 the browser means a lot of clicking. `glab` makes it fast.
 
@@ -194,7 +194,7 @@ glab pipeline ci view
 The `ci view` output streams pipeline status in real time:
 
 ```
-Pipeline #123456 — running
+Pipeline #123456 - running
   ✔ build:docker       1m12s
   ⚙ test:unit          running...
   ✔ lint               38s
@@ -253,7 +253,7 @@ glab variable set MY_API_KEY
 # Masked (hidden in job logs) AND protected (only available on protected branches)
 glab variable set MY_API_KEY --masked --protected
 
-# List variables — names and metadata, never values
+# List variables - names and metadata, never values
 glab variable list
 
 # Delete
@@ -298,7 +298,7 @@ glab api projects/kpihx%2Ftechskills/members
 
 ```bash
 glab release create v1.0.0 \
-  --name "v1.0.0 — Initial release" \
+  --name "v1.0.0 - Initial release" \
   --notes "First stable release"
 
 # With milestone
@@ -319,7 +319,7 @@ glab release download v1.0.0
 ## Working with multiple GitLab instances
 
 I have both gitlab.com and a self-hosted instance. `glab` handles this
-transparently — it reads the git remote of the current directory:
+transparently - it reads the git remote of the current directory:
 
 ```bash
 glab auth status

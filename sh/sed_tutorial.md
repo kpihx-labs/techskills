@@ -1,4 +1,4 @@
-# ✂️ sed — The Stream Text Editor
+# ✂️ sed - The Stream Text Editor
 
 ## 🎯 The Concrete Problem
 
@@ -9,18 +9,18 @@ Picture this: you're on a remote server with no GUI. You need to modify a 5,000-
 
 How would you do it?
 
-1. **The manual approach:** Open the file in `vim` or `nano`, hunt down each occurrence, make the edit, save. Slow, error-prone, and if you need to do the same thing on 10 servers — a nightmare.
+1. **The manual approach:** Open the file in `vim` or `nano`, hunt down each occurrence, make the edit, save. Slow, error-prone, and if you need to do the same thing on 10 servers - a nightmare.
 2. **The scripted approach:** Write a Python or Perl script to read the file line by line, apply the changes, write a new file. A solid solution, but heavy for simple tasks and requires knowing a programming language.
 
 That's exactly the gap `sed` was built to fill.
 
 ---
 
-## 💡 Part 1: The "Why" — sed's Philosophy
+## 💡 Part 1: The "Why" - sed's Philosophy
 
 `sed` stands for **S**tream **ED**itor. The name contains the entire philosophy:
 
-**Stream:** `sed` doesn't edit the file directly (by default). It reads the file — or any input, like the output of another command — line by line, like a data stream flowing through it. For each line, it applies your rules. Then it prints the result to standard output (your terminal).
+**Stream:** `sed` doesn't edit the file directly (by default). It reads the file - or any input, like the output of another command - line by line, like a data stream flowing through it. For each line, it applies your rules. Then it prints the result to standard output (your terminal).
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -48,11 +48,11 @@ That's exactly the gap `sed` was built to fill.
   # List processes, filter with grep, then reformat with sed
   ps aux | grep 'nginx' | sed 's/\/usr\/sbin\/nginx/NGINX_PROCESS/'
   ```
-- **Scriptable:** Every operation is a text command — save them in a file, reuse them, automate them, integrate them in shell scripts.
+- **Scriptable:** Every operation is a text command - save them in a file, reuse them, automate them, integrate them in shell scripts.
 
 ---
 
-## ⚙️ Part 2: The "How" — Syntax and Core Commands
+## ⚙️ Part 2: The "How" - Syntax and Core Commands
 
 General structure:
 
@@ -60,9 +60,9 @@ General structure:
 sed [OPTIONS] 'script' [file...]
 ```
 
-- `[OPTIONS]` — change the behavior (e.g., `-i` to edit in place)
-- `'script'` — one or more editing commands, in single quotes to prevent shell interpretation
-- `[file...]` — file(s) to process; if none provided, `sed` reads stdin
+- `[OPTIONS]` - change the behavior (e.g., `-i` to edit in place)
+- `'script'` - one or more editing commands, in single quotes to prevent shell interpretation
+- `[file...]` - file(s) to process; if none provided, `sed` reads stdin
 
 ### The Pattern Space
 
@@ -76,7 +76,7 @@ For each line read, `sed` places it in a working memory area called the **patter
 │  [ Pattern Space ]  ← sed commands operate here │
 │       │                                          │
 │       ▼                                          │
-│  Output (stdout) — unless suppressed with -n    │
+│  Output (stdout) - unless suppressed with -n    │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -86,11 +86,11 @@ This is 90% of what you'll do with `sed`. It replaces text.
 
 **Syntax:** `s/pattern/replacement/flags`
 
-- `s` — the substitution command
-- `/` — the delimiter (you can use almost any character: `#`, `|`, `:`, etc. — very useful when your text contains `/` like file paths or URLs)
-- `pattern` — a **regular expression** to find the text to replace
-- `replacement` — the text to substitute in
-- `flags` (optional) — modify the behavior
+- `s` - the substitution command
+- `/` - the delimiter (you can use almost any character: `#`, `|`, `:`, etc. - very useful when your text contains `/` like file paths or URLs)
+- `pattern` - a **regular expression** to find the text to replace
+- `replacement` - the text to substitute in
+- `flags` (optional) - modify the behavior
 
 **Example 1: Replace the first occurrence**
 
@@ -109,21 +109,21 @@ Only the first "world" was replaced.
 
 ### Substitution flags
 
-- `g` (global) — replace **all** occurrences on the line, not just the first:
+- `g` (global) - replace **all** occurrences on the line, not just the first:
   ```bash
   sed 's/world/planet/g' example.txt
   # Output:
   # Hello planet, this is a test. The planet is beautiful.
   ```
 
-- `i` (ignore-case) — case-insensitive matching (GNU extension, may not work on non-Linux systems like macOS by default):
+- `i` (ignore-case) - case-insensitive matching (GNU extension, may not work on non-Linux systems like macOS by default):
   ```bash
   echo "Hello" > test.txt
   sed 's/hello/Hi/i' test.txt
   # Output: Hi
   ```
 
-- **A number** — replace only the Nth occurrence:
+- **A number** - replace only the Nth occurrence:
   ```bash
   sed 's/world/planet/2' example.txt
   # Output:
@@ -133,7 +133,7 @@ Only the first "world" was replaced.
 ### Changing the delimiter
 
 ```bash
-# Replace a file path — ugly with backslash escapes:
+# Replace a file path - ugly with backslash escapes:
 # echo "/usr/local/bin" | sed 's/\/usr\/local/\/opt/'
 # Much cleaner with a different delimiter:
 echo "/usr/local/bin" | sed 's#/usr/local#/opt#'
@@ -141,7 +141,7 @@ echo "/usr/local/bin" | sed 's#/usr/local#/opt#'
 
 ---
 
-## 🎯 Part 3: Targeting Lines — Addressing
+## 🎯 Part 3: Targeting Lines - Addressing
 
 The real power of `sed` is applying a command **only to certain lines**. This is called addressing. The address goes right before the command.
 
@@ -153,7 +153,7 @@ The real power of `sed` is applying a command **only to certain lines**. This is
 - Apply to a range: `5,10d` (deletes lines 5 through 10)
 - From a line to the end: `15,$s/old/new/` (`$` means the last line)
 
-**Example** — File `lines.txt`:
+**Example** - File `lines.txt`:
 ```
 line 1
 line 2 (change me)
@@ -166,7 +166,7 @@ line 5 (change me)
 # Change only line 2
 sed '2s/change me/modified/' lines.txt
 
-# Change lines 2 and 5 — two ways:
+# Change lines 2 and 5 - two ways:
 sed -e '2s/change me/modified/' -e '5s/change me/modified/' lines.txt
 sed '2s/change me/modified/; 5s/change me/modified/' lines.txt
 ```
@@ -175,11 +175,11 @@ sed '2s/change me/modified/; 5s/change me/modified/' lines.txt
 
 Even more powerful. The command only applies to lines matching the pattern:
 
-- `/[Mm]essage/d` — delete all lines containing "Message" or "message"
-- `/^#/d` — delete all lines starting with `#` (comments)
-- `/^$/d` — delete all blank lines
+- `/[Mm]essage/d` - delete all lines containing "Message" or "message"
+- `/^#/d` - delete all lines starting with `#` (comments)
+- `/^$/d` - delete all blank lines
 
-**Example** — File `config.txt`:
+**Example** - File `config.txt`:
 ```
 # Enable cache
 enable_cache=true
@@ -222,13 +222,13 @@ sed '/debug/!d' server.log
 
 ## 🔨 Part 4: Other Useful Commands
 
-- `d` (delete) — removes the entire line from the pattern space; it won't be printed:
+- `d` (delete) - removes the entire line from the pattern space; it won't be printed:
   ```bash
   # Strip comments and blank lines
   sed '/^#/d; /^$/d' config.txt
   ```
 
-- `p` (print) — prints the content of the pattern space. Seems useless since `sed` does that by default — but it reveals its power with `-n`.
+- `p` (print) - prints the content of the pattern space. Seems useless since `sed` does that by default - but it reveals its power with `-n`.
 
   **The `-n` + `p` duo: a `grep` replacement**
 
@@ -240,16 +240,16 @@ sed '/debug/!d' server.log
   # Only lines containing "debug" will be shown.
   ```
 
-- `i` (insert) and `a` (append) — add text:
-  - `i \text to insert` — inserts text **before** the current line
-  - `a \text to append` — appends text **after** the current line
+- `i` (insert) and `a` (append) - add text:
+  - `i \text to insert` - inserts text **before** the current line
+  - `a \text to append` - appends text **after** the current line
 
   ```bash
   # Add a line after line 2
   sed '2a \## NEW LINE ADDED ##' config.txt
   ```
 
-- `y` (transliterate) — replaces characters one-for-one. Useful for case conversion:
+- `y` (transliterate) - replaces characters one-for-one. Useful for case conversion:
   ```bash
   # Convert to uppercase
   echo "hello world" | sed 'y/abcdefghijklmnopqrstuvwxyz/ABCDEFGHIJKLMNOPQRSTUVWXYZ/'
@@ -281,7 +281,7 @@ sed -i.bak 's/old/new/g' config.txt
 
 ---
 
-## 🚀 Part 6: Advanced Concepts — Going Further
+## 🚀 Part 6: Advanced Concepts - Going Further
 
 `sed` has a second memory area called the **hold space**. Think of it as an internal clipboard.
 
@@ -295,11 +295,11 @@ sed -i.bak 's/old/new/g' config.txt
      x → swap the two spaces
 ```
 
-- `h` — copy pattern space **to** hold space (overwrites)
-- `H` — append pattern space **to** hold space
-- `g` — copy hold space **to** pattern space (overwrites)
-- `G` — append hold space **to** pattern space
-- `x` — exchange the two spaces
+- `h` - copy pattern space **to** hold space (overwrites)
+- `H` - append pattern space **to** hold space
+- `g` - copy hold space **to** pattern space (overwrites)
+- `G` - append hold space **to** pattern space
+- `x` - exchange the two spaces
 
 This enables complex operations like reversing a file's line order, or moving blocks of text.
 
@@ -316,11 +316,11 @@ sed 'h;G' example.txt
 
 ## ✅ Conclusion
 
-`sed` is not an obscure command — it's a powerful, efficient stream text processor.
+`sed` is not an obscure command - it's a powerful, efficient stream text processor.
 
-- **Safe by default** — your original files are never touched unless you say so
-- **Fast and lightweight** — no interpreter overhead
-- **Universal** — available on virtually every UNIX-like system
-- **Ideal for automation** — scriptable, pipe-able, repeatable
+- **Safe by default** - your original files are never touched unless you say so
+- **Fast and lightweight** - no interpreter overhead
+- **Universal** - available on virtually every UNIX-like system
+- **Ideal for automation** - scriptable, pipe-able, repeatable
 
 The key to mastering `sed` is practice. Start with simple substitutions, then add addressing, and when you hit a complex problem, remember that the hold space exists to save you.

@@ -1,4 +1,4 @@
-# 🔗 xargs — The Command-Line Orchestrator
+# 🔗 xargs - The Command-Line Orchestrator
 
 ## 🎯 The Concrete Problem
 
@@ -8,7 +8,7 @@ I was trying to clean up a build directory: hundreds of `.bak` files to delete. 
 ls *.bak | rm       # DOES NOT WORK!
 ```
 
-Nothing happened — or rather, `rm` sat there waiting for input that would never come.
+Nothing happened - or rather, `rm` sat there waiting for input that would never come.
 
 The problem is fundamental: **not all commands know how to read from stdin.** `rm` expects **arguments** (file names written directly after the command), not a text stream arriving through a pipe. `rm` ignores the pipe entirely and silently asks "Delete what?"
 
@@ -25,7 +25,7 @@ rm file1.bak file2.bak file3.bak ...
 
 ---
 
-## 💡 Part 1: The "Why" — The Pipe Problem
+## 💡 Part 1: The "Why" - The Pipe Problem
 
 ```
 The fundamental mismatch:
@@ -66,7 +66,7 @@ source_command | xargs [options] target_command
 
 Sometimes a command can only process one file at a time.
 
-- **`-n 1`** — run the command once per incoming item:
+- **`-n 1`** - run the command once per incoming item:
 
 ```bash
 # For each remote found, run "git push <remote>"

@@ -1,11 +1,11 @@
-// WaveTerm Sidebar Widgets — ~/.config/waveterm/widgets.json
+// WaveTerm Sidebar Widgets - ~/.config/waveterm/widgets.json
 // Copy this file to ~/.config/waveterm/widgets.json
 // Replace all BINARY_PATH_* with absolute paths to your binaries (use: which <tool>)
 // Replace SESSION_ID_CODEX with your Codex session ID (find it in ~/.codex/)
 // Colors: any hex code. Icons: see Wave icon picker (gear → Sidebar Widgets)
 // Reference: https://docs.waveterm.dev/reference/widgets
 //
-// IMPORTANT — zsh -l -c wrapper (mandatory for secret-aware CLIs):
+// IMPORTANT - zsh -l -c wrapper (mandatory for secret-aware CLIs):
 // WaveTerm is launched as a GUI app (no login shell) → cmd widgets run as direct exec
 // → env vars from ~/.kshrc (API keys, bw-env secrets) are NOT available.
 // Fix: wrap every cmd with "zsh -l -c '...'" so the login shell sources ~/.zprofile

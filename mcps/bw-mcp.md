@@ -1,6 +1,6 @@
-# 🔐 bw-mcp — Bitwarden AI-Blind Vault Proxy
+# 🔐 bw-mcp - Bitwarden AI-Blind Vault Proxy
 
-> Give agents full organizational control over your Bitwarden vault — while making it physically impossible for them to read your secrets.
+> Give agents full organizational control over your Bitwarden vault - while making it physically impossible for them to read your secrets.
 
 The problem is straightforward: I want Claude to reorganize my vault, rename items, move them between folders, update metadata. But I absolutely cannot let the model see my passwords, TOTP seeds, or API keys. `bw-mcp` is the solution: a security-hardened proxy that sits between the LLM and the Bitwarden CLI, redacting all secret values before they ever reach the model.
 
@@ -11,7 +11,7 @@ The problem is straightforward: I want Claude to reorganize my vault, rename ite
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Claude Code                               │
-│                    (model — AI-BLIND)                            │
+│                    (model - AI-BLIND)                            │
 └──────────────────────────┬──────────────────────────────────────┘
                            │  MCP tools
                            ▼
@@ -38,12 +38,12 @@ The problem is straightforward: I want Claude to reorganize my vault, rename ite
 
 **7-layer defense in depth:**
 1. Pydantic schema validation (`extra="forbid"`) on all inputs
-2. `force_redact()` — overwrites all secret fields with `[REDACTED_BY_PROXY_POPULATED]`
+2. `force_redact()` - overwrites all secret fields with `[REDACTED_BY_PROXY_POPULATED]`
 3. Human-in-the-loop: Zenity GUI popup requiring Master Password before every transaction
 4. ACID transaction engine (all-or-nothing, max 25 ops per batch)
-5. Write-Ahead Log (WAL) — Fernet-encrypted, PBKDF2 key, survives crashes
-6. LIFO rollback — automatic reversal if any operation fails
-7. Full audit trail — every op logged with status, rollback command, timestamp
+5. Write-Ahead Log (WAL) - Fernet-encrypted, PBKDF2 key, survives crashes
+6. LIFO rollback - automatic reversal if any operation fails
+7. Full audit trail - every op logged with status, rollback command, timestamp
 
 ---
 
@@ -70,7 +70,7 @@ bw login
 
 ## 🔌 Claude Code config
 
-`bw-mcp` uses **Zenity for password prompts** — it does NOT need `bw-env` secrets. The `bw` CLI handles its own auth separately.
+`bw-mcp` uses **Zenity for password prompts** - it does NOT need `bw-env` secrets. The `bw` CLI handles its own auth separately.
 
 ```json
 // In ~/.claude.json → projects["/home/kpihx"]["mcpServers"]
@@ -80,7 +80,7 @@ bw login
 }
 ```
 
-No login shell wrapper needed — `bw-mcp` prompts interactively via Zenity when auth is required.
+No login shell wrapper needed - `bw-mcp` prompts interactively via Zenity when auth is required.
 
 ---
 
@@ -89,17 +89,17 @@ No login shell wrapper needed — `bw-mcp` prompts interactively via Zenity when
 ### Explore the vault
 
 ```
-get_vault_map           — full vault structure (folders, items, collections)
-compare_secrets_batch   — compare items without revealing values
-get_template            — fetch item schemas for creation
+get_vault_map           - full vault structure (folders, items, collections)
+compare_secrets_batch   - compare items without revealing values
+get_template            - fetch item schemas for creation
 ```
 
 ### Propose a transaction
 
 ```
-propose_vault_transaction  — submit a batch of operations for human review
-get_proxy_audit_context    — current proxy state and WAL status
-inspect_transaction_log    — review past transaction history
+propose_vault_transaction  - submit a batch of operations for human review
+get_proxy_audit_context    - current proxy state and WAL status
+inspect_transaction_log    - review past transaction history
 ```
 
 ### Transaction flow

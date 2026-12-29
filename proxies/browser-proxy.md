@@ -1,9 +1,9 @@
-# 🌐 browser-proxy — A Visible Edge You Drive From the Shell (v0.8.1)
+# 🌐 browser-proxy - A Visible Edge You Drive From the Shell (v0.8.1)
 
 > **Machine:** KpihX-Ubuntu · **Install:** `uv tool install browser-proxy` · **Auth:** local daemon + paired Edge extension
 > **Repos:** [GitHub](https://github.com/kpihx-labs/browser-proxy) · [GitLab](https://gitlab.com/kpihx-labs/proxies/browser-proxy)
 
-Headless browser automation kept betraying me: scripts clicked things I couldn't see, sessions died invisibly, and debugging meant re-running blind. `browser-proxy` takes the opposite stance — **one daemon, one real visible Edge window per profile, no headless mode exists**. I watch everything the agent does, always. (An earlier headless design was scrapped as a 100% Transparency violation.)
+Headless browser automation kept betraying me: scripts clicked things I couldn't see, sessions died invisibly, and debugging meant re-running blind. `browser-proxy` takes the opposite stance - **one daemon, one real visible Edge window per profile, no headless mode exists**. I watch everything the agent does, always. (An earlier headless design was scrapped as a 100% Transparency violation.)
 
 ## 🧩 1. The stack (three pieces, one CLI)
 
@@ -11,7 +11,7 @@ Headless browser automation kept betraying me: scripts clicked things I couldn't
 browser-proxy (CLI)
       │
       ├── daemon (on-demand, local-first)
-      │     └── systemd Edge units — browser-proxy-edge@<profile>.service
+      │     └── systemd Edge units - browser-proxy-edge@<profile>.service
       │           ONE real visible window per profile, private CDP endpoint
       └── extension bridge (KπX-owned Edge extension, paired per profile)
             tab groups · bookmarks · overlays · captchas · comboboxes
@@ -27,7 +27,7 @@ browser-proxy do profile-list '{}'
 browser-proxy do profile-start '{"profile":"research"}'
 ```
 
-## 🧩 2. Action map (71 actions — the largest catalog)
+## 🧩 2. Action map (71 actions - the largest catalog)
 
 | Domain | Actions |
 |--------|---------|
@@ -55,7 +55,7 @@ browser-proxy do window-save '{"profile":"research","name":"docs-session"}'
 browser-proxy do window-restore '{"profile":"research","name":"docs-session"}'
 ```
 
-That worked — until a cookie banner ate every click. Now `browser-dismiss-overlays` runs before any click chain, and `browser-ask-user` hands control back to me mid-flow instead of the agent guessing through a captcha (`browser-solve-captcha` covers the easy ones).
+That worked - until a cookie banner ate every click. Now `browser-dismiss-overlays` runs before any click chain, and `browser-ask-user` hands control back to me mid-flow instead of the agent guessing through a captcha (`browser-solve-captcha` covers the easy ones).
 
 ## 🔀 4. Before / after
 

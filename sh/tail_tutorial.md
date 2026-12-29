@@ -1,23 +1,23 @@
-# 📋 tail — Watching the End of Things
+# 📋 tail - Watching the End of Things
 
 ## 🎯 The Concrete Problem
 
 I was a junior sysadmin when the app crashed at 3 AM. First instinct: "What do the logs say?" I SSH'd into the server and found `application.log` weighing in at 2 GB.
 
-How do you see the *last* events — the ones right before the crash?
+How do you see the *last* events - the ones right before the crash?
 
 1. **The "cat-astrophe" approach:** Type `cat application.log`. Your terminal tries to print 2 GB of text, hangs, consumes all available memory, and you still don't have your information.
-2. **The editor approach:** Open it in `vim` or `less`. That's better — in `less` you can type `G` to jump straight to the end. But what if you want to watch new lines arrive *live* while you're testing the application? You have to quit and re-run the command constantly. Inefficient.
+2. **The editor approach:** Open it in `vim` or `less`. That's better - in `less` you can type `G` to jump straight to the end. But what if you want to watch new lines arrive *live* while you're testing the application? You have to quit and re-run the command constantly. Inefficient.
 
 That's exactly the fundamental need `tail` was designed for: **inspecting the end of a file efficiently, especially if it's large or being actively written to.**
 
 ---
 
-## 💡 Part 1: The "Why" — tail's Philosophy
+## 💡 Part 1: The "Why" - tail's Philosophy
 
 The name `tail` (as in the tail of an animal) is the exact opposite of its twin command `head`. Its philosophy rests on two pillars:
 
-**1. Efficiency first:** `tail` is optimized to never read a file in full. Instead of traversing the file from the beginning, it performs a `seek` operation — jumping directly near the end and reading only the necessary amount of data. For a file several gigabytes in size, the performance difference is enormous: `tail` is near-instantaneous.
+**1. Efficiency first:** `tail` is optimized to never read a file in full. Instead of traversing the file from the beginning, it performs a `seek` operation - jumping directly near the end and reading only the necessary amount of data. For a file several gigabytes in size, the performance difference is enormous: `tail` is near-instantaneous.
 
 **2. Real-time observation:** Its most celebrated feature is the ability to **follow** a file. It can stay active and display new lines as they are added. This transforms `tail` from a simple text viewer into a powerful live monitoring tool.
 
@@ -36,7 +36,7 @@ You get nothing useful         Watches for new lines live ✓
 
 ---
 
-## ⚙️ Part 2: The "How" — Syntax and Core Options
+## ⚙️ Part 2: The "How" - Syntax and Core Options
 
 General structure:
 
@@ -44,8 +44,8 @@ General structure:
 tail [OPTIONS] [file...]
 ```
 
-- `[OPTIONS]` — specify *how* and *what* to observe
-- `[file...]` — the file(s) to watch. If none provided, `tail` reads stdin (from a pipe, for example)
+- `[OPTIONS]` - specify *how* and *what* to observe
+- `[file...]` - the file(s) to watch. If none provided, `tail` reads stdin (from a pipe, for example)
 
 ### Default behavior: the last 10 lines
 
@@ -56,7 +56,7 @@ tail /var/log/syslog
 
 ### Controlling the amount: `-n` and `-c`
 
-- `-n` (or `--lines`) — specify a number of **lines**. The most-used option:
+- `-n` (or `--lines`) - specify a number of **lines**. The most-used option:
   ```bash
   # Show the last 25 lines
   tail -n 25 application.log
@@ -65,7 +65,7 @@ tail /var/log/syslog
   tail -25 application.log
   ```
 
-- `-c` (or `--bytes`) — specify a number of **bytes**. Useful for binary files or when line-based slicing doesn't make sense:
+- `-c` (or `--bytes`) - specify a number of **bytes**. Useful for binary files or when line-based slicing doesn't make sense:
   ```bash
   # Show the last 100 bytes
   tail -c 100 data.bin
@@ -92,11 +92,11 @@ Very handy for skipping a file header, for example.
 
 ---
 
-## 🔥 Part 3: The Killer Feature — Following a File with `-f` and `-F`
+## 🔥 Part 3: The Killer Feature - Following a File with `-f` and `-F`
 
 This is where `tail` becomes indispensable.
 
-- `-f` (or `--follow`) — "Follow". `tail` displays the last lines, then stays open. As soon as a new line is added to the file, it appears immediately in your terminal. Press `Ctrl+C` to stop.
+- `-f` (or `--follow`) - "Follow". `tail` displays the last lines, then stays open. As soon as a new line is added to the file, it appears immediately in your terminal. Press `Ctrl+C` to stop.
 
   ```bash
   # Open this terminal and let it run
@@ -150,8 +150,8 @@ tail -F access.log error.log
 [Sat Jan 10 10:00:01 2026] [error] [client 127.0.0.1] File does not exist: /var/www/favicon.ico
 ```
 
-- `-q` (or `--quiet`) — suppress the headers
-- `-v` (or `--verbose`) — force headers even with a single file
+- `-q` (or `--quiet`) - suppress the headers
+- `-v` (or `--verbose`) - force headers even with a single file
 
 ---
 
@@ -190,7 +190,7 @@ Full file (N lines)
        │ (first 110 lines)
        ▼
   tail -n 11
-       │ (lines 100–110)
+       │ (lines 100 - 110)
        ▼
   Your slice ✓
 ```
@@ -201,8 +201,8 @@ Full file (N lines)
 
 `tail` looks simple, but its design is a textbook case of UNIX philosophy: do one thing, and do it perfectly.
 
-- **Efficient** — handles massive files without breaking a sweat
-- **Indispensable** — real-time monitoring without any extra tooling
-- **Flexible** — fits naturally into complex command chains
+- **Efficient** - handles massive files without breaking a sweat
+- **Indispensable** - real-time monitoring without any extra tooling
+- **Flexible** - fits naturally into complex command chains
 
 The next time you want to know what's happening "at the very end", your first reflex will be `tail -F`. You'll have the right information, instantly.

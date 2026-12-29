@@ -1,4 +1,4 @@
-# 🐙 GitHub CLI (`gh`) — Stop Using the Browser for Daily GitHub Tasks
+# 🐙 GitHub CLI (`gh`) - Stop Using the Browser for Daily GitHub Tasks
 
 > **Machine:** KpihX-Ubuntu (Ubuntu 25.10)
 > **Lived on:** 2026-03 · **Status:** Daily driver
@@ -11,7 +11,7 @@ action, forms to fill, pages to navigate. Fine when you do it occasionally.
 When it's part of your daily flow, the browser round-trips add up.
 
 `gh` is GitHub's official CLI. After installing it, I barely open github.com
-anymore — except to read code review comments, which is still better in a browser.
+anymore - except to read code review comments, which is still better in a browser.
 
 Here's what I actually use it for, in the order I started using it.
 
@@ -19,7 +19,7 @@ Here's what I actually use it for, in the order I started using it.
 
 ## Installing on Ubuntu 25.10
 
-The official apt repo is the cleanest option — it gets updates automatically.
+The official apt repo is the cleanest option - it gets updates automatically.
 
 ```bash
 # Add GitHub's apt repo
@@ -58,7 +58,7 @@ my setup:
 ```
 
 A code appears in the terminal. Copy it, the browser opens automatically,
-paste it, authorize. Done — token is stored in `~/.config/gh/hosts.yml`.
+paste it, authorize. Done - token is stored in `~/.config/gh/hosts.yml`.
 
 Check it worked:
 
@@ -138,7 +138,7 @@ gh pr create \
 gh pr create --draft --title "WIP: new tutorial"
 ```
 
-On the other end — reviewing and managing PRs I received:
+On the other end - reviewing and managing PRs I received:
 
 ```bash
 # See what's open
@@ -195,7 +195,7 @@ When a project reaches a stable point, I tag and release from the terminal:
 ```bash
 # Tag + release with auto-generated notes from merged PRs
 gh release create v1.0.0 \
-  --title "v1.0.0 — Initial stable release" \
+  --title "v1.0.0 - Initial stable release" \
   --generate-notes \
   --latest
 
@@ -218,8 +218,8 @@ gh release download v1.0.0 --pattern "*.tar.gz"
 
 ## The `gh api` escape hatch
 
-Everything above covers the most common workflows. For anything else —
-settings, webhooks, branch protection, Pages config — `gh api` exposes the
+Everything above covers the most common workflows. For anything else -
+settings, webhooks, branch protection, Pages config - `gh api` exposes the
 full GitHub REST API directly from the terminal.
 
 I use it most often for two things.
@@ -245,7 +245,7 @@ gh api repos/kpihx/techskills/topics \
 
 ```bash
 gh secret set MY_API_KEY    # prompts for value, hidden input
-gh secret list              # names only — values never shown
+gh secret list              # names only - values never shown
 gh secret delete MY_API_KEY
 ```
 
@@ -266,7 +266,7 @@ EOF
 
 ---
 
-## GitHub Actions — checking CI without a browser
+## GitHub Actions - checking CI without a browser
 
 ```bash
 # List recent workflow runs

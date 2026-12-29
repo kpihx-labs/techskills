@@ -1,4 +1,4 @@
-# ☠️ kill — The Art of Sending Signals to Processes
+# ☠️ kill - The Art of Sending Signals to Processes
 
 ## 🎯 The Concrete Problem
 
@@ -6,13 +6,13 @@ With `ps`, I'd identified processes causing trouble:
 
 - A Python script stuck in an infinite loop, consuming 100% CPU.
 - A browser completely frozen and unresponsive.
-- I'd just updated the Nginx configuration file and wanted it to reload — **without restarting** so active user connections wouldn't drop.
+- I'd just updated the Nginx configuration file and wanted it to reload - **without restarting** so active user connections wouldn't drop.
 
 How do you communicate with these processes from your terminal? You can't talk to them directly. You need to send them a standardized message that the operating system can relay. Those messages are called **signals**, and the command to send them is `kill`.
 
 ---
 
-## 💡 Part 1: The "Why" — kill's Real Philosophy (It's Not Just About Killing)
+## 💡 Part 1: The "Why" - kill's Real Philosophy (It's Not Just About Killing)
 
 The biggest mistake beginners make is thinking `kill` only kills processes. That's wrong. The actual role of `kill` is to **send a signal** to a process.
 
@@ -32,7 +32,7 @@ Think of a signal as a very brief, standardized message. For example:
 │                    1. Clean shutdown (save data, etc.) │
 │                    2. Reload configuration             │
 │                    3. Ignore (if programmed to do so)  │
-│                    [except SIGKILL — OS forces it]     │
+│                    [except SIGKILL - OS forces it]     │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -42,7 +42,7 @@ Think of a signal as a very brief, standardized message. For example:
 2. Reload its configuration file.
 3. Completely ignore the signal (if programmed to do so).
 
-There is only one signal a process can **never** ignore: the "instant death" signal. That's why `kill` inherited its name — but that's only one facet of what it does.
+There is only one signal a process can **never** ignore: the "instant death" signal. That's why `kill` inherited its name - but that's only one facet of what it does.
 
 ---
 
@@ -53,12 +53,12 @@ Basic syntax:
 kill [-signal] <PID>
 ```
 
-- `<PID>` — the Process ID you obtained with `ps` or `pgrep`
-- `[-signal]` (optional) — the signal to send, by name or number
+- `<PID>` - the Process ID you obtained with `ps` or `pgrep`
+- `[-signal]` (optional) - the signal to send, by name or number
 
 See the full list of signals with `kill -l`. In practice, you'll use only three of them 99% of the time.
 
-### 1. `SIGTERM` (Signal 15) — The Polite Request
+### 1. `SIGTERM` (Signal 15) - The Polite Request
 
 - **This is the default signal.** If you specify nothing, `kill 12345` sends `SIGTERM`.
 - **Meaning:** "Terminate." A courteous request to shut down.
@@ -66,17 +66,17 @@ See the full list of signals with `kill -l`. In practice, you'll use only three 
 
 > **Golden rule: This is ALWAYS the first signal you should try.**
 
-### 2. `SIGHUP` (Signal 1) — The "Hang Up"
+### 2. `SIGHUP` (Signal 1) - The "Hang Up"
 
 - **Meaning:** Historically sent when a user disconnected from their terminal ("hung up" the phone line).
-- **Modern behavior:** By convention, most background services (daemons) — web servers, databases, etc. — interpret this signal as an order to **reload their configuration file**. Extremely useful for applying changes without restarting the entire service.
+- **Modern behavior:** By convention, most background services (daemons) - web servers, databases, etc. - interpret this signal as an order to **reload their configuration file**. Extremely useful for applying changes without restarting the entire service.
 
   ```bash
   # Tell Nginx to re-read its config without cutting active connections
   kill -HUP $(pgrep nginx)
   ```
 
-### 3. `SIGKILL` (Signal 9) — The Inflexible Order
+### 3. `SIGKILL` (Signal 9) - The Inflexible Order
 
 - **Meaning:** The nuclear option.
 - **Behavior:** This signal is NOT sent to the process. It goes directly to the **OS kernel**, which immediately and brutally stops the process. The process has zero chance to intercept this signal or do any cleanup. It's like pulling the power plug.
@@ -120,7 +120,7 @@ Wait a few seconds. Is the process still there?
 ps -p 12345
 ```
 
-If the command returns nothing — you've won. The process terminated cleanly.
+If the command returns nothing - you've won. The process terminated cleanly.
 
 **Step 4: Force it (SIGKILL)**
 
@@ -145,11 +145,11 @@ Decision flow:
 
 ---
 
-## 🛠️ Part 4: Efficient Alternatives — `pkill` and `killall`
+## 🛠️ Part 4: Efficient Alternatives - `pkill` and `killall`
 
-Typing `ps`, finding the PID, then `kill` — that's a lot of steps. These tools combine them.
+Typing `ps`, finding the PID, then `kill` - that's a lot of steps. These tools combine them.
 
-### `pkill` — Kill by Pattern
+### `pkill` - Kill by Pattern
 
 `pkill` works like `pgrep`, but instead of printing the PID, it directly sends a signal:
 
@@ -161,7 +161,7 @@ pkill -9 -f "zombie"   # Sends SIGKILL to matching processes
 
 `pkill` is extremely practical and safe if your pattern is specific enough.
 
-### `killall` — Kill by Exact Process Name
+### `killall` - Kill by Exact Process Name
 
 Similar, but often stricter: it targets processes by their exact name:
 
@@ -179,12 +179,12 @@ killall nginx   # Sends SIGTERM to all processes named exactly "nginx"
 
 | Signal | Number | Use Case |
 |--------|--------|----------|
-| `SIGTERM` | 15 | Default — always try this first |
+| `SIGTERM` | 15 | Default - always try this first |
 | `SIGHUP` | 1 | Reload daemon configuration without restart |
-| `SIGKILL` | 9 | Last resort — process is completely hung |
+| `SIGKILL` | 9 | Last resort - process is completely hung |
 
 - **The safe workflow:** Always start with `SIGTERM` (the default `kill`), and only use `SIGKILL` (`-9`) as a last resort.
 - **Modern tools:** For daily use, `pkill` is faster and more convenient than the `ps | grep | kill` pipeline.
-- **Hidden power:** Don't forget `SIGHUP` (`-1`) for reloading service configurations — an essential technique for sysadmins.
+- **Hidden power:** Don't forget `SIGHUP` (`-1`) for reloading service configurations - an essential technique for sysadmins.
 
 Mastering `kill` and its signals means graduating from being a simple user to someone who can have a dialogue with the system and precisely control the lifecycle of any application.

@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Compile the TechSkills Markdown knowledge base into a self-contained static site.
 
+Visual foundation: k-ui (~/Labs/KpihX-Labs/k-ui/) - D1 Obsidienne default,
+L1 Brume toggle, atmospheric gradient + orthogonal π engine, 4px/8px geometry.
+Navigation: arborescent left sidebar + right page TOC + breadcrumb + pager + Ctrl K search.
+
 Usage:
     uv run --no-project --with markdown --with pygments python scripts/build.py
-
-Inputs (repository root):
-    _sidebar.md, README.md, tools.md, ai/, apps/, dev/, mcps/, net/,
-    proxies/, sh/, system/, assets/, apps/assets/
-
-Output:
-    dist/  -- ready to serve from any static host (including a HF Static Space)
 """
 
 from __future__ import annotations
@@ -26,13 +23,17 @@ import markdown
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.style import Style
+from pygments.token import (
+    Comment, Error, Generic, Keyword, Name, Number, Operator, Punctuation, String, Text, Whitespace,
+)
 from pygments.util import ClassNotFound
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 TUTORIAL_DIRS = ("ai", "apps", "dev", "mcps", "net", "proxies", "sh", "system")
 ROOT_PAGES = ("README.md", "tools.md", "TODO.md", "CHANGELOG.md")
-ASSET_DIRS = ("assets", "apps/assets")
+ASSET_DIRS = ("assets", "apps/assets", "k-ui")
 EXTRA_PAGES = ("apps/assets/templates/AGENTS.md",)
 EXCLUDED = {"AGENTS.md", "CHANGELOG.md", "TODO.md", "_sidebar.md", "README.md"}
 
@@ -40,15 +41,68 @@ FENCE_RE = re.compile(r"^(`{3,}|~{3,})\s*([^\n]*)$")
 HREF_RE = re.compile(r'(<a\b[^>]*\bhref=")([^"]*)(")', re.I)
 SRC_RE = re.compile(r'(<(?:img|script|source|link)\b[^>]*\b(?:src|href)=")([^"]*)(")', re.I)
 SIDEBAR_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
-
 PLACEHOLDER_RE = re.compile(r"@@TS_BLOCK_(\d+)@@")
 MULTILINE_TOML_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
+EMOJI_LEAD_RE = re.compile(r"^\s*[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*")
+
+# Curated k-ui icons (1.5px stroke, 24x24 viewBox) - source: k-ui/icons/icons.json
+ICON_PATHS = {
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>',
+    "moon": '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "close": '<path d="M6 6l12 12M18 6 6 18"/>',
+    "github": '<path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/>',
+    "gitlab": '<path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "arrow-up-right": '<path d="M7 17 17 7M9 7h8v8"/>',
+    "arrow-left": '<path d="M19 12H5m6 6-6-6 6-6"/>',
+    "arrow-right": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    "copy": '<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+}
+
+
+def icon(name: str, cls: str = "k-icon-svg") -> str:
+    return (
+        f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'{ICON_PATHS[name]}</svg>'
+    )
+
+
+class KuiDarkStyle(Style):
+    background_color = "#0a0a0c"
+    default_style = ""
+    styles = {
+        Text: "#dcdce4", Whitespace: "", Comment: "#a6a6b0", Comment.Preproc: "#d4a15e",
+        Keyword: "#d4a15e", Keyword.Constant: "#ffffff", Name: "#dcdce4",
+        Name.Function: "#ffffff", Name.Class: "#ffffff", Name.Builtin: "#d4a15e",
+        String: "#e6c391", Number: "#d4a15e", Operator: "#dcdce4",
+        Punctuation: "#a6a6b0", Generic.Deleted: "#d4a15e", Generic.Inserted: "#dcdce4",
+        Error: "#ffffff",
+    }
+
+
+class KuiLightStyle(Style):
+    background_color = "#f8fcff"
+    default_style = ""
+    styles = {
+        Text: "#050c12", Whitespace: "", Comment: "#355064", Comment.Preproc: "#1d6f96",
+        Keyword: "#1d6f96", Keyword.Constant: "#050c12", Name: "#152a3a",
+        Name.Function: "#050c12", Name.Class: "#050c12", Name.Builtin: "#1d6f96",
+        String: "#1d6f96", Number: "#1d6f96", Operator: "#152a3a",
+        Punctuation: "#355064", Generic.Deleted: "#1d6f96", Generic.Inserted: "#050c12",
+        Error: "#050c12",
+    }
 
 
 def slugify(text: str, separator: str = "-") -> str:
     text = re.sub(r"<[^>]+>", "", text).strip().lower()
     text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
     return re.sub(r"[-\s]+", separator, text).strip(separator) or "section"
+
+
+def strip_emoji(text: str) -> str:
+    return EMOJI_LEAD_RE.sub("", text).strip()
 
 
 def discover_pages() -> list[Path]:
@@ -61,7 +115,6 @@ def discover_pages() -> list[Path]:
         if base.is_dir():
             for path in base.rglob("*.md"):
                 if path.name not in EXCLUDED or path.name == "AGENTS.md":
-                    # Only AGENTS.md files inside tutorial folders are template indexes.
                     if path.name == "AGENTS.md" and path.parent.name != "templates":
                         continue
                     pages.add(path.relative_to(ROOT))
@@ -93,7 +146,7 @@ def render_code(code: str, lang: str) -> str:
         '<div class="code-block">\n'
         f'  <div class="code-head"><span class="code-lang">{label}</span>'
         f'  <button type="button" class="copy-btn" data-copy="{encoded}" '
-        'aria-label="Copy code">Copy</button></div>\n'
+        f'aria-label="Copy code">{icon("copy")}<span>Copy</span></button></div>\n'
         f'  <pre class="code-body"><code class="language-{label}">{body}</code></pre>\n'
         "</div>"
     )
@@ -114,7 +167,6 @@ def render_widget(block: str) -> str | None:
 
 
 def preprocess_fences(text: str) -> tuple[str, list[str]]:
-    """Extract fenced code/widget blocks and replace them with unique placeholders."""
     lines = text.splitlines()
     out: list[str] = []
     blocks: list[str] = []
@@ -149,7 +201,6 @@ def preprocess_fences(text: str) -> tuple[str, list[str]]:
 
 
 def rewrite_links(html_text: str, src: Path, page_out: Path, known: set[Path]) -> str:
-    """Rewrite Markdown-relative links and asset URLs to HTML-relative URLs."""
     src_dir = src.parent
 
     def resolve_ref(ref: str, is_asset: bool) -> str:
@@ -162,7 +213,6 @@ def rewrite_links(html_text: str, src: Path, page_out: Path, known: set[Path]) -
         if path_part.startswith("/"):
             candidate = ROOT / path_part.lstrip("/")
         else:
-            # Technical docs use repository-root-relative paths (Docsify convention).
             base_candidate = ROOT / path_part
             if base_candidate.exists() or base_candidate.suffix.lower() == ".md":
                 candidate = base_candidate
@@ -176,24 +226,20 @@ def rewrite_links(html_text: str, src: Path, page_out: Path, known: set[Path]) -
         rel_asset = candidate.relative_to(ROOT) if candidate.is_relative_to(ROOT) else candidate
         return rel_from(page_out, DIST / rel_asset) + sep + anchor
 
-    def sub_href(m: re.Match[str]) -> str:
-        return m.group(1) + resolve_ref(m.group(2), False) + m.group(3)
-
-    def sub_src(m: re.Match[str]) -> str:
-        return m.group(1) + resolve_ref(m.group(2), True) + m.group(3)
-
-    html_text = HREF_RE.sub(sub_href, html_text)
-    return SRC_RE.sub(sub_src, html_text)
+    html_text = HREF_RE.sub(lambda m: m.group(1) + resolve_ref(m.group(2), False) + m.group(3), html_text)
+    return SRC_RE.sub(lambda m: m.group(1) + resolve_ref(m.group(2), True) + m.group(3), html_text)
 
 
-def parse_sidebar(known: set[Path]) -> list[dict]:
-    """Turn _sidebar.md into a nested tree of collapsible groups and links."""
+def parse_sidebar() -> tuple[list[dict], dict[str, list[str]]]:
+    """Turn _sidebar.md into a nested tree + breadcrumb trails keyed by output href."""
     sidebar_path = ROOT / "_sidebar.md"
     if not sidebar_path.is_file():
-        return []
+        return [], {}
     root: list[dict] = []
-    stack: list[tuple[int, list[dict]]] = [(-1, root)]
+    stack: list[tuple[int, list[dict], list[str]]] = [(-1, root, [])]
     used_ids: set[str] = set()
+    trails: dict[str, list[str]] = {}
+
     for raw in sidebar_path.read_text(encoding="utf-8").splitlines():
         if not raw.strip() or raw.lstrip().startswith("<!--"):
             continue
@@ -204,11 +250,11 @@ def parse_sidebar(known: set[Path]) -> list[dict]:
         content = item.group(2).strip()
         while len(stack) > 1 and stack[-1][0] >= indent:
             stack.pop()
-        parent = stack[-1][1]
+        parent, trail = stack[-1][1], stack[-1][2]
         group = re.fullmatch(r"\*\*(.+?)\*\*", content)
         link = SIDEBAR_LINK_RE.fullmatch(content)
         if group:
-            title = group.group(1).strip()
+            title = strip_emoji(group.group(1).strip())
             base = slugify(title) or "group"
             nav_id = base
             n = 2
@@ -218,22 +264,22 @@ def parse_sidebar(known: set[Path]) -> list[dict]:
             used_ids.add(nav_id)
             node = {"type": "group", "title": title, "nav_id": nav_id, "children": []}
             parent.append(node)
-            stack.append((indent, node["children"]))
+            stack.append((indent, node["children"], trail + [title]))
             continue
         if not link:
             continue
         label, target = link.group(1).strip(), link.group(2).strip()
         if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
-            href = target
-            external = True
+            href, external = target, True
         else:
             path_part, _, anchor = target.partition("#")
             src = Path(path_part)
             out = out_path(src) if src.suffix.lower() == ".md" else src
             href = out.as_posix() + ("#" + anchor if anchor else "")
             external = False
+            trails[href] = trail + [strip_emoji(label)]
         parent.append({"type": "link", "label": label, "href": href, "external": external})
-    return prune_empty_groups(root)
+    return prune_empty_groups(root), trails
 
 
 def prune_empty_groups(nodes: list[dict]) -> list[dict]:
@@ -283,22 +329,81 @@ def render_nav_nodes(nodes: list[dict], page_out: Path, active_targets: set[str]
     return "\n".join(parts)
 
 
-def render_sidebar(nodes: list[dict], page_out: Path, active: str, logo: str) -> str:
+def render_sidebar(nodes: list[dict], page_out: Path, active: str) -> str:
     active_targets = {active}
     if active == "index.html":
         active_targets.add("README.html")
+    p = lambda asset: rel_from(page_out, DIST / asset)
     return "\n".join(
         [
-            '<aside class="sidebar" id="sidebar" aria-label="Documentation">',
-            '  <div class="sidebar-brand">',
-            f'    <a class="app-name-link" href="{rel_from(page_out, Path("index.html"))}">',
-            f'      <img src="{rel_from(page_out, DIST / "assets/techskills-logo.png")}" alt="TechSkills">',
+            '<aside class="sidebar" id="sidebar" aria-label="TechSkills navigation">',
+            '  <div class="sidebar-head">',
+            f'    <a class="sidebar-logo" href="{p("index.html")}" aria-label="TechSkills home">',
+            f'      <img class="brand-mark-lg brand-dark" src="{p("assets/techskills-dark.png")}" alt="TechSkills">',
+            f'      <img class="brand-mark-lg brand-light" src="{p("assets/techskills-light.png")}" alt="TechSkills">',
             "    </a>",
+            f'    <a class="sidebar-brand" href="{p("index.html")}">',
+            "      <span>TechSkills</span>",
+            "    </a>",
+            '    <button type="button" class="search-trigger" id="search-trigger" aria-label="Search guides">',
+            '      <span>Search guides...</span><kbd>Ctrl K</kbd>',
+            "    </button>",
             "  </div>",
             '  <nav class="sidebar-nav" aria-label="Documentation">',
             render_nav_nodes(nodes, page_out, active_targets),
             "  </nav>",
+            '  <div class="sidebar-foot">',
+            f'    <img class="sidebar-foot-mark brand-dark" src="{p("assets/techskills-dark.png")}" alt="">',
+            f'    <img class="sidebar-foot-mark brand-light" src="{p("assets/techskills-light.png")}" alt="">',
+            '    <div class="sidebar-foot-links">',
+            f'      <a href="{p("index.html")}" aria-label="Home" title="Home">{icon("globe")}</a>',
+            '      <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>',
+            '      <a href="https://gitlab.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">' + icon("gitlab") + '</a>',
+            '      <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">' + icon("arrow-up-right") + '</a>',
+            "    </div>",
+            "  </div>",
             "</aside>",
+            '  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>',
+        ]
+    )
+
+
+def render_breadcrumb(trail: list[str], page_out: Path) -> str:
+    p = lambda asset: rel_from(page_out, DIST / asset)
+    home = f'<a href="{p("index.html")}">Home</a>'
+    labels = [label for label in (trail or []) if label != "Home"]
+    if not labels:
+        return home
+    parts = [home] + [f"<span>{html.escape(label)}</span>" for label in labels]
+    return '<span class="crumb-sep">/</span>'.join(parts)
+
+
+def render_header(page_out: Path, trail: list[str]) -> str:
+    p = lambda asset: rel_from(page_out, DIST / asset)
+    brand_svg = re.sub(r"<!--.*?-->", "", (ROOT / "assets" / "techskills.svg").read_text(encoding="utf-8"), flags=re.S).strip()
+    return "\n".join(
+        [
+            '<header class="k-header ts-header">',
+            '  <div class="k-header-inner">',
+            '    <button type="button" class="k-icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">',
+            f'      {icon("menu")}',
+            "    </button>",
+            f'    <a class="k-brand" href="{p("index.html")}" data-pi="auto">',
+            f'      <span class="k-brand-icon">{brand_svg}</span>',
+            "      <span>TechSkills</span>",
+            "    </a>",
+            f'    <div class="breadcrumb">{render_breadcrumb(trail, page_out)}</div>',
+            '    <div class="k-header-right">',
+            '      <div class="topbar-actions">',
+            '        <a class="k-icon-btn" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>',
+            '        <button type="button" class="k-icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">',
+            f'          <span class="k-icon-sun">{icon("sun", "k-icon-svg")}</span>',
+            f'          <span class="k-icon-moon">{icon("moon", "k-icon-svg")}</span>',
+            "        </button>",
+            "      </div>",
+            "    </div>",
+            "  </div>",
+            "</header>",
         ]
     )
 
@@ -314,50 +419,177 @@ def flatten_toc(tokens: list[dict], out: list[dict] | None = None) -> list[dict]
     return out
 
 
-def render_toc(tokens: list[dict]) -> str:
+def render_toc(tokens: list[dict]) -> tuple[str, str]:
     entries = flatten_toc(tokens)
     if not entries:
-        return ""
+        return "", ""
     items = "\n".join(
         f'          <li class="toc-depth-{e["level"]}">'
         f'<a href="#{html.escape(e["id"], quote=True)}">{html.escape(e["label"])}</a></li>'
         for e in entries
     )
-    return "\n".join(
+    desktop = "\n".join(
         [
-            '        <nav class="page-toc" aria-label="On this page">',
-            '          <div class="toc-title">On this page</div>',
-            '          <div class="toc-progress" aria-hidden="true"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>',
+            '    <nav class="page-toc" aria-label="On this page">',
+            '      <div class="toc-title">On this page</div>',
+            '      <div class="toc-progress" aria-hidden="true"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>',
+            "      <ul>",
+            items,
+            "      </ul>",
+            "    </nav>",
+        ]
+    )
+    mobile = "\n".join(
+        [
+            '        <details class="toc-mobile">',
+            '          <summary>On this page</summary>',
             "          <ul>",
             items,
             "          </ul>",
-            "        </nav>",
+            "        </details>",
+        ]
+    )
+    return desktop, mobile
+
+
+def render_pager(active: str, flat: list[dict], page_out: Path) -> str:
+    internal = [item for item in flat if not item["external"]]
+    hrefs = [item["href"] for item in internal]
+    try:
+        idx = hrefs.index(active)
+    except ValueError:
+        return ""
+    cards: list[str] = []
+    if idx > 0:
+        prev = internal[idx - 1]
+        cards.append(
+            f'  <a class="pager-card prev" href="{html.escape(rel_from(page_out, DIST / prev["href"]))}">'
+            f'<span class="pager-label">{icon("arrow-left")} Previous</span>'
+            f'<span class="pager-title">{html.escape(strip_emoji(prev["label"]))}</span></a>'
+        )
+    if idx + 1 < len(internal):
+        nxt = internal[idx + 1]
+        cards.append(
+            f'  <a class="pager-card next" href="{html.escape(rel_from(page_out, DIST / nxt["href"]))}" data-pi="auto">'
+            f'<span class="pager-label">Next {icon("arrow-right")}</span>'
+            f'<span class="pager-title">{html.escape(strip_emoji(nxt["label"]))}</span></a>'
+        )
+    return '<nav class="pager" aria-label="Page navigation">\n' + "\n".join(cards) + "\n</nav>" if cards else ""
+
+
+def render_search_modal() -> str:
+    return "\n".join(
+        [
+            '<div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Search guides">',
+            '  <div class="search-dialog">',
+            '    <div class="search-box">',
+            '      <input id="search-input" type="search" placeholder="Search tutorials, commands, tools..." autocomplete="off" spellcheck="false" aria-label="Search guides">',
+            '      <kbd>Esc</kbd>',
+            '      <button type="button" class="k-icon-btn" id="search-close" aria-label="Close search">' + icon("close") + '</button>',
+            "    </div>",
+            '    <div class="search-results" id="search-results"></div>',
+            "  </div>",
+            "</div>",
         ]
     )
 
 
-def extract_text(html_text: str) -> str:
-    plain = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_text, flags=re.S | re.I)
-    plain = re.sub(r"<[^>]+>", " ", plain)
-    return re.sub(r"\s+", " ", html.unescape(plain)).strip()
+def render_footer(page_out: Path) -> str:
+    p = lambda asset: rel_from(page_out, DIST / asset)
+    return "\n".join(
+        [
+            '<footer class="k-footer">',
+            '  <span>TechSkills</span>',
+            '  <div class="k-footer-links">',
+            f'    <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{icon("github")}</a>',
+            f'    <a href="https://gitlab.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">{icon("gitlab")}</a>',
+            f'    <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">{icon("arrow-up-right")}</a>',
+            "  </div>",
+            "</footer>",
+        ]
+    )
 
 
-def page_title(body_html: str, fallback: str) -> str:
-    m = re.search(r"<h1[^>]*>(.*?)</h1>", body_html, re.S | re.I)
-    if m:
-        return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
-    return fallback
+def render_page(
+    *,
+    title: str,
+    description: str,
+    body: str,
+    toc_desktop: str,
+    toc_mobile: str,
+    pager: str,
+    sidebar: str,
+    header: str,
+    page_out: Path,
+    hero: str = "",
+    is_stub: bool = False,
+) -> str:
+    depth = len(page_out.parent.parts)
+    prefix = "../" * depth if depth else ""
+    banner = prefix + "assets/banner-techskills.png"
+    full_title = title if title == "TechSkills" else f"{title} - TechSkills"
+    pi_canvas = (
+        '<canvas id="pi-canvas" class="k-pi-canvas" aria-hidden="true" '
+        'data-pi-shapes="' + html.escape(prefix + "k-ui/shapes", quote=True) + '" '
+        'data-pi-default="text:techskills" '
+        'data-pi-cycle="text:techskills,shape:bulb,shape:pi"></canvas>'
+    )
+    article = (
+        f'<article class="content prose">\n{body}\n        </article>'
+        if not is_stub
+        else f'<article class="content prose">\n  <h1>{html.escape(title)}</h1>\n'
+        "  <blockquote><strong>Planned tutorial.</strong> This page is linked from the navigation "
+        "and will be written from real field notes.</blockquote>\n        </article>"
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(full_title)}</title>
+  <meta name="description" content="{html.escape(description)}">
+  <meta property="og:title" content="{html.escape(full_title)}">
+  <meta property="og:image" content="{html.escape(banner)}">
+  <link rel="icon" type="image/svg+xml" href="{prefix}assets/techskills.svg">
+  <link rel="stylesheet" href="{prefix}k-ui/tokens.css">
+  <link rel="stylesheet" href="{prefix}k-ui/primitives.css">
+  <link rel="stylesheet" href="{prefix}assets/style.css">
+  <link rel="stylesheet" href="{prefix}assets/pygments.css">
+  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
+</head>
+<body>
+  {pi_canvas}
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+{header}
+  <div class="layout">
+{sidebar}
+    <div class="page-shell">
+      <div class="content-grid">
+        <main class="main" id="content">
+{hero}
+{toc_mobile}
+{article}
+{pager}
+        </main>
+{toc_desktop}
+      </div>
+{render_footer(page_out)}
+    </div>
+  </div>
+{render_search_modal()}
+  <script src="{prefix}k-ui/pi-field.js" defer></script>
+  <script src="{prefix}assets/app.js" defer></script>
+</body>
+</html>
+"""
 
 
 def write_pygments_css() -> None:
-    dark = HtmlFormatter(style="monokai").get_style_defs('[data-theme="dark"] .code-body')
-    light = HtmlFormatter(style="default").get_style_defs('[data-theme="light"] .code-body')
+    dark = HtmlFormatter(style=KuiDarkStyle).get_style_defs('[data-theme="dark"] .code-body')
+    light = HtmlFormatter(style=KuiLightStyle).get_style_defs('[data-theme="light"] .code-body')
     (DIST / "assets" / "pygments.css").write_text(
-        "/* Syntax highlighting token colours for dark and light themes */\n"
-        + dark
-        + "\n\n"
-        + light
-        + "\n",
+        "/* k-ui aligned syntax highlighting tokens */\n" + dark + "\n\n" + light + "\n",
         encoding="utf-8",
     )
 
@@ -384,8 +616,8 @@ def write_space_readme() -> None:
         "---\n"
         "title: TechSkills\n"
         "emoji: \U0001f6e0\ufe0f\n"
-        "colorFrom: blue\n"
-        "colorTo: indigo\n"
+        "colorFrom: gray\n"
+        "colorTo: gray\n"
         "sdk: static\n"
         "pinned: false\n"
         "license: mit\n"
@@ -411,7 +643,8 @@ def main() -> int:
     shutil.copy2(ROOT / "scripts" / "app.js", DIST / "assets" / "app.js")
 
     known = discover_pages()
-    groups = parse_sidebar(known)
+    groups, trails = parse_sidebar()
+    flat_links = list(iter_sidebar_links(groups))
     md = markdown.Markdown(
         extensions=["extra", "toc", "sane_lists"],
         extension_configs={"toc": {"permalink": False, "slugify": slugify}},
@@ -432,15 +665,10 @@ def main() -> int:
         widget_count += sum('class="widget"' in b for b in blocks)
         md.reset()
         body = md.convert(prepared)
-        body = re.sub(
-            r"<p>\s*@@TS_BLOCK_(\d+)@@\s*</p>",
-            lambda m: blocks[int(m.group(1))],
-            body,
-        )
+        body = re.sub(r"<p>\s*@@TS_BLOCK_(\d+)@@\s*</p>", lambda m: blocks[int(m.group(1))], body)
         body = PLACEHOLDER_RE.sub(lambda m: blocks[int(m.group(1))], body)
         body = rewrite_links(body, src, page_out, known)
 
-        # Verify local asset references survive the copy step.
         for attr in SRC_RE.finditer(body):
             ref = attr.group(2)
             if not ref or re.match(r"^[a-z][a-z0-9+.-]*:", ref, re.I) or ref.startswith(("#", "//")):
@@ -450,71 +678,28 @@ def main() -> int:
                 broken_assets.append(f"{src}: {ref}")
 
         title = page_title(body, src.stem.replace("_", " ").title())
-        depth = len(page_out.parent.parts)
-        prefix = "../" * depth if depth else ""
-        sidebar = render_sidebar(groups, page_out, page_out.as_posix(), "")
-        toc = render_toc(getattr(md, "toc_tokens", []))
-        source_url = "https://github.com/kpihx-labs/techskills/blob/main/" + src.as_posix()
-        doc = f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(title)} — TechSkills</title>
-  <meta name="description" content="TechSkills — Ubuntu field notes and tutorials.">
-  <link rel="icon" href="{prefix}assets/techskills-logo.png" type="image/png">
-  <link rel="stylesheet" href="{prefix}assets/style.css">
-  <link rel="stylesheet" href="{prefix}assets/pygments.css">
-  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
-</head>
-<body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-  <div class="layout">
-{sidebar}
-    <div class="page-shell">
-      <header class="topbar">
-        <div class="search-wrap">
-          <input type="search" id="site-search" placeholder="🔍 Search guides..." autocomplete="off" aria-label="Search guides">
-          <div class="search-results" id="search-results" hidden></div>
-        </div>
-        <div class="topbar-actions">
-          <a class="topbar-link" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">☀️</button>
-        </div>
-      </header>
-      <div class="content-grid">
-        <main class="main" id="content">
-          <article class="content">
-{body}
-          </article>
-          <footer class="footer">
-            <span>🛠️ TechSkills — built from Markdown</span>
-            <a href="{html.escape(source_url)}" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a>
-          </footer>
-        </main>
-{toc}
-      </div>
-    </div>
-  </div>
-  <script src="{prefix}assets/app.js" defer></script>
-</body>
-</html>
-"""
+        trail = [] if page_out.as_posix() in ("README.html", "index.html") else trails.get(page_out.as_posix(), [])
+        toc_desktop, toc_mobile = render_toc(getattr(md, "toc_tokens", []))
+        doc = render_page(
+            title=title,
+            description="TechSkills - Ubuntu field notes and tutorials.",
+            body=body,
+            toc_desktop=toc_desktop,
+            toc_mobile=toc_mobile,
+            pager=render_pager(page_out.as_posix(), flat_links, page_out),
+            sidebar=render_sidebar(groups, page_out, page_out.as_posix()),
+            header=render_header(page_out, trail),
+            page_out=page_out,
+            hero='        <section class="page-hero" aria-label="TechSkills cover" data-pi="auto"></section>' if src == Path("README.md") else "",
+        )
         target.write_text(doc, encoding="utf-8")
         search_index.append(
-            {
-                "title": title,
-                "url": page_out.as_posix(),
-                "text": extract_text(body)[:1200],
-            }
+            {"title": title, "url": page_out.as_posix(), "text": extract_text(body)[:1200]}
         )
 
-    # Stub pages for planned tutorials referenced from the sidebar or README,
-    # so no internal link on the static site ever 404s.
+    # Stub pages for planned tutorials referenced from the sidebar or README.
     label_by_href: dict[str, str] = {}
-    for item in iter_sidebar_links(groups):
+    for item in flat_links:
         label_by_href[item["href"].split("#", 1)[0]] = item["label"]
     referenced: set[str] = set()
     for page in DIST.rglob("*.html"):
@@ -527,41 +712,21 @@ def main() -> int:
             continue
         stub = DIST / href
         stub.parent.mkdir(parents=True, exist_ok=True)
-        title = html.escape(label_by_href.get(href, Path(href).stem.replace("_", " ").title()))
-        sidebar = render_sidebar(groups, stub, href, "")
-        depth = len(stub.relative_to(DIST).parent.parts)
-        prefix = "../" * depth if depth else ""
+        title = html.escape(strip_emoji(label_by_href.get(href, Path(href).stem.replace("_", " ").title())))
+        trail = trails.get(href, [title])
         stub.write_text(
-            f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — TechSkills</title>
-  <link rel="icon" href="{prefix}assets/techskills-logo.png" type="image/png">
-  <link rel="stylesheet" href="{prefix}assets/style.css">
-  <link rel="stylesheet" href="{prefix}assets/pygments.css">
-  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
-</head>
-<body>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-  <div class="layout">
-{sidebar}
-    <div class="page-shell">
-      <header class="topbar">
-        <div class="search-wrap"><input type="search" id="site-search" placeholder="🔍 Search guides..." autocomplete="off" aria-label="Search guides"><div class="search-results" id="search-results" hidden></div></div>
-        <div class="topbar-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">☀️</button></div>
-      </header>
-      <div class="content-grid">
-        <main class="main" id="content"><article class="content"><h1>{title}</h1><blockquote><strong>Planned tutorial.</strong> This page is linked from the navigation and will be written from real field notes.</blockquote></article></main>
-      </div>
-    </div>
-  </div>
-  <script src="{prefix}assets/app.js" defer></script>
-</body>
-</html>
-""",
+            render_page(
+                title=html.unescape(title),
+                description="TechSkills - Ubuntu field notes and tutorials.",
+                body="",
+                toc_desktop="",
+                toc_mobile="",
+                pager=render_pager(href, flat_links, stub.relative_to(DIST)),
+                sidebar=render_sidebar(groups, stub.relative_to(DIST), href),
+                header=render_header(stub.relative_to(DIST), trail),
+                page_out=stub.relative_to(DIST),
+                is_stub=True,
+            ),
             encoding="utf-8",
         )
         search_index.append({"title": html.unescape(title), "url": href, "text": "Planned tutorial"})
@@ -587,6 +752,19 @@ def main() -> int:
             print("  - " + item, file=sys.stderr)
         return 1
     return 0
+
+
+def page_title(body_html: str, fallback: str) -> str:
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", body_html, re.S | re.I)
+    if m:
+        return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    return fallback
+
+
+def extract_text(html_text: str) -> str:
+    plain = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_text, flags=re.S | re.I)
+    plain = re.sub(r"<[^>]+>", " ", plain)
+    return re.sub(r"\s+", " ", html.unescape(plain)).strip()
 
 
 if __name__ == "__main__":

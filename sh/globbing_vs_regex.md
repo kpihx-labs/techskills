@@ -1,18 +1,18 @@
-# 🌟 Globbing vs Regex — The Complete Guide
+# 🌟 Globbing vs Regex - The Complete Guide
 
 ## 🎯 The Concrete Problem
 
-I was running `grep "ca.*t" *.txt` and something felt off. The `*` in `ca.*t` and the `*` in `*.txt` — are those the same thing? They look identical. They're absolutely not.
+I was running `grep "ca.*t" *.txt` and something felt off. The `*` in `ca.*t` and the `*` in `*.txt` - are those the same thing? They look identical. They're absolutely not.
 
 This is the #1 source of confusion under Linux, and it comes from two completely different systems that happen to share some symbols.
 
 ---
 
-## 💡 Part 1: The Philosophy — Ingredient vs Recipe
+## 💡 Part 1: The Philosophy - Ingredient vs Recipe
 
 ### Where the words come from
 
-- **Wildcard:** From poker. A card that can substitute for any other — the symbol itself (`*`, `?`).
+- **Wildcard:** From poker. A card that can substitute for any other - the symbol itself (`*`, `?`).
 - **Globbing:** From an old Unix program (`/etc/glob`). It's the **action** the shell performs to expand `*.txt` into an actual list of files (`report.txt`, `notes.txt`, `data.txt`).
 - **Regex:** A full language for describing text patterns, evaluated by a program (not the shell).
 
@@ -57,16 +57,16 @@ Regex:      ca*t
             └── The program reads this as:
                 "c" + "a repeated 0 or more times" + "t"
                 Matches: "ct", "cat", "caat", "caaaat"
-                * does NOT mean "any sequence" — it quantifies the preceding element
+                * does NOT mean "any sequence" - it quantifies the preceding element
 ```
 
 ---
 
-## 🗺️ Part 3: Survival Guide — Which Tool Uses What?
+## 🗺️ Part 3: Survival Guide - Which Tool Uses What?
 
 ### Group A: File Tools (Globbing)
 
-These manipulate "boxes" (files) — not their contents.
+These manipulate "boxes" (files) - not their contents.
 
 ```bash
 ls *.txt          # Shell expands *.txt before ls runs
@@ -115,7 +115,7 @@ Python distinguishes these two concepts clearly through two different modules.
 
 ### A. Globbing in Python (the `glob` module)
 
-To list files, you don't use regex — you use `glob` (or `pathlib`):
+To list files, you don't use regex - you use `glob` (or `pathlib`):
 
 ```python
 import glob
@@ -146,7 +146,7 @@ import re
 text = "I have a chat, a cat, and a caaaat."
 
 # Pattern: "c" followed by "a" (0 or more times), followed by "t"
-# Note: ca*t is DIFFERENT from *.txt globbing — here * quantifies 'a'
+# Note: ca*t is DIFFERENT from *.txt globbing - here * quantifies 'a'
 pattern = r"ca*t"
 
 # Find all occurrences
@@ -191,4 +191,4 @@ I want TEXT?    → import re
 └──────────────────────────────────────────────────────────┘
 ```
 
-Once this distinction clicks, the command line becomes a lot more predictable — and a lot less mysterious.
+Once this distinction clicks, the command line becomes a lot more predictable - and a lot less mysterious.

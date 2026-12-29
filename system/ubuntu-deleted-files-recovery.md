@@ -1,4 +1,4 @@
-# 🖼️ Ubuntu — Recover deleted images (ext4)
+# 🖼️ Ubuntu - Recover deleted images (ext4)
 
 > **Machine:** KpihX-Ubuntu · **FS:** ext4 `/dev/nvme0n1p4` · **DE:** GNOME  
 > **Canonical skill ref:** `$HOME/.agents/skills/k-optim/references/ubuntu-deleted-files-recovery.md`
@@ -34,17 +34,17 @@ Copy matching hashes back to `~/Recovery_candidates_*/from_thumbnails/` with ori
 
 ## Tier B (PhotoRec)
 
-**Sudo only in tmux** `default:0.0` — no split panes.
+**Sudo only in tmux** `default:0.0` - no split panes.
 
 ```bash
 sudo bash ~/Recovery_PhotoRec_2026-05-26/run_photorec_only.sh
 ```
 
-**Do not** use `jpeg`, `webp`, or `heic` in `/cmd` — PhotoRec 7.2 rejects them. Use `jpg`, `png`, `gif`, `tif`, `bmp` only.
+**Do not** use `jpeg`, `webp`, or `heic` in `/cmd` - PhotoRec 7.2 rejects them. Use `jpg`, `png`, `gif`, `tif`, `bmp` only.
 
 ---
 
 ## See also
 
-- [🧹 Cleanup Suite](system/clean.md) — prevention (empty `Downloads/` after use)
-- k-optim Ubuntu scope — home media policy (`~/.agents/skills/k-optim/SKILL.md`, local skill reference)
+- [🧹 Cleanup Suite](system/clean.md) - prevention (empty `Downloads/` after use)
+- k-optim Ubuntu scope - home media policy (`~/.agents/skills/k-optim/SKILL.md`, local skill reference)
