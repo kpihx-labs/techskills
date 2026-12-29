@@ -60,6 +60,18 @@
   function stripEmoji(text) {
     return text.replace(/^[\s\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+/, "").trim();
   }
+  /* Single adaptive 2-token logo from k-ui/logos/techskills.svg */
+  var BRAND_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">' +
+    '<g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M23 47h18M25.5 52.5h13M28.5 57.5h7"/>' +
+    '<path d="M32 7C20.4 7 12 15.6 12 26.5c0 7 3.8 11.4 7.5 15.6 1.5 1.7 2.5 3.1 2.8 4.9h19.4c.3-1.8 1.3-3.2 2.8-4.9C48.2 37.9 52 33.5 52 26.5 52 15.6 43.6 7 32 7Z"/>' +
+    '</g><g stroke="var(--logo-accent, #d4a15e)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M28 47V34l-5.5-5.5v-5"/><path d="M36 47V34l5.5-5.5v-5"/><path d="M32 14v5.5"/>' +
+    '<polygon points="32,21.5 37.5,27 32,32.5 26.5,27"/></g>' +
+    '<g fill="var(--logo-accent, #d4a15e)"><circle cx="22.5" cy="21.5" r="2"/>' +
+    '<circle cx="41.5" cy="21.5" r="2"/><circle cx="32" cy="14" r="2"/></g></svg>';
+
   function icon(name) {
     var paths = {
       github: '<path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/>',
@@ -77,10 +89,7 @@
     var head = document.createElement("div");
     head.className = "sidebar-head";
     head.innerHTML =
-      '<a class="sidebar-logo" href="#/" aria-label="TechSkills home">' +
-      '  <img class="brand-mark-lg brand-dark" src="assets/techskills-dark.png" alt="TechSkills">' +
-      '  <img class="brand-mark-lg brand-light" src="assets/techskills-light.png" alt="TechSkills">' +
-      '</a>' +
+      '<a class="sidebar-logo" href="#/" aria-label="TechSkills home">' + BRAND_SVG + '</a>' +
       '<a class="sidebar-brand" href="#/"><span>TechSkills</span></a>';
     sidebar.insertBefore(head, sidebar.firstChild);
 
@@ -90,8 +99,6 @@
     var foot = document.createElement("div");
     foot.className = "sidebar-foot";
     foot.innerHTML =
-      '<img class="sidebar-foot-mark brand-dark" src="assets/techskills-dark.png" alt="">' +
-      '<img class="sidebar-foot-mark brand-light" src="assets/techskills-light.png" alt="">' +
       '<div class="sidebar-foot-links">' +
       '  <a href="#/" aria-label="Home" title="Home">' + icon("globe") + '</a>' +
       '  <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>' +
@@ -227,23 +234,6 @@
     return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\w\s-]/g, "").trim().replace(/[-\s]+/g, "-") || "section";
   }
 
-  function syncHero() {
-    var main = document.querySelector(".content-grid .main");
-    if (!main) return;
-    var route = location.hash.replace(/^#\/?/, "").split("?")[0];
-    var isHome = !route || route === "README.md" || route === "README" || route === "index.html";
-    var hero = main.querySelector(".page-hero");
-    if (isHome && !hero) {
-      hero = document.createElement("section");
-      hero.className = "page-hero";
-      hero.setAttribute("aria-label", "TechSkills cover");
-      hero.setAttribute("data-pi", "auto");
-      main.insertBefore(hero, main.firstChild);
-    } else if (!isHome && hero) {
-      hero.remove();
-    }
-  }
-
   var lastTocHtml = "";
   function buildToc() {
     var article = document.querySelector("article.markdown-section");
@@ -320,10 +310,8 @@
     buildSidebarChrome();
     enhanceSidebarTree();
     buildContentGrid();
-    syncHero();
   }
   window.addEventListener("hashchange", function () {
-    syncHero();
     var nav = document.querySelector(".sidebar-nav");
     if (nav) updateBreadcrumb(nav.querySelector("li.active > a"), nav);
   });

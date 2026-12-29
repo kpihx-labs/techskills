@@ -34,6 +34,8 @@
 /* primitives.css resets margins globally: restore editorial rhythm inside prose */
 html { scroll-padding-top: calc(var(--ts-header-h) + 1rem); }
 
+/* overflow-x: clip (NOT hidden) avoids creating a scroll container that breaks sticky TOC */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--k-font-sans);
   font-size: 15px;
@@ -43,18 +45,14 @@ body {
   background-image: var(--k-bg-gradient);
   background-attachment: fixed;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
-/* Adaptive k-ui icons & 2-token vector logo */
+/* Adaptive k-ui icons & single 2-token vector logo (--logo-ink / --logo-accent) */
 .k-icon-svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .k-brand-icon { display: inline-flex; align-items: center; width: 22px; height: 22px; color: var(--k-text-primary); flex-shrink: 0; }
 .k-brand-icon svg { width: 22px; height: 22px; display: block; }
 [data-theme="dark"] .k-icon-moon, [data-theme="light"] .k-icon-sun { display: none; }
 [data-theme="dark"] .k-icon-sun, [data-theme="light"] .k-icon-moon { display: inline-flex; }
-.brand-dark, .brand-light { display: none; }
-[data-theme="dark"] .brand-dark { display: block; }
-[data-theme="light"] .brand-light { display: block; }
 
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--k-btn-bg); color: var(--k-btn-fg); padding: .5rem .8rem; border-radius: var(--k-radius-sm); }
@@ -121,8 +119,8 @@ body {
   -webkit-backdrop-filter: blur(12px);
 }
 .sidebar-head { padding: 18px 14px 10px; border-bottom: 1px solid var(--k-border-subtle); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.sidebar-logo { display: flex; align-items: center; justify-content: center; }
-.brand-mark-lg { width: 76px; height: 76px; display: block; }
+.sidebar-logo { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; }
+.sidebar-logo svg { width: 76px; height: 76px; display: block; }
 .sidebar-brand {
   display: flex;
   align-items: center;
@@ -134,7 +132,6 @@ body {
   font-weight: 600;
   letter-spacing: .02em;
 }
-.brand-mark { width: 22px; height: 22px; display: block; flex-shrink: 0; }
 .search-trigger {
   width: 100%;
   display: flex;
@@ -231,15 +228,6 @@ body {
   padding: 1.75rem clamp(1rem, 2.4vw, 2.25rem) 3rem;
 }
 .main { min-width: 0; }
-/* Dedicated cover band: progressive radial edge fade blends the k-ui banner into the atmosphere */
-.page-hero {
-  height: clamp(170px, 22vw, 290px);
-  margin: 0 0 1.1rem;
-  background: url("../assets/banner-techskills-sm.png") center 46% / cover no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 38%, rgba(0, 0, 0, .62) 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 38%, rgba(0, 0, 0, .62) 68%, transparent 100%);
-  opacity: .94;
-}
 .prose {
   background: var(--k-bg-surface);
   border: 1px solid var(--k-border-subtle);
@@ -369,7 +357,7 @@ body {
 /* Right page TOC + reading progress */
 .page-toc {
   position: sticky;
-  top: calc(var(--ts-header-h) + 1.5rem);
+  top: 80px;
   align-self: start;
   max-height: calc(100vh - var(--ts-header-h) - 2.5rem);
   overflow-y: auto;
@@ -473,7 +461,6 @@ body {
   .k-brand { font-size: 13px; }
   .pager { flex-direction: column; }
   .pager-card.next { text-align: left; }
-  .sidebar-foot-mark { display: none; }
 }
 @media (max-width: 480px) {
   .prose h1 { font-size: 1.5rem; }

@@ -32,6 +32,8 @@
 }
 
 html { scroll-padding-top: calc(var(--ts-header-h) + 1rem); }
+/* overflow-x: clip (NOT hidden) keeps right TOC sticky */
+html, body { overflow-x: clip !important; }
 
 body, html {
   height: auto;
@@ -43,7 +45,6 @@ body, html {
   font-family: var(--k-font-sans) !important;
   font-size: 15px;
   line-height: 1.7;
-  overflow-x: hidden;
 }
 body:not(.ready) { overflow-x: hidden; }
 div#app { font-size: inherit; font-weight: inherit; margin: 0; text-align: left; }
@@ -54,9 +55,6 @@ div#app:empty:before { content: "Loading TechSkills..."; color: var(--k-text-mut
 .k-brand-icon svg { width: 22px; height: 22px; display: block; }
 [data-theme="dark"] .k-icon-moon, [data-theme="light"] .k-icon-sun { display: none; }
 [data-theme="dark"] .k-icon-sun, [data-theme="light"] .k-icon-moon { display: inline-flex; }
-.brand-dark, .brand-light { display: none; }
-[data-theme="dark"] .brand-dark { display: block; }
-[data-theme="light"] .brand-light { display: block; }
 
 .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--k-accent); z-index: 70; transition: width .08s linear; }
 .progress { display: none !important; }
@@ -96,10 +94,9 @@ main { display: block; position: relative; width: 100%; height: auto; min-height
 }
 body.close .sidebar, body.close .content { transform: none !important; }
 .sidebar-head { padding: 18px 14px 10px; border-bottom: 1px solid var(--k-border-subtle); display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
-.sidebar-logo { display: flex; align-items: center; justify-content: center; }
-.brand-mark-lg { width: 76px; height: 76px; display: block; }
+.sidebar-logo { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; }
+.sidebar-logo svg { width: 76px; height: 76px; display: block; }
 .sidebar-brand { display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--k-text-primary); font-family: var(--k-font-mono); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
-.brand-mark { width: 22px; height: 22px; display: block; flex-shrink: 0; }
 .sidebar .app-name, .sidebar .app-name-link { display: none !important; }
 .sidebar-nav { flex: 1 !important; overflow-y: auto !important; padding: 10px 10px 24px !important; line-height: 1.5 !important; scrollbar-width: thin; }
 .sidebar-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--k-border-subtle); flex-wrap: wrap; flex-shrink: 0; }
@@ -206,15 +203,6 @@ body.close .sidebar, body.close .content { transform: none !important; }
   padding: 1.75rem clamp(1rem, 2.4vw, 2.25rem) 3rem;
 }
 .main { min-width: 0; }
-/* Dedicated cover band: progressive radial edge fade blends the k-ui banner into the atmosphere */
-.page-hero {
-  height: clamp(170px, 22vw, 290px);
-  margin: 0 0 1.1rem;
-  background: url("../assets/banner-techskills-sm.png") center 46% / cover no-repeat;
-  -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 38%, rgba(0, 0, 0, .62) 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 38%, rgba(0, 0, 0, .62) 68%, transparent 100%);
-  opacity: .94;
-}
 .content.prose, article.prose {
   background: var(--k-bg-surface) !important;
   border: 1px solid var(--k-border-subtle) !important;
@@ -274,7 +262,7 @@ article.prose .token.keyword, article.prose .token.function, article.prose .toke
 /* Right page TOC + mobile collapsible TOC */
 .page-toc {
   position: sticky;
-  top: calc(var(--ts-header-h) + 1.5rem);
+  top: 80px;
   align-self: start;
   max-height: calc(100vh - var(--ts-header-h) - 2.5rem);
   overflow-y: auto;
@@ -329,7 +317,6 @@ article.prose .token.keyword, article.prose .token.function, article.prose .toke
 @media (max-width: 680px) {
   .breadcrumb { display: none; }
   .k-brand { font-size: 13px; }
-  .sidebar-foot-mark { display: none; }
 }
 @media (max-width: 480px) {
   article.prose h1 { font-size: 1.5rem; }

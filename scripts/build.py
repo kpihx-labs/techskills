@@ -69,6 +69,12 @@ def icon(name: str, cls: str = "k-icon-svg") -> str:
     )
 
 
+def brand_svg() -> str:
+    """Single adaptive 2-token vector logo from k-ui/logos/techskills.svg."""
+    raw = (ROOT / "assets" / "techskills.svg").read_text(encoding="utf-8")
+    return re.sub(r"<!--.*?-->", "", raw, flags=re.S).strip()
+
+
 class KuiDarkStyle(Style):
     background_color = "#0a0a0c"
     default_style = ""
@@ -338,10 +344,7 @@ def render_sidebar(nodes: list[dict], page_out: Path, active: str) -> str:
         [
             '<aside class="sidebar" id="sidebar" aria-label="TechSkills navigation">',
             '  <div class="sidebar-head">',
-            f'    <a class="sidebar-logo" href="{p("index.html")}" aria-label="TechSkills home">',
-            f'      <img class="brand-mark-lg brand-dark" src="{p("assets/techskills-dark.png")}" alt="TechSkills">',
-            f'      <img class="brand-mark-lg brand-light" src="{p("assets/techskills-light.png")}" alt="TechSkills">',
-            "    </a>",
+            f'    <a class="sidebar-logo" href="{p("index.html")}" aria-label="TechSkills home">{brand_svg()}</a>',
             f'    <a class="sidebar-brand" href="{p("index.html")}">',
             "      <span>TechSkills</span>",
             "    </a>",
@@ -353,8 +356,6 @@ def render_sidebar(nodes: list[dict], page_out: Path, active: str) -> str:
             render_nav_nodes(nodes, page_out, active_targets),
             "  </nav>",
             '  <div class="sidebar-foot">',
-            f'    <img class="sidebar-foot-mark brand-dark" src="{p("assets/techskills-dark.png")}" alt="">',
-            f'    <img class="sidebar-foot-mark brand-light" src="{p("assets/techskills-light.png")}" alt="">',
             '    <div class="sidebar-foot-links">',
             f'      <a href="{p("index.html")}" aria-label="Home" title="Home">{icon("globe")}</a>',
             '      <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>',
@@ -380,7 +381,7 @@ def render_breadcrumb(trail: list[str], page_out: Path) -> str:
 
 def render_header(page_out: Path, trail: list[str]) -> str:
     p = lambda asset: rel_from(page_out, DIST / asset)
-    brand_svg = re.sub(r"<!--.*?-->", "", (ROOT / "assets" / "techskills.svg").read_text(encoding="utf-8"), flags=re.S).strip()
+    header_mark = brand_svg()
     return "\n".join(
         [
             '<header class="k-header ts-header">',
@@ -389,7 +390,7 @@ def render_header(page_out: Path, trail: list[str]) -> str:
             f'      {icon("menu")}',
             "    </button>",
             f'    <a class="k-brand" href="{p("index.html")}" data-pi="auto">',
-            f'      <span class="k-brand-icon">{brand_svg}</span>',
+            f'      <span class="k-brand-icon">{header_mark}</span>',
             "      <span>TechSkills</span>",
             "    </a>",
             f'    <div class="breadcrumb">{render_breadcrumb(trail, page_out)}</div>',
@@ -521,7 +522,6 @@ def render_page(
     sidebar: str,
     header: str,
     page_out: Path,
-    hero: str = "",
     is_stub: bool = False,
 ) -> str:
     depth = len(page_out.parent.parts)
@@ -567,7 +567,6 @@ def render_page(
     <div class="page-shell">
       <div class="content-grid">
         <main class="main" id="content">
-{hero}
 {toc_mobile}
 {article}
 {pager}
@@ -690,7 +689,6 @@ def main() -> int:
             sidebar=render_sidebar(groups, page_out, page_out.as_posix()),
             header=render_header(page_out, trail),
             page_out=page_out,
-            hero='        <section class="page-hero" aria-label="TechSkills cover" data-pi="auto"></section>' if src == Path("README.md") else "",
         )
         target.write_text(doc, encoding="utf-8")
         search_index.append(
