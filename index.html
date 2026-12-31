@@ -17,8 +17,9 @@
 <body>
   <canvas id="pi-canvas" class="k-pi-canvas" aria-hidden="true"
           data-pi-shapes="k-ui/shapes"
-          data-pi-default="text:techskills"
-          data-pi-cycle="text:techskills,shape:bulb,shape:pi"></canvas>
+          data-pi-logos="assets"
+          data-pi-default="logo:techskills"
+          data-pi-cycle="logo:techskills,shape:bulb,shape:pi"></canvas>
   <div class="scroll-progress" id="scroll-progress"></div>
   <header class="k-header ts-header" id="ts-header">
     <div class="k-header-inner">
@@ -47,7 +48,7 @@
         </span>
         <span>TechSkills</span>
       </a>
-      <div class="breadcrumb" id="ts-breadcrumb"><span>Home</span></div>
+      <div class="breadcrumb" id="ts-breadcrumb" hidden></div>
       <div class="k-header-right">
         <div class="topbar-actions">
           <a class="k-icon-btn" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
@@ -89,7 +90,15 @@
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-ini.min.js"></script>
-  <script src="k-ui/pi-field.js" defer></script>
+  <script type="module">
+    import { initPiField } from "./k-ui/pi-field.js";
+    const piCanvas = document.getElementById("pi-canvas");
+    if (piCanvas) initPiField({
+      canvas: piCanvas,
+      shapesBaseUrl: piCanvas.dataset.piShapes,
+      logosBaseUrl: piCanvas.dataset.piLogos,
+    });
+  </script>
   <script src="k-ui/docsify.js" defer></script>
 </body>
 </html>

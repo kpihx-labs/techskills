@@ -65,3 +65,10 @@
   - [🔗 xargs](sh/xargs_tutorial.md)
   - [🌊 tee](sh/tee_tutorial.md)
   - [🌐 globbing vs regex](sh/globbing_vs_regex.md)
+
+- **🔗 Links**
+  - [🌐 TechSkills](https://tech.kpihx-labs.com)
+  - [📘 GitHub Pages](https://kpihx-labs.github.io/techskills/)
+  - [🤗 Hugging Face Space](https://kpihx-techskills.static.hf.space)
+  - [🐙 GitHub](https://github.com/kpihx-labs/techskills)
+  - [🦊 GitLab](https://gitlab.com/kpihx-labs/techskills)

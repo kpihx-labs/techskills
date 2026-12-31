@@ -6,25 +6,12 @@ No theory, no made-up examples. Everything here was lived on my machine and docu
 
 ## 🌐 Live Site
 
-- **GitHub Pages (Docsify):** [https://kpihx-labs.github.io/techskills/](https://kpihx-labs.github.io/techskills/)
+- **TechSkills (primary):** **[https://tech.kpihx-labs.com](https://tech.kpihx-labs.com)**
+- **GitHub Pages:** [https://kpihx-labs.github.io/techskills/](https://kpihx-labs.github.io/techskills/)
 - **Hugging Face Static Space:** [https://kpihx-techskills.static.hf.space](https://kpihx-techskills.static.hf.space) · [Space repo](https://huggingface.co/spaces/KpihX/techskills)
 - **GitHub repo:** [https://github.com/kpihx-labs/techskills](https://github.com/kpihx-labs/techskills)
 - **GitLab mirror:** [https://gitlab.com/kpihx-labs/techskills](https://gitlab.com/kpihx-labs/techskills)
 - **TechSkills socials:** [Facebook Page TechSkills](https://www.facebook.com/profile.php?id=61568699846045) · [YouTube channel TechSkills](https://www.youtube.com/@TechSkills-x8x)
-
-## 🚀 Build & Deploy
-
-The static site is compiled from Markdown into `dist/` (no CDN, no runtime Markdown rendering):
-
-```bash
-make build       # compile all tutorials, sidebar, assets -> dist/
-make deploy-hf   # build + push dist/ to the Hugging Face Static Space
-make push        # push source to GitHub and GitLab (Pages stays intact)
-```
-
-Build requirements: `uv` with `markdown` and `pygments` (cached automatically by `uv run --with`).
-The generated site includes Pygments syntax highlighting, copy buttons on every code block,
-dark/light theme toggle, instant search, and interactive widgets.
 
 ---
 
@@ -131,19 +118,19 @@ MCPs work inside MCP hosts only. The **proxies** port the same catalogs to plain
 Any tutorial can embed a self-contained interactive widget with a `widget` fenced block (JSON config) - no external JS required. Four types are built in: `tabs`, `quiz`, `checklist`, `terminal`.
 
 ```widget
-{"type":"tabs","tabs":[{"title":"Markdown","content":"Write the field note once in <code>.md</code>."},{"title":"Static HTML","content":"<code>scripts/build.py</code> compiles it to <code>dist/*.html</code> with syntax highlighting and copy buttons."},{"title":"Deploy","content":"<code>make deploy-hf</code> pushes <code>dist/</code> to the Hugging Face Static Space."}]}
+{"type":"tabs","tabs":[{"title":"Problem","content":"A real failure on KpihX-Ubuntu, observed live."},{"title":"Why","content":"Trace the root cause before touching any config."},{"title":"Fix","content":"The exact command that solved it, kept reproducible."}]}
 ```
 
 ```widget
-{"type":"quiz","question":"What does the static builder emit for every fenced code block?","options":["A CDN Docsify script","A highlighted block with a Copy button","A raw <pre> with no styling"],"answer":1,"explanation":"Each fence is highlighted with Pygments and wrapped with a language label plus a Copy button."}
+{"type":"quiz","question":"What is the TechSkills rule for writing a tutorial?","options":["Copy vendor docs verbatim","Document a real problem only after living it on the machine","Write theoretical examples first"],"answer":1,"explanation":"No theory, no made-up examples: every note comes from a lived fix on KpihX-Ubuntu."}
 ```
 
 ```widget
-{"type":"checklist","title":"Static site feature check","items":["Pygments syntax highlighting (dark + light palettes)","Copy button on every code block","Dark/light theme with localStorage persistence","Interactive widgets (tabs, quiz, checklist, terminal)"]}
+{"type":"checklist","title":"Field note checklist","items":["Problem observed on the real machine","Root cause understood","Exact command verified","Reproducible steps recorded"]}
 ```
 
 ```widget
-{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell - type 'help', 'make build', 'make deploy-hf', or 'clear'.","commands":{"help":"Commands: make build, make deploy-hf, make push, clear","make build":"Built 53 HTML pages, 480 code blocks -> dist/","make deploy-hf":"Pushed dist/ to https://kpihx-techskills.static.hf.space","make push":"Pushed main to github and gitlab (GitHub Pages intact)"}}
+{"type":"terminal","prompt":"$","welcome":"Simulated TechSkills shell - type 'help', 'uname', 'uptime', or 'clear'.","commands":{"help":"Commands: uname, uptime, clear","uname":"Linux KpihX-Ubuntu 6.12 x86_64","uptime":"up 12 days, 3:41 - 1 user"}}
 ```
 
 ---

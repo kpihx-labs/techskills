@@ -2,36 +2,19 @@
 
 ## [Unreleased]
 
-### Changed
-- [x] **Canonical URL alignment** - all key docs (`README.md`, `AGENTS.md`, `CHANGELOG.md`, `TODO.md`) and site sources (`_sidebar.md`, `index.html`, `tools.md`, `apps/waveterm.md`, `apps/assets/templates/AGENTS.md`, `scripts/build.py`) now use `https://github.com/kpihx-labs/techskills`, `https://gitlab.com/kpihx-labs/techskills`, `https://kpihx-labs.github.io/techskills/`, and the HF Static Space `https://kpihx-techskills.static.hf.space`; template blob links normalized to `blob/main`. Old `kpihx.github.io/techskills/` (404 after the org move) retired everywhere.
-- [x] **Deep link audit & Pages workflow** - `.github/workflows/pages.yml` now triggers on `main` (was stale `master`); fixed dead `KpihX/*-mcp` GitHub links to `kpihx-labs/*` (incl. `kpihx-bw` rename), old `kpihx/agents` GitLab blob refs to `kpihx-labs/agents`, and replaced the broken `file://` link in `system/ubuntu-deleted-files-recovery.md`; added planned stubs `system/bw-env.md` and `apps/tg.md` so zero internal links 404 on either site. Added the only real TechSkills social links from `medias/AGENTS.md`: Facebook Page `https://www.facebook.com/profile.php?id=61568699846045` and YouTube channel `https://www.youtube.com/@TechSkills-x8x`.
-
 ### Added
-- [x] **Hugging Face Static Space migration** - created `KpihX/techskills` static Space (https://kpihx-techskills.static.hf.space), added `hf` remote, `scripts/build.py` + `scripts/style.css` + `scripts/app.js` compile all tutorials, `_sidebar.md` and `assets/` into `dist/` with Pygments syntax highlighting, copy buttons, dark/light theme, instant search and interactive widgets (`tabs`, `quiz`, `checklist`, `terminal`); `scripts/upload_hf.py` deploys via Hub API + Xet (HF git rejects raw PNG pushes without `git-xet`); `Makefile` targets `build`, `preview`, `hf-remote`, `deploy-hf`; GitHub Pages (`github` remote) kept intact
-- [x] **Cross-repo coordination (techskills ↔ medias)** - documented in `AGENTS.md`, `~/Labs/Explore/medias/AGENTS.md`, `medias/CHANGELOG.MD` and `~/.agents/skills/k-medias/SKILL.md`
+- [x] Facebook Page `https://www.facebook.com/profile.php?id=61568699846045` and YouTube channel `https://www.youtube.com/@TechSkills-x8x`
 - [x] `dev/nvim.md` - Neovim daily-driver tutorial from `k-nvim` skill (centralized config, LSP map, uv provider, tmux workflow, trash)
 - [x] `ai/opencode.md` - OpenCode runtime tutorial from `k-opencode` skill (kernel wiring, 19-plugin tree, providers, permissions, web stack)
 - [x] `system/tmux.md` - tmux tutorial from `k-tmux` skill (mental model, sudo gate, run-and-notify, survival kit)
 - [x] `proxies/` - 8 pages from live binaries (`admin --help`, `do --help`, `do <action> --help` × 306): `proxies.md` entry (shared ADN, MCP→proxy story) + tg (24) · tick (52) · ts (44) · mail (37) · browser (71) · link (10) · whats (68)
 - [x] `tools.md` - MCP section reframes proxies as solo successors + `**Proxy (solo):**` cross-links on tick/whats/mail/linkedin/tg entries
 
-## [0.10.1] - 2026-09-05
-
-### Changed
-- [x] `templates/` (root) → `apps/assets/templates/` (JSONs + AGENTS.md index, no more root templates/) - sidebar + 6 blob URLs + labels + AGENTS.md workflow updated
-
 ## [0.10.0] - 2026-09-05
 
-### Removed
-- [x] `scripts/` (one-shot Moodle TD downloaders, out of scope) · `templates/config.py`, `github-pages-index.html`, `pyproject.toml`, `_sidebar.md`, `README.md` (gitlab skill URLs are the single source) · `.agent/AGENT.md`, `CLAUDE.md`, `GEMINI.md` (agent symlinks dropped) - all definitive
-
 ### Changed
-- [x] Reorg tutorials into domains (sciencurious model): `system/` (8: automount, clean, zsh_env, nautilus, ubuntu-asus-ve228, ubuntu-recovery, win11_usb, wine) · `dev/` (7: gh, glab, github-pages, npm-prefix, bun, fnm, azure-cli) · `net/` (3: tailscale, cloudflare, cloud-hub) · `apps/` (5: waveterm, edge-agent-cdp-setup, m365-cli, gws-cli, qmd) · `apps/assets/` (waveterm screenshots + JSON templates, `assets/` back to brand-only)
-- [x] All refs updated to base-relative paths (`system/clean.md`, never `../`) - `_sidebar.md`, `README.md`, `tools.md` (12 links), cross-links (cloud-hub, fnm, gh, github-pages, glab, npm-prefix, tick-mcp, ubuntu-recovery, waveterm, zsh_env), `azure-cli.md` absolute path, `AGENTS.md` structure + placement rule
-- [x] Fixed sidebar `templates/README.md` → `templates/AGENTS.md` (README deleted in working tree, AGENTS.md is the index)
-- [x] Sidebar/README now list all tutorials incl. previously orphaned `fnm.md`, `wine.md`, `nautilus_default_file_manager.md`, `edge-agent-cdp-setup.md`, `azure-cli.md`, `gws-cli.md`, `cloud-hub.md`, `win11_usb_install.md`
-- [x] `templates/*.json` → `apps/assets/` (waveterm-widgets, waveterm-ai-modes colocated with tutorial screenshots) - 6 absolute blob URLs updated (tools.md, waveterm.md, templates/AGENTS.md) + AGENTS.md templates workflow (`templates/README.md` → `templates/AGENTS.md`, per-domain homes)
-- [x] Forward links kept for planned tutorials: `system/bw-env.md`, `apps/tg.md` (see TODO.md) - 404 until written
+- [x] Reorg tutorials into domains: `system/`, `dev/`, `net/`, `apps/`, `mcps/`, `proxies/`, `sh/`, `ai/`
+- [x] Sidebar and README now list every tutorial, including `fnm.md`, `wine.md`, `nautilus_default_file_manager.md`, `edge-agent-cdp-setup.md`, `azure-cli.md`, `gws-cli.md`, `cloud-hub.md`, `win11_usb_install.md`
 
 ---
 
@@ -161,7 +144,6 @@
 
 ### Added
 - [x] `templates/` - reusable config/boilerplate folder
-- [x] `templates/github-pages-index.html` - Docsify site template (VS Code dark, search, inline code fix)
 - [x] `templates/pyproject.toml` - KpihX uv project template (`uv_build`, `src/`, Typer+Rich)
 - [x] `templates/README.md` - template index
 - [x] `tools.md` updated: Templates sections under uv and Docsify
@@ -188,7 +170,6 @@
 ## [0.1.0] - 2026-03-17
 
 ### Added
-- [x] Project init: `git init`, Docsify setup, agent symlinks (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`)
 - [x] `tailscale.md` - MagicDNS permanent DNS fix, SSH config with Bitwarden SSH agent
 - [x] `github-pages.md` - Docsify local setup + GitHub Pages deployment guide
 - [x] `README.md`, `TODO.md`, `CHANGELOG.md`, `_sidebar.md`, `index.html`

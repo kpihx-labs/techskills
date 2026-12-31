@@ -54,6 +54,7 @@ ICON_PATHS = {
     "github": '<path d="M9 19c-4.5 1.4-4.5-2.4-6.3-3m12.6 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.9 2.1 4.8 2.5 4.8 2.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 3.3 9.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/>',
     "gitlab": '<path d="m22 13.3-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2H7.3l-2-6.2a.7.7 0 0 0-1.3 0l-2 6.2a1.3 1.3 0 0 0 .5 1.5L12 21.5l9.5-6.7a1.3 1.3 0 0 0 .5-1.5Z"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "layers": '<path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Zm-9 9 9 4.5 9-4.5m-18 4.5L12 21l9-4.5"/>',
     "arrow-up-right": '<path d="M7 17 17 7M9 7h8v8"/>',
     "arrow-left": '<path d="M19 12H5m6 6-6-6 6-6"/>',
     "arrow-right": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -357,10 +358,11 @@ def render_sidebar(nodes: list[dict], page_out: Path, active: str) -> str:
             "  </nav>",
             '  <div class="sidebar-foot">',
             '    <div class="sidebar-foot-links">',
-            f'      <a href="{p("index.html")}" aria-label="Home" title="Home">{icon("globe")}</a>',
+            '      <a href="https://tech.kpihx-labs.com" target="_blank" rel="noopener noreferrer" aria-label="TechSkills" title="TechSkills">' + icon("globe") + '</a>',
+            '      <a href="https://kpihx-labs.github.io/techskills/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Pages" title="GitHub Pages">' + icon("arrow-up-right") + '</a>',
+            '      <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">' + icon("layers") + '</a>',
             '      <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>',
             '      <a href="https://gitlab.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">' + icon("gitlab") + '</a>',
-            '      <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">' + icon("arrow-up-right") + '</a>',
             "    </div>",
             "  </div>",
             "</aside>",
@@ -369,17 +371,7 @@ def render_sidebar(nodes: list[dict], page_out: Path, active: str) -> str:
     )
 
 
-def render_breadcrumb(trail: list[str], page_out: Path) -> str:
-    p = lambda asset: rel_from(page_out, DIST / asset)
-    home = f'<a href="{p("index.html")}">Home</a>'
-    labels = [label for label in (trail or []) if label != "Home"]
-    if not labels:
-        return home
-    parts = [home] + [f"<span>{html.escape(label)}</span>" for label in labels]
-    return '<span class="crumb-sep">/</span>'.join(parts)
-
-
-def render_header(page_out: Path, trail: list[str]) -> str:
+def render_header(page_out: Path) -> str:
     p = lambda asset: rel_from(page_out, DIST / asset)
     header_mark = brand_svg()
     return "\n".join(
@@ -393,7 +385,6 @@ def render_header(page_out: Path, trail: list[str]) -> str:
             f'      <span class="k-brand-icon">{header_mark}</span>',
             "      <span>TechSkills</span>",
             "    </a>",
-            f'    <div class="breadcrumb">{render_breadcrumb(trail, page_out)}</div>',
             '    <div class="k-header-right">',
             '      <div class="topbar-actions">',
             '        <a class="k-icon-btn" href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">' + icon("github") + '</a>',
@@ -502,9 +493,11 @@ def render_footer(page_out: Path) -> str:
             '<footer class="k-footer">',
             '  <span>TechSkills</span>',
             '  <div class="k-footer-links">',
+            f'    <a href="https://tech.kpihx-labs.com" target="_blank" rel="noopener noreferrer" aria-label="TechSkills" title="TechSkills">{icon("globe")}</a>',
+            f'    <a href="https://kpihx-labs.github.io/techskills/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Pages" title="GitHub Pages">{icon("arrow-up-right")}</a>',
+            f'    <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">{icon("layers")}</a>',
             f'    <a href="https://github.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{icon("github")}</a>',
             f'    <a href="https://gitlab.com/kpihx-labs/techskills" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">{icon("gitlab")}</a>',
-            f'    <a href="https://kpihx-techskills.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face Space" title="Hugging Face Space">{icon("arrow-up-right")}</a>',
             "  </div>",
             "</footer>",
         ]
@@ -531,8 +524,9 @@ def render_page(
     pi_canvas = (
         '<canvas id="pi-canvas" class="k-pi-canvas" aria-hidden="true" '
         'data-pi-shapes="' + html.escape(prefix + "k-ui/shapes", quote=True) + '" '
-        'data-pi-default="text:techskills" '
-        'data-pi-cycle="text:techskills,shape:bulb,shape:pi"></canvas>'
+        'data-pi-logos="' + html.escape(prefix + "assets", quote=True) + '" '
+        'data-pi-default="logo:techskills" '
+        'data-pi-cycle="logo:techskills,shape:bulb,shape:pi"></canvas>'
     )
     article = (
         f'<article class="content prose">\n{body}\n        </article>'
@@ -577,7 +571,15 @@ def render_page(
     </div>
   </div>
 {render_search_modal()}
-  <script src="{prefix}k-ui/pi-field.js" defer></script>
+  <script type="module">
+    import {{ initPiField }} from "{prefix}k-ui/pi-field.js";
+    const piCanvas = document.getElementById("pi-canvas");
+    if (piCanvas) initPiField({{
+      canvas: piCanvas,
+      shapesBaseUrl: piCanvas.dataset.piShapes,
+      logosBaseUrl: piCanvas.dataset.piLogos,
+    }});
+  </script>
   <script src="{prefix}assets/app.js" defer></script>
 </body>
 </html>
@@ -687,7 +689,7 @@ def main() -> int:
             toc_mobile=toc_mobile,
             pager=render_pager(page_out.as_posix(), flat_links, page_out),
             sidebar=render_sidebar(groups, page_out, page_out.as_posix()),
-            header=render_header(page_out, trail),
+            header=render_header(page_out),
             page_out=page_out,
         )
         target.write_text(doc, encoding="utf-8")
@@ -721,7 +723,7 @@ def main() -> int:
                 toc_mobile="",
                 pager=render_pager(href, flat_links, stub.relative_to(DIST)),
                 sidebar=render_sidebar(groups, stub.relative_to(DIST), href),
-                header=render_header(stub.relative_to(DIST), trail),
+                header=render_header(stub.relative_to(DIST)),
                 page_out=stub.relative_to(DIST),
                 is_stub=True,
             ),

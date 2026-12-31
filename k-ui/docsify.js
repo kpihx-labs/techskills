@@ -130,9 +130,15 @@
       }
       labels.push(stripEmoji(active.textContent.trim()));
     }
-    crumb.innerHTML = '<a href="#/">Home</a>' + (labels.length ? '<span class="crumb-sep">/</span>' + labels.map(function (l) {
+    if (!labels.length) {
+      crumb.innerHTML = "";
+      crumb.hidden = true;
+      return;
+    }
+    crumb.hidden = false;
+    crumb.innerHTML = labels.map(function (l) {
       return "<span>" + l.replace(/[<>&]/g, "") + "</span>";
-    }).join('<span class="crumb-sep">/</span>') : "");
+    }).join('<span class="crumb-sep">/</span>');
   }
 
   function enhanceSidebarTree() {
