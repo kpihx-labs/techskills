@@ -572,7 +572,7 @@ def render_page(
   </div>
 {render_search_modal()}
   <script type="module">
-    import {{ initPiField }} from "{prefix}k-ui/pi-field.js";
+    import {{ initPiField }} from "./{prefix}k-ui/pi-field.js";
     const piCanvas = document.getElementById("pi-canvas");
     if (piCanvas) initPiField({{
       canvas: piCanvas,
