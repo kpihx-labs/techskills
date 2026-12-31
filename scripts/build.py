@@ -549,7 +549,7 @@ def render_page(
   <link rel="stylesheet" href="{prefix}k-ui/primitives.css">
   <link rel="stylesheet" href="{prefix}assets/style.css">
   <link rel="stylesheet" href="{prefix}assets/pygments.css">
-  <script>try{{var t=localStorage.getItem('techskills-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
+  <script>(function(){{var r=document.documentElement,k='pi-ui-theme',m=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;function saved(){{try{{var s=localStorage.getItem(k);return s==='dark'||s==='light'?s:null;}}catch(e){{return null;}}}}function os(){{return m&&!m.matches?'light':'dark';}}r.setAttribute('data-theme',saved()||os());if(m){{var on=function(){{if(!saved())r.setAttribute('data-theme',os());}};if(m.addEventListener)m.addEventListener('change',on);else if(m.addListener)m.addListener(on);}}}})();</script>
 </head>
 <body>
   {pi_canvas}

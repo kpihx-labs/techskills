@@ -6,22 +6,33 @@
   var root = document.documentElement;
   var styleLink = document.querySelector('link[href$="assets/style.css"]');
   var prefix = styleLink ? styleLink.getAttribute("href").replace(/assets\/style\.css$/, "") : "";
-  var THEME_KEY = "techskills-theme";
+  var THEME_KEY = "pi-ui-theme";
   var NAV_STATE_KEY = "techskills-nav-state";
 
   /* ------------------------------- theme -------------------------------- */
-  function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function readSavedTheme() {
+    try {
+      var s = localStorage.getItem(THEME_KEY);
+      return s === "light" || s === "dark" ? s : null;
+    } catch (e) { return null; }
   }
-  var saved = null;
-  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-  setTheme(saved === "light" || saved === "dark" ? saved : "dark");
+  function osTheme() { return mq && !mq.matches ? "light" : "dark"; }
+  function setTheme(theme, persist) {
+    root.setAttribute("data-theme", theme);
+    if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+  }
+  setTheme(readSavedTheme() || osTheme(), false);
+  if (mq) {
+    var onOsChange = function () { if (!readSavedTheme()) setTheme(osTheme(), false); };
+    if (mq.addEventListener) mq.addEventListener("change", onOsChange);
+    else if (mq.addListener) mq.addListener(onOsChange);
+  }
 
   var themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
     });
   }
 
