@@ -274,7 +274,7 @@ article.prose .token.keyword, article.prose .token.function, article.prose .toke
   backdrop-filter: blur(10px);
   scrollbar-width: thin;
 }
-.toc-title { font-family: var(--k-font-mono); font-weight: 600; color: var(--k-text-muted); text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; margin-bottom: .6rem; }
+.toc-title { font-family: var(--k-font-mono); font-weight: 600; color: var(--k-accent); text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; margin-bottom: .6rem; }
 .toc-progress { height: 2px; border-radius: var(--k-radius-sm); background: var(--k-border-subtle); overflow: hidden; margin-bottom: .7rem; }
 .toc-progress-bar { height: 100%; width: 0; background: var(--k-accent); transition: width .08s linear; }
 .page-toc ul, .toc-mobile ul { list-style: none; padding: 0; margin: 0; }
